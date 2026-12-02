@@ -1,10 +1,10 @@
-/* 홈 첫 화면 안내 팝업 — 새 메뉴(카드뉴스 · 연말정산 자가진단) 알림. (2026-11-09)
+/* 홈 첫 화면 안내 팝업 — 신간 「2026년 귀속 핵심 연말정산실무」 출간 + 연말정산 자가진단 알림. (2026-12-02)
    - 홈(index.html)에서만 불린다. 「오늘 하루 보지 않기」를 누르면 그날은 다시 안 뜬다(브라우저 저장).
    - END 날짜가 지나면 자동으로 더는 뜨지 않는다. 내용을 바꾸면 KEY 도 바꿔야 이전에 닫은 사람에게 다시 보인다.
    - 검색 크롤러용 내용이 아니므로 HTML 에 넣지 않고 여기서 그린다. */
 (function () {
   'use strict';
-  var KEY = 'jy_notice_2026_11_newmenu';
+  var KEY = 'jy_notice_2026_12_book';
   var END = '2027-03-01';            // 연말정산 시즌이 끝나면 자동 종료
 
   function today() {
@@ -34,7 +34,11 @@
     '.jn__name{display:flex;align-items:center;gap:6px;font-size:16px;font-weight:800;color:#1E3A5F}' +
     '.jn__new{padding:2px 7px;border-radius:999px;background:#E8F1FF;color:#2563EB;font-size:11px;font-weight:800}' +
     '.jn__new--hot{background:#FFF1E6;color:#C2410C}' +
-    '.jn__desc{margin:5px 0 0;font-size:13.5px;color:#5B6B7F;line-height:1.6}' +
+    '.jn__desc{display:block;margin:5px 0 0;font-size:13.5px;color:#5B6B7F;line-height:1.6}' +
+    '.jn__book{display:flex;gap:13px;align-items:flex-start}' +
+    '.jn__bookimg{flex:0 0 78px;width:78px;height:auto;border-radius:7px;box-shadow:0 4px 12px rgba(15,28,46,.22)}' +
+    '.jn__bookinfo{min-width:0}' +
+    '.jn__spec{display:block;margin:6px 0 0;font-size:12.5px;color:#7A8899}' +
     '.jn__go{display:inline-block;margin-top:7px;font-size:13px;font-weight:800;color:#2563EB}' +
     '.jn__foot{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 18px 16px}' +
     '.jn__skip{border:0;background:none;color:#5B6B7F;font:inherit;font-size:13.5px;cursor:pointer;padding:8px 4px;text-decoration:underline}' +
@@ -45,21 +49,27 @@
   var html =
     '<div class="jn" role="dialog" aria-modal="true" aria-labelledby="jnTitle">' +
       '<div class="jn__head">' +
-        '<span class="jn__eyebrow">NEW · 새 메뉴 안내</span>' +
-        '<h2 class="jn__title" id="jnTitle">세무칼럼에 새 메뉴가 생겼습니다</h2>' +
-        '<p class="jn__lead">인기 칼럼 옆 탭에서 바로 볼 수 있습니다.</p>' +
+        '<span class="jn__eyebrow">NEW · 신간 안내</span>' +
+        '<h2 class="jn__title" id="jnTitle">손창용 세무사의 새 책이 나왔습니다</h2>' +
+        '<p class="jn__lead">「2026년 귀속 핵심 연말정산실무」 · 삼일인포마인 · 2026년 12월 2일 출간</p>' +
         '<button class="jn__x" type="button" aria-label="닫기" data-jn="close">✕</button>' +
       '</div>' +
       '<div class="jn__body">' +
-        '<a class="jn__item" href="/yearend-check.html">' +
-          '<span class="jn__name">연말정산 자가진단 <span class="jn__new jn__new--hot">2026년 귀속</span></span>' +
-          '<p class="jn__desc">배우자·부양가족·교육비·월세·주택자금·신용카드 등 <b>14개 공제</b>를 질문에 「예 / 아니오」로 답하면 받을 수 있는지 바로 알려 드립니다. 항목별 링크를 복사해 가족·동료에게 보낼 수도 있습니다.</p>' +
-          '<span class="jn__go">자가진단 시작하기 →</span>' +
+        '<a class="jn__item" href="/media.html">' +
+          '<span class="jn__book">' +
+            '<img class="jn__bookimg" src="/assets/images/book-yearend-2026.png?v=1" width="400" height="547" alt="2026년 귀속 핵심 연말정산실무 표지" />' +
+            '<span class="jn__bookinfo">' +
+              '<span class="jn__name">2026년 귀속 핵심 연말정산실무 <span class="jn__new jn__new--hot">신간</span></span>' +
+              '<span class="jn__desc">모든 <b>소득공제·세액공제·감면</b>을 한 권으로. 공제 요약표와 「예 / 아니오」 자가진단표, 최신 예규·판례, 홈택스 연말정산 간소화 활용법, 국세청 Q&amp;A까지 담았습니다.</span>' +
+              '<span class="jn__spec">세무사 손창용 저 · 삼일인포마인 · 768쪽</span>' +
+              '<span class="jn__go">책 소개 보기 →</span>' +
+            '</span>' +
+          '</span>' +
         '</a>' +
-        '<a class="jn__item" href="/cardnews.html">' +
-          '<span class="jn__name">카드뉴스 <span class="jn__new">NEW</span></span>' +
-          '<p class="jn__desc">세법 개정과 실무 쟁점을 카드 한 장씩으로 정리했습니다. 표지를 누르면 넘겨 보고, 링크 하나로 카카오톡·페이스북에 공유할 수 있습니다.</p>' +
-          '<span class="jn__go">카드뉴스 보기 →</span>' +
+        '<a class="jn__item" href="/yearend-check.html">' +
+          '<span class="jn__name">연말정산 자가진단 <span class="jn__new">2026년 귀속</span></span>' +
+          '<p class="jn__desc">책의 자가진단 방식 그대로, 배우자·부양가족·교육비·월세·주택자금·신용카드 등 <b>14개 공제</b>를 질문에 답하면 바로 알려 드립니다.</p>' +
+          '<span class="jn__go">자가진단 시작하기 →</span>' +
         '</a>' +
       '</div>' +
       '<div class="jn__foot">' +

@@ -4,12 +4,12 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <title>언론·강의 | 세무법인 지율 - 손창용 세무사</title>
-<meta name="description" content="세무법인 지율 손창용 세무사의 방송 출연·강의·유튜브 영상을 모았습니다." />
+<meta name="description" content="세무법인 지율 손창용 세무사의 집필 도서(2026년 귀속 핵심 연말정산실무·삼일인포마인)와 방송 출연·강의·유튜브 영상을 모았습니다." />
 <link rel="canonical" href="https://taxin4u.com/media.html" />
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="세무법인 지율" />
 <meta property="og:title" content="언론·강의 | 세무법인 지율" />
-<meta property="og:description" content="손창용 세무사의 방송 출연·강의·유튜브 영상 모음." />
+<meta property="og:description" content="손창용 세무사의 집필 도서 「2026년 귀속 핵심 연말정산실무」와 방송 출연·강의·유튜브 영상 모음." />
 <meta property="og:url" content="https://taxin4u.com/media.html" />
 <meta property="og:image" content="https://taxin4u.com/assets/images/og.png?v=4" />
 <meta property="og:image:width" content="1200" />
@@ -17,7 +17,7 @@
 <meta property="og:locale" content="ko_KR" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="언론·강의 | 세무법인 지율" />
-<meta name="twitter:description" content="손창용 세무사의 방송 출연·강의·유튜브 영상 모음." />
+<meta name="twitter:description" content="손창용 세무사의 집필 도서 「2026년 귀속 핵심 연말정산실무」와 방송 출연·강의·유튜브 영상 모음." />
 <meta name="twitter:image" content="https://taxin4u.com/assets/images/og.png?v=4" />
 <link rel="icon" type="image/png" href="assets/images/favicon.png?v=2" />
 <link rel="apple-touch-icon" href="assets/images/apple-touch-icon.png?v=2" />
@@ -42,7 +42,54 @@
   .media-card__cat { align-self: flex-start; font-size: .75rem; font-weight: 700; color: #2A5A9A; background: #EAF1FA; border-radius: 999px; padding: 2px 9px; }
   .media-card__title { font-size: 1rem; font-weight: 700; color: #1E3A5F; line-height: 1.4; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
   .media-card__date { font-size: .83rem; color: #5b6b7f; }
+  /* 집필 도서 */
+  .book-sec { padding-bottom: 10px; }
+  .book { display: grid; grid-template-columns: 220px 1fr; gap: 28px; align-items: start; border: 1px solid #e5e7eb; border-radius: 16px; background: #fff; padding: 24px; box-shadow: 0 8px 24px rgba(30,58,95,.07); }
+  .book__cover { display: block; }
+  .book__cover img { width: 100%; height: auto; border-radius: 10px; box-shadow: 0 8px 22px rgba(15,28,46,.22); }
+  .book__badge { display: inline-block; padding: 3px 10px; border-radius: 999px; background: #FFF1E6; color: #C2410C; font-size: .78rem; font-weight: 800; }
+  .book__title { margin: 9px 0 3px; font-size: 1.5rem; font-weight: 800; color: #1E3A5F; line-height: 1.3; }
+  .book__by { margin: 0 0 10px; font-size: .95rem; font-weight: 700; color: #2A5A9A; }
+  .book__lead { margin: 0 0 14px; font-size: 1rem; color: #3f4b5b; line-height: 1.7; }
+  .book__points { list-style: none; padding: 0; margin: 0 0 16px; display: grid; gap: 7px; }
+  .book__points li { position: relative; padding-left: 20px; font-size: .95rem; color: #3f4b5b; line-height: 1.6; }
+  .book__points li::before { content: ""; position: absolute; left: 4px; top: .62em; width: 6px; height: 6px; border-radius: 50%; background: #3B82F6; }
+  .book__points b { color: #1E3A5F; }
+  .book__meta { display: grid; grid-template-columns: auto 1fr; gap: 6px 14px; margin: 0 0 18px; padding: 14px 16px; border-radius: 12px; background: #F6F8FB; font-size: .92rem; }
+  .book__meta dt { color: #5b6b7f; font-weight: 700; }
+  .book__meta dd { margin: 0; color: #1F2937; }
+  .book__cta { display: flex; flex-wrap: wrap; gap: 10px; }
+  .book__note { margin: 12px 0 0; font-size: .85rem; color: #5b6b7f; }
+  @media (max-width: 767px) {
+    .book { grid-template-columns: 1fr; gap: 18px; padding: 18px; }
+    .book__cover { max-width: 180px; margin: 0 auto; }
+    .book__title { font-size: 1.28rem; }
+    .book__meta { grid-template-columns: 1fr; gap: 2px; }
+    .book__meta dt { margin-top: 6px; }
+    .book__cta .btn { flex: 1 1 100%; text-align: center; }
+  }
 </style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Book",
+  "name": "2026년 귀속 핵심 연말정산실무",
+  "author": { "@type": "Person", "name": "손창용", "jobTitle": "세무사", "url": "https://taxin4u.com/intro.html" },
+  "publisher": { "@type": "Organization", "name": "삼일인포마인" },
+  "datePublished": "2026-12-02",
+  "isbn": "9791167846730",
+  "numberOfPages": 768,
+  "inLanguage": "ko",
+  "bookFormat": "https://schema.org/Paperback",
+  "image": "https://taxin4u.com/assets/images/book-yearend-2026.png?v=1",
+  "url": "https://product.kyobobook.co.kr/detail/S000222078879",
+  "description": "모든 소득공제와 세액공제·감면을 정리한 연말정산 실무서. 공제 요약표, 예/아니오 자가진단표, 최신 예규·판례, 홈택스 연말정산 간소화 활용법, 국세청 Q&A를 담았다.",
+  "offers": [
+    { "@type": "Offer", "price": "40000", "priceCurrency": "KRW", "url": "https://product.kyobobook.co.kr/detail/S000222078879", "availability": "https://schema.org/InStock", "seller": { "@type": "Organization", "name": "교보문고" } },
+    { "@type": "Offer", "price": "40000", "priceCurrency": "KRW", "url": "https://www.yes24.com/product/goods/202604192", "availability": "https://schema.org/InStock", "seller": { "@type": "Organization", "name": "예스24" } }
+  ]
+}
+</script>
 </head>
 <body class="page-sub">
 <a class="skip-link" href="#main">본문으로 바로가기</a>
@@ -84,12 +131,53 @@
   <section class="sub-hero">
     <div class="container">
       <h1 class="sub-hero__title">언론·강의</h1>
-      <p class="sub-hero__lead">손창용 세무사의 방송 출연·강의·유튜브 영상을 모았습니다. 카드를 누르면 유튜브에서 재생됩니다.</p>
+      <p class="sub-hero__lead">손창용 세무사의 집필 도서와 방송 출연·강의·유튜브 영상을 모았습니다. 영상 카드를 누르면 유튜브에서 재생됩니다.</p>
     </div>
   </section>
 
-  <section class="section">
+  <section class="section book-sec" aria-labelledby="bookTitle">
     <div class="container">
+      <h2 class="section__title" id="bookTitle">집필 도서</h2>
+      <article class="book">
+        <a class="book__cover" href="https://product.kyobobook.co.kr/detail/S000222078879" target="_blank" rel="noopener noreferrer" aria-label="2026년 귀속 핵심 연말정산실무 - 교보문고에서 보기">
+          <img src="assets/images/book-yearend-2026.png?v=1" width="400" height="547"
+               alt="2026년 귀속 핵심 연말정산실무 표지 - 세무사 손창용 저, 삼일인포마인" />
+        </a>
+        <div class="book__info">
+          <span class="book__badge">2026년 12월 신간</span>
+          <h3 class="book__title">2026년 귀속 핵심 연말정산실무</h3>
+          <p class="book__by">세무사 손창용 저 · 삼일인포마인(SAMIL)</p>
+          <p class="book__lead">모든 소득공제와 세액공제·감면을 한 권으로 정리한 연말정산 실무서입니다.
+            원천징수의무자와 근로자가 실제 업무에서 바로 찾아 쓸 수 있도록 요약표·자가진단표·최신 예규 판례·홈택스 활용법까지 담았습니다.</p>
+          <ul class="book__points">
+            <li><b>공제 요약표</b> — 소득공제·세액공제·감면 전 항목을 한눈에 볼 수 있게 표로 정리했습니다.</li>
+            <li><b>자가진단표 제공</b> — 기본공제 대상자 판정과 공제 가능 여부를 「예 / 아니오」로 짚어 갈 수 있습니다.</li>
+            <li><b>최신 법령·예규·판례 반영</b> — 개정 내용과 해석 사례를 표와 사례로 함께 정리했습니다.</li>
+            <li><b>실무 사례 중심</b> — 인정상여 소득처분, 내일채움공제 기여금 수령 시 원천징수 신고 등 까다로운 처리를 해설했습니다.</li>
+            <li><b>홈택스 활용법</b> — 원천징수의무자·근로자 각각의 연말정산 간소화 활용 절차를 설명했습니다.</li>
+            <li><b>국세청 Q&amp;A 모음 반영</b> — 최근 공개된 질의회신 내용을 실무 관점에서 정리했습니다.</li>
+          </ul>
+          <dl class="book__meta">
+            <dt>출판사</dt><dd>삼일인포마인</dd>
+            <dt>발행일</dt><dd>2026년 12월 2일</dd>
+            <dt>쪽수</dt><dd>768쪽</dd>
+            <dt>정가</dt><dd>40,000원</dd>
+            <dt>ISBN</dt><dd>9791167846730</dd>
+          </dl>
+          <div class="book__cta">
+            <a class="btn btn--primary" href="https://product.kyobobook.co.kr/detail/S000222078879" target="_blank" rel="noopener noreferrer">교보문고에서 보기</a>
+            <a class="btn btn--primary" href="https://www.yes24.com/product/goods/202604192" target="_blank" rel="noopener noreferrer">예스24에서 보기</a>
+            <a class="btn btn--outline" href="contact.html">연말정산 강의·교육 문의</a>
+          </div>
+          <p class="book__note">※ 본문의 자가진단 방식은 홈페이지 <a href="/yearend-check.html">연말정산 자가진단</a>에서도 간단히 확인해 보실 수 있습니다.</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="mediaTitle">
+    <div class="container">
+      <h2 class="section__title" id="mediaTitle">방송·강의·영상</h2>
       <div class="media-grid" id="mediaGrid"></div>
       <p class="file-list__state" id="mediaLoading">영상을 불러오는 중입니다…</p>
       <p class="file-list__state" id="mediaEmpty" hidden></p>
