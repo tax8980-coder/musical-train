@@ -423,7 +423,7 @@
           '<h1 class="article__title">' + esc(p.title) + '</h1>' +
           '<div class="article__meta"><time datetime="' + esc(p.date) + '">' + fmtDate(p.date) + '</time>' +
           '<span class="article__author">세무법인 지율 · 손창용 세무사</span>' +
-          (SHOW_VIEWS ? '<span class="article__views" id="articleViews" title="조회수">조회 ' + fmtViews(p.views) + '</span>' : '') + '</div>' +
+          (SHOW_VIEWS ? '<span class="article__views" id="articleViews" title="2026년 8월 집계 시작 이후 열람 수(사람 방문만)">조회 ' + fmtViews(p.views_h || p.views) + '</span>' : '') + '</div>' +
           '</header>' +
           '<div class="article__body prose">' + (p.content_html || '') + '</div>' +
           '<footer class="article__foot">' +

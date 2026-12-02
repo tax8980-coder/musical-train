@@ -2307,6 +2307,9 @@ class Handler(SimpleHTTPRequestHandler):
                 if p.get("slug") == slug:
                     post = dict(p)  # 캐시 원본 보존
                     post["views"] = get_post_views(slug)
+                    # 글 화면에 보여줄 조회수는 목록(인기 칼럼)과 같은 자 — 방문통계 누적.
+                    # post_views 는 배포 때 초기화되므로 폴백용으로만 함께 보낸다.
+                    post["views_h"] = int(get_page_views_map().get(slug, 0))
                     h = _primary_hub_for(p)   # 세목 허브(상단·하단 '세목별 목록' 링크용)
                     post["primary_hub"] = {"slug": h["slug"], "title": h["title"]} if h else None
                     self._send_json(200, {"ok": True, "post": post})
