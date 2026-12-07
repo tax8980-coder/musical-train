@@ -101535,37 +101535,67 @@
     {
       "day": "2026-12-07",
       "category": "ai",
-      "name": "ChatGPT-User",
+      "name": "Bytespider",
       "hits": 3
     },
     {
       "day": "2026-12-07",
       "category": "ai",
+      "name": "ChatGPT-User",
+      "hits": 12
+    },
+    {
+      "day": "2026-12-07",
+      "category": "ai",
       "name": "OAI-SearchBot",
-      "hits": 13
+      "hits": 23
     },
     {
       "day": "2026-12-07",
       "category": "ai",
       "name": "PerplexityBot",
-      "hits": 4
+      "hits": 28
     },
     {
       "day": "2026-12-07",
       "category": "ai",
       "name": "__total__",
-      "hits": 20
+      "hits": 66
     },
     {
       "day": "2026-12-07",
       "category": "aipage",
-      "name": "ChatGPT-User|/",
+      "name": "Bytespider|/column/baeuja-janyeoege-jigeuphan-geupyeo-biyongeuro",
       "hits": 1
     },
     {
       "day": "2026-12-07",
       "category": "aipage",
+      "name": "Bytespider|/column/bumoga-janyeoege-ssage-palmyeon-chwideukseneun",
+      "hits": 1
+    },
+    {
+      "day": "2026-12-07",
+      "category": "aipage",
+      "name": "Bytespider|/column/company-car-purchase-method-2026",
+      "hits": 1
+    },
+    {
+      "day": "2026-12-07",
+      "category": "aipage",
+      "name": "ChatGPT-User|/",
+      "hits": 5
+    },
+    {
+      "day": "2026-12-07",
+      "category": "aipage",
       "name": "ChatGPT-User|/column/2026nyeon-janyeoseaekgongje-yeonryeonggijun",
+      "hits": 2
+    },
+    {
+      "day": "2026-12-07",
+      "category": "aipage",
+      "name": "ChatGPT-User|/column/2026nyeon-yeonmaljeongsan-gyoyukbi-wolseaek",
       "hits": 1
     },
     {
@@ -101577,14 +101607,32 @@
     {
       "day": "2026-12-07",
       "category": "aipage",
-      "name": "OAI-SearchBot|/column/2026nyeon-tonghapgoyongseaekgongjeui",
+      "name": "ChatGPT-User|/column/naeilchaeumgongje-gieopbudamgeum-yeongu",
       "hits": 1
     },
     {
       "day": "2026-12-07",
       "category": "aipage",
-      "name": "OAI-SearchBot|/column/baeuja-janyeoege-jigeuphan-geupyeo-biyongeuro",
+      "name": "ChatGPT-User|/column/saeopyong-sinyongkadeuro-gyeoljehamyeon",
       "hits": 1
+    },
+    {
+      "day": "2026-12-07",
+      "category": "aipage",
+      "name": "ChatGPT-User|/yearend-check.html",
+      "hits": 1
+    },
+    {
+      "day": "2026-12-07",
+      "category": "aipage",
+      "name": "OAI-SearchBot|/column/2026nyeon-tonghapgoyongseaekgongjeui",
+      "hits": 2
+    },
+    {
+      "day": "2026-12-07",
+      "category": "aipage",
+      "name": "OAI-SearchBot|/column/baeuja-janyeoege-jigeuphan-geupyeo-biyongeuro",
+      "hits": 2
     },
     {
       "day": "2026-12-07",
@@ -101607,20 +101655,38 @@
     {
       "day": "2026-12-07",
       "category": "aipage",
+      "name": "OAI-SearchBot|/column/company-house-ceo-expenses",
+      "hits": 2
+    },
+    {
+      "day": "2026-12-07",
+      "category": "aipage",
       "name": "OAI-SearchBot|/column/daepyoja-gajigeupgeum-wae-bangchihamyeon-an",
+      "hits": 2
+    },
+    {
+      "day": "2026-12-07",
+      "category": "aipage",
+      "name": "OAI-SearchBot|/column/e-filing-tax-credit-agent-2026",
       "hits": 1
     },
     {
       "day": "2026-12-07",
       "category": "aipage",
       "name": "OAI-SearchBot|/column/gaeinsaeopjaga-saeopyong-yuhyeongjasaneul",
-      "hits": 1
+      "hits": 2
     },
     {
       "day": "2026-12-07",
       "category": "aipage",
       "name": "OAI-SearchBot|/column/georaecheoga-segeumgyesanseoreul-balgeuphaji",
-      "hits": 2
+      "hits": 3
+    },
+    {
+      "day": "2026-12-07",
+      "category": "aipage",
+      "name": "OAI-SearchBot|/column/gyeolhon-chulsan-jageum-1eok-woneul-jeungyeose",
+      "hits": 1
     },
     {
       "day": "2026-12-07",
@@ -101643,8 +101709,62 @@
     {
       "day": "2026-12-07",
       "category": "aipage",
+      "name": "OAI-SearchBot|/column/tongsangimgeumi-pyeonggyunimgeumboda-nopeumyeon",
+      "hits": 1
+    },
+    {
+      "day": "2026-12-07",
+      "category": "aipage",
+      "name": "PerplexityBot|/column/2026-sejegaepyeonan-jungsimeuro-goga-1jutaek",
+      "hits": 1
+    },
+    {
+      "day": "2026-12-07",
+      "category": "aipage",
+      "name": "PerplexityBot|/column/2026nyeon-tonghapgoyongseaekgongjeui",
+      "hits": 1
+    },
+    {
+      "day": "2026-12-07",
+      "category": "aipage",
+      "name": "PerplexityBot|/column/2026nyeon-yeonmaljeongsan-gyoyukbi-wolseaek",
+      "hits": 2
+    },
+    {
+      "day": "2026-12-07",
+      "category": "aipage",
       "name": "PerplexityBot|/column/ai-chatgpt-claude-perplexity-gemini-gemi-3b6868d0",
       "hits": 1
+    },
+    {
+      "day": "2026-12-07",
+      "category": "aipage",
+      "name": "PerplexityBot|/column/bad-debt-vat-credit-2year",
+      "hits": 3
+    },
+    {
+      "day": "2026-12-07",
+      "category": "aipage",
+      "name": "PerplexityBot|/column/baeuja-janyeoege-jigeuphan-geupyeo-biyongeuro",
+      "hits": 2
+    },
+    {
+      "day": "2026-12-07",
+      "category": "aipage",
+      "name": "PerplexityBot|/column/beopinjeonhwan-jungsogieop-tonghap-si",
+      "hits": 1
+    },
+    {
+      "day": "2026-12-07",
+      "category": "aipage",
+      "name": "PerplexityBot|/column/bumoga-janyeoege-ssage-palmyeon-chwideukseneun",
+      "hits": 1
+    },
+    {
+      "day": "2026-12-07",
+      "category": "aipage",
+      "name": "PerplexityBot|/column/company-car-purchase-method-2026",
+      "hits": 2
     },
     {
       "day": "2026-12-07",
@@ -101655,43 +101775,169 @@
     {
       "day": "2026-12-07",
       "category": "aipage",
+      "name": "PerplexityBot|/column/daepyoja-gajigeupgeum-wae-bangchihamyeon-an",
+      "hits": 1
+    },
+    {
+      "day": "2026-12-07",
+      "category": "aipage",
+      "name": "PerplexityBot|/column/gaeinsaeopjaga-saeopyong-yuhyeongjasaneul",
+      "hits": 2
+    },
+    {
+      "day": "2026-12-07",
+      "category": "aipage",
+      "name": "PerplexityBot|/column/georaecheoga-segeumgyesanseoreul-balgeuphaji",
+      "hits": 1
+    },
+    {
+      "day": "2026-12-07",
+      "category": "aipage",
+      "name": "PerplexityBot|/column/jagaunjeonbojogeum-wol-20manwon-bigwase",
+      "hits": 1
+    },
+    {
+      "day": "2026-12-07",
+      "category": "aipage",
+      "name": "PerplexityBot|/column/support-conditioned-gift-civil-vs-tax",
+      "hits": 2
+    },
+    {
+      "day": "2026-12-07",
+      "category": "aipage",
+      "name": "PerplexityBot|/column/tonghapgoyongseaekgongje-sangsigeunroja",
+      "hits": 2
+    },
+    {
+      "day": "2026-12-07",
+      "category": "aipage",
       "name": "PerplexityBot|/column/two-workplaces-separate-accounting-127-10",
+      "hits": 1
+    },
+    {
+      "day": "2026-12-07",
+      "category": "aipage",
+      "name": "PerplexityBot|/contact.html",
+      "hits": 1
+    },
+    {
+      "day": "2026-12-07",
+      "category": "aipage",
+      "name": "PerplexityBot|/resources.html",
       "hits": 1
     },
     {
       "day": "2026-12-07",
       "category": "bot",
       "name": "generic",
-      "hits": 115
+      "hits": 251
     },
     {
       "day": "2026-12-07",
       "category": "dwell",
       "name": "cnt|/",
-      "hits": 9
+      "hits": 20
+    },
+    {
+      "day": "2026-12-07",
+      "category": "dwell",
+      "name": "cnt|/calculator.html",
+      "hits": 2
+    },
+    {
+      "day": "2026-12-07",
+      "category": "dwell",
+      "name": "cnt|/cardnews.html",
+      "hits": 1
+    },
+    {
+      "day": "2026-12-07",
+      "category": "dwell",
+      "name": "cnt|/column/2026nyeon-janyeoseaekgongje-yeonryeonggijun",
+      "hits": 1
+    },
+    {
+      "day": "2026-12-07",
+      "category": "dwell",
+      "name": "cnt|/column/2026nyeon-tonghapgoyongseaekgongje-2025nyeon",
+      "hits": 3
     },
     {
       "day": "2026-12-07",
       "category": "dwell",
       "name": "cnt|/column/2026nyeon-tonghapgoyongseaekgongjeui",
+      "hits": 2
+    },
+    {
+      "day": "2026-12-07",
+      "category": "dwell",
+      "name": "cnt|/column/2026nyeon-yeonmaljeongsan-gyoyukbi-wolseaek",
       "hits": 1
     },
     {
       "day": "2026-12-07",
       "category": "dwell",
       "name": "cnt|/column/2027nyeonbuteo-sangyonggeunrosodeuk",
-      "hits": 2
+      "hits": 4
     },
     {
       "day": "2026-12-07",
       "category": "dwell",
       "name": "cnt|/column/ai-chatgpt-claude-perplexity-gemini-gemi-3b6868d0",
-      "hits": 3
+      "hits": 6
+    },
+    {
+      "day": "2026-12-07",
+      "category": "dwell",
+      "name": "cnt|/column/bad-debt-vat-credit-2year",
+      "hits": 1
     },
     {
       "day": "2026-12-07",
       "category": "dwell",
       "name": "cnt|/column/budongsan-maegak-chwideuk-junggaesusuryo",
+      "hits": 2
+    },
+    {
+      "day": "2026-12-07",
+      "category": "dwell",
+      "name": "cnt|/column/bumo-jutaek-musangeoju-jeungyeose",
+      "hits": 1
+    },
+    {
+      "day": "2026-12-07",
+      "category": "dwell",
+      "name": "cnt|/column/company-house-ceo-expenses",
+      "hits": 1
+    },
+    {
+      "day": "2026-12-07",
+      "category": "dwell",
+      "name": "cnt|/column/jagaunjeonbojogeum-wol-20manwon-bigwase",
+      "hits": 1
+    },
+    {
+      "day": "2026-12-07",
+      "category": "dwell",
+      "name": "cnt|/column/jecheokgigan-3gaewol-ihamyeon-2025du33014",
+      "hits": 1
+    },
+    {
+      "day": "2026-12-07",
+      "category": "dwell",
+      "name": "cnt|/column/jibun-eopi-beopin-gan-tujahago-suikman-nanwo",
+      "hits": 2
+    },
+    {
+      "day": "2026-12-07",
+      "category": "dwell",
+      "name": "cnt|/column/naeilchaeumgongje-gieopbudamgeum-yeongu",
+      "hits": 1
+    },
+    {
+      "day": "2026-12-07",
+      "category": "dwell",
+      "name": "cnt|/column/oegukingeunroja-19-danilseyul-2026du30395",
       "hits": 1
     },
     {
@@ -101704,49 +101950,187 @@
       "day": "2026-12-07",
       "category": "dwell",
       "name": "cnt|/column/presale-right-acquisition-date-2024du54560",
+      "hits": 6
+    },
+    {
+      "day": "2026-12-07",
+      "category": "dwell",
+      "name": "cnt|/column/pyeeophan-beopine-nameun-gajigeupgeum-hoesuhaji",
       "hits": 1
     },
     {
       "day": "2026-12-07",
       "category": "dwell",
       "name": "cnt|/column/saeopyong-sinyongkadeuro-gyeoljehamyeon",
+      "hits": 2
+    },
+    {
+      "day": "2026-12-07",
+      "category": "dwell",
+      "name": "cnt|/column/tonghapgoyongseaekgongje-sangsigeunroja",
       "hits": 1
     },
     {
       "day": "2026-12-07",
       "category": "dwell",
+      "name": "cnt|/column/tongsangimgeumi-pyeonggyunimgeumboda-nopeumyeon",
+      "hits": 1
+    },
+    {
+      "day": "2026-12-07",
+      "category": "dwell",
+      "name": "cnt|/column/worker-succession-headcount-2022du53921",
+      "hits": 2
+    },
+    {
+      "day": "2026-12-07",
+      "category": "dwell",
+      "name": "cnt|/faq.html",
+      "hits": 1
+    },
+    {
+      "day": "2026-12-07",
+      "category": "dwell",
+      "name": "cnt|/intro.html",
+      "hits": 1
+    },
+    {
+      "day": "2026-12-07",
+      "category": "dwell",
+      "name": "cnt|/media.html",
+      "hits": 1
+    },
+    {
+      "day": "2026-12-07",
+      "category": "dwell",
+      "name": "cnt|/resources.html",
+      "hits": 2
+    },
+    {
+      "day": "2026-12-07",
+      "category": "dwell",
+      "name": "cnt|/tax-credit",
+      "hits": 1
+    },
+    {
+      "day": "2026-12-07",
+      "category": "dwell",
+      "name": "cnt|/yearend-check.html",
+      "hits": 3
+    },
+    {
+      "day": "2026-12-07",
+      "category": "dwell",
       "name": "cnt|__all__",
-      "hits": 20
+      "hits": 75
     },
     {
       "day": "2026-12-07",
       "category": "dwell",
       "name": "sum|/",
-      "hits": 71
+      "hits": 149
+    },
+    {
+      "day": "2026-12-07",
+      "category": "dwell",
+      "name": "sum|/calculator.html",
+      "hits": 16
+    },
+    {
+      "day": "2026-12-07",
+      "category": "dwell",
+      "name": "sum|/cardnews.html",
+      "hits": 7
+    },
+    {
+      "day": "2026-12-07",
+      "category": "dwell",
+      "name": "sum|/column/2026nyeon-janyeoseaekgongje-yeonryeonggijun",
+      "hits": 198
+    },
+    {
+      "day": "2026-12-07",
+      "category": "dwell",
+      "name": "sum|/column/2026nyeon-tonghapgoyongseaekgongje-2025nyeon",
+      "hits": 738
     },
     {
       "day": "2026-12-07",
       "category": "dwell",
       "name": "sum|/column/2026nyeon-tonghapgoyongseaekgongjeui",
-      "hits": 96
+      "hits": 285
+    },
+    {
+      "day": "2026-12-07",
+      "category": "dwell",
+      "name": "sum|/column/2026nyeon-yeonmaljeongsan-gyoyukbi-wolseaek",
+      "hits": 507
     },
     {
       "day": "2026-12-07",
       "category": "dwell",
       "name": "sum|/column/2027nyeonbuteo-sangyonggeunrosodeuk",
-      "hits": 35
+      "hits": 41
     },
     {
       "day": "2026-12-07",
       "category": "dwell",
       "name": "sum|/column/ai-chatgpt-claude-perplexity-gemini-gemi-3b6868d0",
-      "hits": 126
+      "hits": 182
+    },
+    {
+      "day": "2026-12-07",
+      "category": "dwell",
+      "name": "sum|/column/bad-debt-vat-credit-2year",
+      "hits": 14
     },
     {
       "day": "2026-12-07",
       "category": "dwell",
       "name": "sum|/column/budongsan-maegak-chwideuk-junggaesusuryo",
-      "hits": 22
+      "hits": 100
+    },
+    {
+      "day": "2026-12-07",
+      "category": "dwell",
+      "name": "sum|/column/bumo-jutaek-musangeoju-jeungyeose",
+      "hits": 60
+    },
+    {
+      "day": "2026-12-07",
+      "category": "dwell",
+      "name": "sum|/column/company-house-ceo-expenses",
+      "hits": 49
+    },
+    {
+      "day": "2026-12-07",
+      "category": "dwell",
+      "name": "sum|/column/jagaunjeonbojogeum-wol-20manwon-bigwase",
+      "hits": 198
+    },
+    {
+      "day": "2026-12-07",
+      "category": "dwell",
+      "name": "sum|/column/jecheokgigan-3gaewol-ihamyeon-2025du33014",
+      "hits": 6
+    },
+    {
+      "day": "2026-12-07",
+      "category": "dwell",
+      "name": "sum|/column/jibun-eopi-beopin-gan-tujahago-suikman-nanwo",
+      "hits": 70
+    },
+    {
+      "day": "2026-12-07",
+      "category": "dwell",
+      "name": "sum|/column/naeilchaeumgongje-gieopbudamgeum-yeongu",
+      "hits": 87
+    },
+    {
+      "day": "2026-12-07",
+      "category": "dwell",
+      "name": "sum|/column/oegukingeunroja-19-danilseyul-2026du30395",
+      "hits": 197
     },
     {
       "day": "2026-12-07",
@@ -101758,25 +102142,85 @@
       "day": "2026-12-07",
       "category": "dwell",
       "name": "sum|/column/presale-right-acquisition-date-2024du54560",
-      "hits": 3
+      "hits": 54
+    },
+    {
+      "day": "2026-12-07",
+      "category": "dwell",
+      "name": "sum|/column/pyeeophan-beopine-nameun-gajigeupgeum-hoesuhaji",
+      "hits": 152
     },
     {
       "day": "2026-12-07",
       "category": "dwell",
       "name": "sum|/column/saeopyong-sinyongkadeuro-gyeoljehamyeon",
-      "hits": 32
+      "hits": 108
+    },
+    {
+      "day": "2026-12-07",
+      "category": "dwell",
+      "name": "sum|/column/tonghapgoyongseaekgongje-sangsigeunroja",
+      "hits": 1172
+    },
+    {
+      "day": "2026-12-07",
+      "category": "dwell",
+      "name": "sum|/column/tongsangimgeumi-pyeonggyunimgeumboda-nopeumyeon",
+      "hits": 229
+    },
+    {
+      "day": "2026-12-07",
+      "category": "dwell",
+      "name": "sum|/column/worker-succession-headcount-2022du53921",
+      "hits": 28
+    },
+    {
+      "day": "2026-12-07",
+      "category": "dwell",
+      "name": "sum|/faq.html",
+      "hits": 10
+    },
+    {
+      "day": "2026-12-07",
+      "category": "dwell",
+      "name": "sum|/intro.html",
+      "hits": 31
+    },
+    {
+      "day": "2026-12-07",
+      "category": "dwell",
+      "name": "sum|/media.html",
+      "hits": 18
+    },
+    {
+      "day": "2026-12-07",
+      "category": "dwell",
+      "name": "sum|/resources.html",
+      "hits": 46
+    },
+    {
+      "day": "2026-12-07",
+      "category": "dwell",
+      "name": "sum|/tax-credit",
+      "hits": 15
+    },
+    {
+      "day": "2026-12-07",
+      "category": "dwell",
+      "name": "sum|/yearend-check.html",
+      "hits": 56
     },
     {
       "day": "2026-12-07",
       "category": "dwell",
       "name": "sum|__all__",
-      "hits": 549
+      "hits": 4987
     },
     {
       "day": "2026-12-07",
       "category": "page",
       "name": "/",
-      "hits": 61
+      "hits": 108
     },
     {
       "day": "2026-12-07",
@@ -101788,13 +102232,13 @@
       "day": "2026-12-07",
       "category": "page",
       "name": "/calculator.html",
-      "hits": 1
+      "hits": 2
     },
     {
       "day": "2026-12-07",
       "category": "page",
       "name": "/cardnews.html",
-      "hits": 1
+      "hits": 3
     },
     {
       "day": "2026-12-07",
@@ -101812,13 +102256,13 @@
       "day": "2026-12-07",
       "category": "page",
       "name": "/column/2026nyeon-janyeoseaekgongje-yeonryeonggijun",
-      "hits": 1
+      "hits": 4
     },
     {
       "day": "2026-12-07",
       "category": "page",
       "name": "/column/2026nyeon-tonghapgoyongseaekgongje-2025nyeon",
-      "hits": 1
+      "hits": 5
     },
     {
       "day": "2026-12-07",
@@ -101830,25 +102274,31 @@
       "day": "2026-12-07",
       "category": "page",
       "name": "/column/2026nyeon-tonghapgoyongseaekgongjeui",
-      "hits": 3
+      "hits": 5
     },
     {
       "day": "2026-12-07",
       "category": "page",
       "name": "/column/2026nyeon-yeonmaljeongsan-gyoyukbi-wolseaek",
-      "hits": 1
+      "hits": 2
     },
     {
       "day": "2026-12-07",
       "category": "page",
       "name": "/column/2027nyeonbuteo-sangyonggeunrosodeuk",
-      "hits": 3
+      "hits": 6
     },
     {
       "day": "2026-12-07",
       "category": "page",
       "name": "/column/ai-chatgpt-claude-perplexity-gemini-gemi-3b6868d0",
-      "hits": 4
+      "hits": 7
+    },
+    {
+      "day": "2026-12-07",
+      "category": "page",
+      "name": "/column/bad-debt-vat-credit-2year",
+      "hits": 6
     },
     {
       "day": "2026-12-07",
@@ -101878,13 +102328,13 @@
       "day": "2026-12-07",
       "category": "page",
       "name": "/column/budongsan-maegak-chwideuk-junggaesusuryo",
-      "hits": 3
+      "hits": 5
     },
     {
       "day": "2026-12-07",
       "category": "page",
       "name": "/column/bumo-jutaek-musangeoju-jeungyeose",
-      "hits": 2
+      "hits": 4
     },
     {
       "day": "2026-12-07",
@@ -101902,13 +102352,13 @@
       "day": "2026-12-07",
       "category": "page",
       "name": "/column/company-car-purchase-method-2026",
-      "hits": 3
+      "hits": 4
     },
     {
       "day": "2026-12-07",
       "category": "page",
       "name": "/column/company-house-ceo-expenses",
-      "hits": 5
+      "hits": 8
     },
     {
       "day": "2026-12-07",
@@ -101926,7 +102376,7 @@
       "day": "2026-12-07",
       "category": "page",
       "name": "/column/daebeopwon-panryedeungeul-2005du10453",
-      "hits": 3
+      "hits": 4
     },
     {
       "day": "2026-12-07",
@@ -101944,7 +102394,7 @@
       "day": "2026-12-07",
       "category": "page",
       "name": "/column/employment-credit-fulltime-worker-2026",
-      "hits": 1
+      "hits": 2
     },
     {
       "day": "2026-12-07",
@@ -101968,7 +102418,7 @@
       "day": "2026-12-07",
       "category": "page",
       "name": "/column/georaecheoga-segeumgyesanseoreul-balgeuphaji",
-      "hits": 2
+      "hits": 5
     },
     {
       "day": "2026-12-07",
@@ -101992,31 +102442,31 @@
       "day": "2026-12-07",
       "category": "page",
       "name": "/column/jagaunjeonbojogeum-wol-20manwon-bigwase",
-      "hits": 2
-    },
-    {
-      "day": "2026-12-07",
-      "category": "page",
-      "name": "/column/jasansujeungiik-semujojeong-bangbeope-ttara",
-      "hits": 1
-    },
-    {
-      "day": "2026-12-07",
-      "category": "page",
-      "name": "/column/jecheokgigan-3gaewol-ihamyeon-2025du33014",
-      "hits": 1
-    },
-    {
-      "day": "2026-12-07",
-      "category": "page",
-      "name": "/column/jeonsedaechul-gapgo-itdamyeon-kkok-chaenggiseyo",
       "hits": 3
     },
     {
       "day": "2026-12-07",
       "category": "page",
+      "name": "/column/jasansujeungiik-semujojeong-bangbeope-ttara",
+      "hits": 3
+    },
+    {
+      "day": "2026-12-07",
+      "category": "page",
+      "name": "/column/jecheokgigan-3gaewol-ihamyeon-2025du33014",
+      "hits": 4
+    },
+    {
+      "day": "2026-12-07",
+      "category": "page",
+      "name": "/column/jeonsedaechul-gapgo-itdamyeon-kkok-chaenggiseyo",
+      "hits": 4
+    },
+    {
+      "day": "2026-12-07",
+      "category": "page",
       "name": "/column/jibun-eopi-beopin-gan-tujahago-suikman-nanwo",
-      "hits": 1
+      "hits": 3
     },
     {
       "day": "2026-12-07",
@@ -102028,7 +102478,7 @@
       "day": "2026-12-07",
       "category": "page",
       "name": "/column/naeilchaeumgongje-gieopbudamgeum-yeongu",
-      "hits": 1
+      "hits": 2
     },
     {
       "day": "2026-12-07",
@@ -102040,7 +102490,7 @@
       "day": "2026-12-07",
       "category": "page",
       "name": "/column/oegukingeunroja-19-danilseyul-2026du30395",
-      "hits": 1
+      "hits": 2
     },
     {
       "day": "2026-12-07",
@@ -102052,19 +102502,19 @@
       "day": "2026-12-07",
       "category": "page",
       "name": "/column/presale-right-acquisition-date-2024du54560",
-      "hits": 5
+      "hits": 13
     },
     {
       "day": "2026-12-07",
       "category": "page",
       "name": "/column/pyeeophan-beopine-nameun-gajigeupgeum-hoesuhaji",
-      "hits": 3
+      "hits": 5
     },
     {
       "day": "2026-12-07",
       "category": "page",
       "name": "/column/saeopyong-sinyongkadeuro-gyeoljehamyeon",
-      "hits": 4
+      "hits": 5
     },
     {
       "day": "2026-12-07",
@@ -102082,7 +102532,7 @@
       "day": "2026-12-07",
       "category": "page",
       "name": "/column/seomyeonbeopgyusodeuk2025-4683-2026-6-17",
-      "hits": 5
+      "hits": 6
     },
     {
       "day": "2026-12-07",
@@ -102094,7 +102544,13 @@
       "day": "2026-12-07",
       "category": "page",
       "name": "/column/support-conditioned-gift-civil-vs-tax",
-      "hits": 2
+      "hits": 3
+    },
+    {
+      "day": "2026-12-07",
+      "category": "page",
+      "name": "/column/tax-credit-carryover-merger-conversion",
+      "hits": 1
     },
     {
       "day": "2026-12-07",
@@ -102112,79 +102568,79 @@
       "day": "2026-12-07",
       "category": "page",
       "name": "/column/tonghapgoyongseaekgongje-sangsigeunroja",
-      "hits": 1
+      "hits": 3
     },
     {
       "day": "2026-12-07",
       "category": "page",
       "name": "/column/tongsangimgeumi-pyeonggyunimgeumboda-nopeumyeon",
-      "hits": 1
+      "hits": 2
     },
     {
       "day": "2026-12-07",
       "category": "page",
       "name": "/column/two-workplaces-separate-accounting-127-10",
-      "hits": 1
+      "hits": 2
     },
     {
       "day": "2026-12-07",
       "category": "page",
       "name": "/column/worker-succession-headcount-2022du53921",
-      "hits": 1
-    },
-    {
-      "day": "2026-12-07",
-      "category": "page",
-      "name": "/contact.html",
-      "hits": 3
-    },
-    {
-      "day": "2026-12-07",
-      "category": "page",
-      "name": "/corporate-tax",
-      "hits": 2
-    },
-    {
-      "day": "2026-12-07",
-      "category": "page",
-      "name": "/faq.html",
-      "hits": 3
-    },
-    {
-      "day": "2026-12-07",
-      "category": "page",
-      "name": "/income-tax",
-      "hits": 3
-    },
-    {
-      "day": "2026-12-07",
-      "category": "page",
-      "name": "/intro.html",
       "hits": 4
     },
     {
       "day": "2026-12-07",
       "category": "page",
+      "name": "/contact.html",
+      "hits": 4
+    },
+    {
+      "day": "2026-12-07",
+      "category": "page",
+      "name": "/corporate-tax",
+      "hits": 4
+    },
+    {
+      "day": "2026-12-07",
+      "category": "page",
+      "name": "/faq.html",
+      "hits": 6
+    },
+    {
+      "day": "2026-12-07",
+      "category": "page",
+      "name": "/income-tax",
+      "hits": 5
+    },
+    {
+      "day": "2026-12-07",
+      "category": "page",
+      "name": "/intro.html",
+      "hits": 9
+    },
+    {
+      "day": "2026-12-07",
+      "category": "page",
       "name": "/media.html",
-      "hits": 1
+      "hits": 2
     },
     {
       "day": "2026-12-07",
       "category": "page",
       "name": "/resources.html",
-      "hits": 3
+      "hits": 6
     },
     {
       "day": "2026-12-07",
       "category": "page",
       "name": "/tax-credit",
-      "hits": 2
+      "hits": 5
     },
     {
       "day": "2026-12-07",
       "category": "page",
       "name": "/transfer-inheritance-gift",
-      "hits": 2
+      "hits": 3
     },
     {
       "day": "2026-12-07",
@@ -102196,55 +102652,79 @@
       "day": "2026-12-07",
       "category": "page",
       "name": "/yearend-check.html",
-      "hits": 2
+      "hits": 7
     },
     {
       "day": "2026-12-07",
       "category": "pv",
       "name": "total",
-      "hits": 206
+      "hits": 349
     },
     {
       "day": "2026-12-07",
       "category": "refsite",
-      "name": "검색 · 구글",
+      "name": "SNS · 네이버블로그",
       "hits": 2
     },
     {
       "day": "2026-12-07",
       "category": "refsite",
+      "name": "검색 · 구글",
+      "hits": 8
+    },
+    {
+      "day": "2026-12-07",
+      "category": "refsite",
       "name": "검색 · 네이버",
-      "hits": 4
+      "hits": 17
     },
     {
       "day": "2026-12-07",
       "category": "refsite",
       "name": "검색 · 빙",
+      "hits": 2
+    },
+    {
+      "day": "2026-12-07",
+      "category": "refsite",
+      "name": "기타 · www.perplexity.ai",
       "hits": 1
     },
     {
       "day": "2026-12-07",
       "category": "refsite",
       "name": "직접 · 직접 유입/앱/북마크",
-      "hits": 111
+      "hits": 194
+    },
+    {
+      "day": "2026-12-07",
+      "category": "reftype",
+      "name": "SNS",
+      "hits": 2
     },
     {
       "day": "2026-12-07",
       "category": "reftype",
       "name": "검색",
-      "hits": 7
+      "hits": 27
+    },
+    {
+      "day": "2026-12-07",
+      "category": "reftype",
+      "name": "기타",
+      "hits": 1
     },
     {
       "day": "2026-12-07",
       "category": "reftype",
       "name": "직접",
-      "hits": 111
+      "hits": 194
     },
     {
       "day": "2026-12-07",
       "category": "search",
       "name": "Bingbot",
-      "hits": 13
+      "hits": 29
     },
     {
       "day": "2026-12-07",
@@ -102262,31 +102742,31 @@
       "day": "2026-12-07",
       "category": "search",
       "name": "Naver",
-      "hits": 2
+      "hits": 7
     },
     {
       "day": "2026-12-07",
       "category": "search",
       "name": "Naver-Yeti",
-      "hits": 18
+      "hits": 38
     },
     {
       "day": "2026-12-07",
       "category": "search",
       "name": "__total__",
-      "hits": 40
+      "hits": 82
     },
     {
       "day": "2026-12-07",
       "category": "search",
       "name": "facebook",
-      "hits": 5
+      "hits": 6
     },
     {
       "day": "2026-12-07",
       "category": "visitor",
       "name": "unique",
-      "hits": 100
+      "hits": 188
     }
   ]
 }
