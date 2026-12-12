@@ -37,7 +37,8 @@
   // opts.views : true 면 날짜 대신 조회수도 함께 보여준다.
   function card(p, opts) {
     opts = opts || {};
-    var href = '/column/' + encodeURIComponent(p.slug) + '?from=all';
+    // 매개변수 없는 대표 주소만 쓴다 — ?from=all 은 하는 일이 없으면서 중복 주소만 만들었다.
+    var href = '/column/' + encodeURIComponent(p.slug);
     var tagtxt = (p.tags || []).join(' · ');
     var head = opts.rank
       ? '<span class="post-row__rank" aria-hidden="true">' + opts.rank + '</span>'
@@ -405,13 +406,21 @@
           return '<a class="post-card__tag" href="/">' + esc(t) + '</a>';
         }).join('');
 
-        // 컨텍스트 노트: '어느 노트에서 왔는지'(?from=). 특정 노트 slug→그 노트,
-        // all(전체 목록)·미지정(직접 방문)→대표 노트로 폴백. (서버 SSR과 동일)
+        // 컨텍스트 노트: '어느 노트에서 왔는지'. 예전에는 주소에 ?from=<노트> 를 실었으나
+        // 같은 칼럼에 주소가 여러 개 생겨 검색엔진이 중복으로 수집했다(2026-12-12 제거).
+        // 이제는 **같은 사이트 안에서 넘어온 경우에만** referrer 의 경로로 노트를 알아낸다.
+        // (서버 Referrer-Policy 가 strict-origin-when-cross-origin 이라 같은 출처면 전체
+        //  주소가 넘어온다.) 알 수 없으면 대표 노트로 — 서버 SSR 이 그린 것과 같아진다.
         var notes = window.__NOTES || {};
-        var fromParam = new URLSearchParams(location.search).get('from');
         var ctx = null;
-        if (fromParam && notes[fromParam]) ctx = { slug: fromParam, title: notes[fromParam] };
-        else ctx = p.primary_hub || null;
+        try {
+          var ref = document.referrer || '';
+          if (ref && ref.indexOf(location.origin + '/') === 0) {
+            var rs = decodeURIComponent(new URL(ref).pathname).replace(/^\/+|\/+$/g, '');
+            if (rs && notes[rs]) ctx = { slug: rs, title: notes[rs] };
+          }
+        } catch (e) { /* referrer 를 못 읽어도 대표 노트로 간다 */ }
+        if (!ctx) ctx = p.primary_hub || null;
         var hubTop = ctx ? ' <a class="article__back-hub" href="/' + encodeURIComponent(ctx.slug) + '">' + esc(ctx.title) + '</a>' : '';
         var moreBtn = ctx ? '<a class="btn btn--outline btn--sm" href="/' + encodeURIComponent(ctx.slug) + '">' + esc(ctx.title) + '에서 더 보기</a> ' : '';
 

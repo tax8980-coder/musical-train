@@ -214,7 +214,7 @@ def canon_page_path(path):
     """통계용 경로 정규화.
 
     홈이 '/' 와 '/index.html' 두 키로 쪼개져 인기페이지·체류시간이 따로 잡히던
-    문제를 막는다. 쿼리(?from=all 등)와 앵커를 떼고 홈 표기를 '/' 하나로 모은다.
+    문제를 막는다. 쿼리(?tab= 등)와 앵커를 떼고 홈 표기를 '/' 하나로 모은다.
     기록 시점과 집계 시점 양쪽에서 부르므로 옛 데이터도 합쳐져 보인다."""
     p = str(path or "")
     for sep in ("?", "#"):
@@ -1339,18 +1339,18 @@ def _post_emoji(post):
     return "📄"
 
 
-def _render_post_cards(posts, views=None, from_note=None, ranked=False, show_views=False):
+def _render_post_cards(posts, views=None, ranked=False, show_views=False):
     """홈·허브 칼럼 목록(리스트형): 이모지+제목(2~3줄) · 세목 · 작성일자.
-    from_note: 이 목록이 속한 노트(허브 slug 또는 'all'). 칼럼 링크에 ?from=… 로 실어
-    칼럼 상단/하단에 '어느 노트에서 왔는지'를 표시한다.
+    칼럼 링크는 **매개변수 없는 대표 주소**(/column/<slug>)만 쓴다 — 예전에는 ?from=<노트> 를
+    실어 '어느 노트에서 왔는지'를 표시했으나, 같은 칼럼에 주소가 여러 개 생겨(?from=all,
+    ?from=tax-credit …) 검색엔진에 중복 주소로 수집됐다. 지금은 칼럼 쪽에서 referrer 로
+    판단한다(assets/blog.js). 2026-12-12 변경.
     ranked: 이모지 대신 1,2,3… 순위 뱃지(인기 칼럼). show_views: 조회수도 표기.
     ※ 마크업은 assets/blog.js 의 card() 와 똑같이 유지할 것 — blog.js 가 이 HTML을 덮어쓴다."""
     out = []
     views = views or {}
     for i, p in enumerate(posts, 1):
         href = "/column/" + quote(p.get("slug", ""), safe="")
-        if from_note:
-            href += "?from=" + from_note
         tagtxt = " · ".join(p.get("tags") or [])
         head = ('<span class="post-row__rank" aria-hidden="true">%d</span>' % i) if ranked else (
             '<span class="post-row__emoji" aria-hidden="true">' + _post_emoji(p) + "</span>")
@@ -1480,11 +1480,11 @@ def _render_index_html(tab="popular"):
         return out
 
     for block in (
-        _render_post_cards(_as(hot30, "views30" if pv_30 else "views"), None, "all",
+        _render_post_cards(_as(hot30, "views30" if pv_30 else "views"),
                            ranked=True, show_views=True),
-        _render_post_cards(_as(hot, hot_key), None, "all", ranked=True, show_views=True),
-        _render_post_cards(recent, views, "all"),
-        _render_post_cards(posts, views, "all"),
+        _render_post_cards(_as(hot, hot_key), ranked=True, show_views=True),
+        _render_post_cards(recent, views),
+        _render_post_cards(posts, views),
     ):
         html = html.replace(
             '<li class="post-grid__loading">칼럼을 불러오는 중입니다…</li>', block, 1)
@@ -1583,7 +1583,7 @@ def _render_hub_html(hub_slug):
     canonical = SITE_ORIGIN + "/" + hub_slug
     full_title = _esc_html(hub["title"]) + " | 세무 칼럼 · 세무법인 지율"
     desc = _esc_html(hub["desc"])
-    cards = _render_post_cards(members, views, hub_slug)
+    cards = _render_post_cards(members, views)
     if not members:
         cards = '<li class="post-grid__empty" style="list-style:none;color:#5b6b7f">이 주제의 칼럼을 준비 중입니다.</li>'
 
@@ -1815,19 +1815,16 @@ def _render_related(p, posts):
     )
 
 
-def _render_article(p, posts=None, from_note=None):
+def _render_article(p, posts=None):
     tags = "".join(
         '<a class="post-card__tag" href="/">' + _esc_html(t) + "</a>"
         for t in (p.get("tags") or [])
     )
     date = p.get("date")
-    # 컨텍스트 노트: 온 곳(from) 기준. 특정 노트 slug→그 노트,
-    # 'all'(전체 목록에서 옴)·미지정(직접 방문)→대표 노트(POST_NOTE)로 폴백.
-    # ※ 예전에는 'all'이면 노트 링크를 숨겼으나, 세목 노트 바로가기가 사라져 보여 항상 노출한다.
-    if from_note and from_note in HUB_BY_SLUG:
-        ctx = HUB_BY_SLUG[from_note]
-    else:
-        ctx = _primary_hub_for(p)
+    # 컨텍스트 노트: 서버는 언제나 대표 노트(POST_NOTE)를 그린다.
+    # 예전에는 ?from=<노트> 로 '온 곳'을 받았지만 중복 주소가 생겨 없앴다(2026-12-12).
+    # 다른 노트에서 들어온 경우의 보정은 assets/blog.js 가 referrer 로 처리한다.
+    ctx = _primary_hub_for(p)
     hub_top = (' <a class="article__back-hub" href="/' + ctx["slug"] + '">' + _esc_html(ctx["title"]) + "</a>") if ctx else ""
     more_btn = ('<a class="btn btn--outline btn--sm" href="/' + ctx["slug"] + '">'
                 + _esc_html(ctx["title"]) + "에서 더 보기</a> ") if ctx else ""
@@ -1850,7 +1847,7 @@ def _render_article(p, posts=None, from_note=None):
     )
 
 
-def _render_post_html(slug, from_note=None):
+def _render_post_html(slug):
     """post.html 템플릿에 해당 칼럼의 제목·메타·본문·구조화데이터를 심어 반환."""
     html = _read_text(POST_TEMPLATE_PATH)
     all_posts = load_posts().get("posts", [])
@@ -1916,7 +1913,7 @@ def _render_post_html(slug, from_note=None):
     html = html.replace("</head>", notes_js + "</head>", 1)
 
     marker = '<p class="article__loading" id="articleLoading">칼럼을 불러오는 중입니다…</p>'
-    return html.replace(marker, _render_article(post, all_posts, from_note), 1)
+    return html.replace(marker, _render_article(post, all_posts), 1)
 
 
 # ---------------------------------------------------------------- handler
@@ -2395,7 +2392,7 @@ class Handler(SimpleHTTPRequestHandler):
         # ---- 홈 대표주소 통일: /index.html → / 301 ----
         # 홈이 두 주소로 노출되면 검색엔진 색인과 방문통계가 둘로 갈라진다.
         # canonical 은 이미 '/' 로 통일돼 있고, 여기서 주소 자체를 하나로 모은다.
-        # 쿼리스트링(?from=all 등)은 그대로 넘겨 유입 분석이 끊기지 않게 한다.
+        # 쿼리스트링(?tab= 등)은 그대로 넘겨 눌린 탭이 유지되게 한다.
         if parsed.path.lower() in ("/index.html", "/index.htm"):
             self.send_response(301)
             self.send_header("Location", "/" + (("?" + parsed.query) if parsed.query else ""))
@@ -2430,9 +2427,19 @@ class Handler(SimpleHTTPRequestHandler):
         # ---- 칼럼 본문: 경로형 /column/<slug> (대표 주소) ----
         m_col = re.match(r"^/column/([A-Za-z0-9\-_]+)$", parsed.path)
         if m_col:
+            # 중복 주소 정리(2026-12-12): 칼럼 본문은 쿼리를 쓰지 않으므로, 무엇이 붙어 있든
+            # 매개변수 없는 대표 주소로 301 한다. 예전 목록이 달던 ?from=all·?from=<허브> 와
+            # 외부에서 붙여 오는 utm_*·fbclid 까지 한 주소로 모인다(canonical 보다 확실하고,
+            # canonical 을 잘 안 보는 검색엔진에도 통한다). 리다이렉트를 따라가도 referrer 는
+            # 유지되므로 '어느 노트에서 왔는지' 표시는 그대로 동작한다.
+            if parsed.query:
+                self.send_response(301)
+                self.send_header("Location", "/column/" + quote(m_col.group(1), safe=""))
+                self.send_header("Content-Length", "0")
+                self.end_headers()
+                return
             try:
-                from_note = (query.get("from", [""])[0] or "").strip() or None
-                self._send_html(_render_post_html(m_col.group(1), from_note))
+                self._send_html(_render_post_html(m_col.group(1)))
                 return
             except Exception as exc:  # noqa: BLE001
                 self.log_error("SSR column failed: %s", exc)
