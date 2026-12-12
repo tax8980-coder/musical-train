@@ -1,4 +1,5 @@
-/* 홈 화면 방문 통계 띠 (2026-12-12)
+/* 방문 통계 띠 (2026-12-12 홈 → 2026-12-13 전 페이지 헤더로 확대)
+   - 13개 HTML 모두에 붙어 있다. 소개 아래 가로 띠는 그 영역이 있는 홈에만 생긴다.
    - /api/public-stats 의 '사람 기준' 누적 조회수·방문자 수만 보여 준다.
      크롤러 수·체류시간은 일반 방문자에게 의미가 없어 공개하지 않는다(서버에서도 안 내보냄).
    - 넓은 화면(≥1400px): 헤더 로고 왼쪽 빈 자리에 두 줄.
@@ -10,13 +11,16 @@
 
   var CSS = ''
     + '.site-header.is-static{position:relative}'
-    + '.jy-stat{font-size:.7rem;color:#6B7A8C;line-height:1.3}'
+    + '.jy-stat{font-size:.7rem;color:#3A4A5E;line-height:1.3}'
     + '.jy-stat b{font-size:.92rem;color:#1E3A5F;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:-.01em}'
-    /* 헤더 로고 왼쪽: 컨테이너(1120px) 바깥에 오른쪽 정렬로 붙인다 */
+    /* 헤더 로고 왼쪽: 컨테이너(1120px) 바깥에 오른쪽 정렬로 붙인다.
+       흰 헤더 위에서 또렷하도록 남색 바탕 + 흰 숫자 (2026-12-13, 옅은 회색 바탕은 글자와 구분이 안 됐음) */
     + '.jy-stat--hdr{position:absolute;top:50%;transform:translateY(-50%);'
-    + 'right:calc(50% + 560px + 16px);display:flex;flex-direction:column;gap:1px;'
-    + 'padding:7px 11px;border-radius:11px;background:#F4F8FD;border:1px solid #E3EBF5;white-space:nowrap;text-align:right}'
+    + 'right:calc(50% + 560px + 16px);display:flex;flex-direction:column;gap:2px;'
+    + 'padding:8px 13px;border-radius:11px;background:#1E3A5F;border:1px solid #1E3A5F;'
+    + 'box-shadow:0 2px 8px rgba(30,58,95,.18);white-space:nowrap;text-align:right;color:#D6E2F0;font-weight:600}'
     + '.jy-stat--hdr span{display:block}'
+    + '.jy-stat--hdr b{color:#fff;margin-left:4px}'
     + '@media (max-width:1399px){.jy-stat--hdr{display:none}}'
     /* 좁은 화면 대체: 소개 아래 가로 한 줄 */
     /* 소개 영역이 grid 라 끼워 넣은 줄이 한 칸에 갇히지 않도록 전체 폭을 쓰게 한다 */
