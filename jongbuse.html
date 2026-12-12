@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>종합부동산세 개정 시뮬레이터 | 세무법인 지율 - 손창용 세무사</title>
+<meta name="description" content="2026년 12월 2일 국회를 통과한 종합부동산세법 개정안을 반영해 2026년 현행 세액과 2027년·2028년 세액을 한 화면에서 비교합니다. 1세대 1주택 기본공제 14억원, 다주택 중과 폐지와 단일세율, 공정시장가액비율 하한 70%, 거주기간 기준 세액공제까지 단계별 계산 내역으로 보여 드립니다." />
+<link rel="canonical" href="https://taxin4u.com/jongbuse.html" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="세무법인 지율" />
+<meta property="og:title" content="종합부동산세 개정 시뮬레이터 | 세무법인 지율" />
+<meta property="og:description" content="개정 종합부동산세법(2026.12.2. 국회 통과) 기준으로 2026년 대비 2027년·2028년 세액 증감을 계산합니다." />
+<meta property="og:url" content="https://taxin4u.com/jongbuse.html" />
+<meta property="og:image" content="https://taxin4u.com/assets/images/og.png?v=4" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:locale" content="ko_KR" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="종합부동산세 개정 시뮬레이터 | 세무법인 지율" />
+<meta name="twitter:description" content="2026년 현행 대비 2027·2028년 종합부동산세 증감 비교." />
+<meta name="twitter:image" content="https://taxin4u.com/assets/images/og.png?v=4" />
+<link rel="icon" type="image/png" href="assets/images/favicon.png?v=2" />
+<link rel="apple-touch-icon" href="assets/images/apple-touch-icon.png?v=2" />
+<meta name="theme-color" content="#1E3A5F" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nanum+Brush+Script&display=swap" />
+<link rel="stylesheet" href="assets/styles.css?v=62" />
+<style>
+  .sub-hero + .section { padding-top: 36px; }
+  @media (max-width: 767px) { .sub-hero + .section { padding-top: 24px; } }
+
+  /* 개정 요약 */
+  .jb-sum { margin-top: 26px; border: 1px solid #e5e7eb; border-radius: 14px; background: #fff; padding: 20px 22px; }
+  .jb-sum h2 { font-size: 1.1rem; font-weight: 800; color: #1E3A5F; margin: 0 0 4px; }
+  .jb-sum .jb-lead { font-size: .9rem; color: #5b6b7f; line-height: 1.65; margin: 0 0 14px; }
+  .jb-tablewrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  table.jb-sumtable { width: 100%; border-collapse: collapse; font-size: .9rem; min-width: 560px; }
+  table.jb-sumtable th, table.jb-sumtable td { padding: 10px 10px; border-bottom: 1px solid #eef1f5; text-align: left; vertical-align: top; line-height: 1.6; }
+  table.jb-sumtable thead th { background: #1E3A5F; color: #fff; font-weight: 700; font-size: .88rem; white-space: nowrap; }
+  table.jb-sumtable tbody th { color: #1E3A5F; font-weight: 700; white-space: nowrap; }
+  table.jb-sumtable .jb-when { color: #C2410C; font-weight: 700; white-space: nowrap; }
+  .jb-sum .jb-foot { margin-top: 12px; font-size: .84rem; color: #5b6b7f; line-height: 1.7; }
+
+  /* 시뮬레이터 */
+  .jb-wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr); gap: 22px; align-items: start; }
+  @media (max-width: 899px) { .jb-wrap { grid-template-columns: minmax(0, 1fr); } }
+  .jb-panel { min-width: 0; background: #fff; border: 1px solid #e5e7eb; border-radius: 14px; padding: 20px 20px 22px; }
+  .jb-panel h2 { font-size: 1.05rem; font-weight: 700; color: #1E3A5F; margin: 0 0 4px; }
+  .jb-panel .jb-plead { font-size: .86rem; color: #5b6b7f; line-height: 1.6; margin: 0 0 16px; }
+
+  .jb-cases { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 16px; }
+  .jb-case { padding: 8px 13px; border-radius: 999px; border: 1px solid #D3E0F0; background: #EAF1FA; color: #1E3A5F; font-size: .85rem; font-weight: 700; cursor: pointer; }
+  .jb-case:hover { background: #D8E6F7; }
+  .jb-case.is-on { background: #1E3A5F; color: #fff; border-color: #1E3A5F; }
+
+  .f-row { margin-bottom: 14px; }
+  .f-row > label { display: block; font-size: .87rem; font-weight: 600; color: #1E3A5F; margin-bottom: 6px; }
+  .f-row select, .f-row input[type="number"] {
+    width: 100%; box-sizing: border-box; padding: 10px 12px; font-size: .98rem;
+    border: 1px solid #CBD5E1; border-radius: 9px; background: #fff; color: #1F2937;
+  }
+  .f-row input[type="number"] { text-align: right; font-variant-numeric: tabular-nums; }
+  .f-row select:focus, .f-row input:focus { outline: 2px solid #93C5FD; outline-offset: 1px; }
+  .f-row input[disabled] { background: #F3F4F6; color: #6b7280; }
+  .f-grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .f-hint { font-size: .78rem; color: #6b7280; margin-top: 5px; line-height: 1.55; }
+  .f-check { display: flex; align-items: flex-start; gap: 8px; font-size: .85rem; color: #1F2937; line-height: 1.5; margin-top: 4px; }
+  .f-check input { margin-top: 3px; width: 16px; height: 16px; flex: 0 0 auto; }
+
+  .jb-yearwrap { overflow-x: auto; -webkit-overflow-scrolling: touch; margin-bottom: 10px; }
+  table.jb-year { width: 100%; border-collapse: collapse; font-size: .86rem; min-width: 430px; }
+  table.jb-year th, table.jb-year td { padding: 7px 6px; border-bottom: 1px solid #eef1f5; }
+  table.jb-year thead th { background: #F3F7FC; color: #1E3A5F; text-align: center; font-weight: 700; white-space: nowrap; }
+  table.jb-year thead th:first-child { text-align: left; }
+  table.jb-year tbody th { text-align: left; font-weight: 600; color: #1E3A5F; white-space: normal; min-width: 128px; }
+  table.jb-year input[type="number"] { padding: 8px 9px; font-size: .9rem; min-width: 84px; }
+
+  .jb-badge { display: inline-block; margin-left: 5px; padding: 1px 7px; border-radius: 999px; background: #EAF1FA; color: #2A5A9A; font-size: .72rem; font-weight: 700; vertical-align: middle; }
+
+  /* 결과 */
+  .jb-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+  .jb-card { border: 1px solid #e5e7eb; border-radius: 12px; padding: 13px 13px 15px; background: #FBFCFE; min-width: 0; }
+  .jb-card.is-base { background: linear-gradient(135deg, #1E3A5F, #2A5A9A); border-color: #1E3A5F; }
+  .jb-card.is-base .jb-cy, .jb-card.is-base .jb-cv { color: #fff; }
+  .jb-card.is-base .jb-cd { color: #CFE0F5; }
+  .jb-cy { font-size: .82rem; font-weight: 700; color: #5b6b7f; }
+  .jb-cv { margin-top: 3px; font-size: 1.22rem; font-weight: 800; color: #1E3A5F; letter-spacing: -.02em; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; line-height: 1.35; }
+  .jb-cd { margin-top: 6px; font-size: .8rem; font-weight: 700; line-height: 1.45; }
+  .up { color: #B91C1C; } .down { color: #047857; } .same { color: #6b7280; }
+  .jb-card.is-base .up, .jb-card.is-base .down, .jb-card.is-base .same { color: #CFE0F5; }
+  /* 모바일에서는 금액이 길어 3열이 좁아지므로 연도별로 한 줄씩 쌓는다 */
+  @media (max-width: 560px) {
+    .jb-cards { grid-template-columns: 1fr; gap: 8px; }
+    .jb-card { display: grid; grid-template-columns: auto 1fr; align-items: baseline; column-gap: 10px; padding: 11px 13px 12px; }
+    .jb-cv { font-size: 1.14rem; text-align: right; }
+    .jb-cd { grid-column: 1 / -1; margin-top: 3px; font-size: .78rem; }
+    .jb-card .jb-cy:last-child { grid-column: 1 / -1; margin-top: 2px; }
+  }
+
+  .jb-bars { margin-top: 16px; }
+  .jb-bar { display: grid; grid-template-columns: 52px 1fr minmax(96px, auto); align-items: center; gap: 8px; margin: 8px 0; font-size: .82rem; color: #5b6b7f; }
+  .jb-track { display: block; height: 20px; border-radius: 6px; background: #EEF2F7; overflow: hidden; }
+  .jb-fill { display: block; height: 100%; border-radius: 6px; background: #2A5A9A; }
+  .jb-bar .n { text-align: right; font-weight: 700; color: #1E3A5F; font-variant-numeric: tabular-nums; }
+
+  .jb-msg { margin-top: 14px; font-size: .87rem; font-weight: 700; color: #1E3A5F; line-height: 1.6; }
+
+  .r-h { font-size: .95rem; font-weight: 700; color: #1E3A5F; margin: 22px 0 9px; }
+  .r-matrix-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  table.r-matrix { width: 100%; border-collapse: collapse; font-size: .87rem; min-width: 430px; }
+  table.r-matrix th, table.r-matrix td { padding: 8px 8px; border-bottom: 1px solid #eef1f5; white-space: nowrap; }
+  table.r-matrix thead th { background: #F3F7FC; color: #1E3A5F; text-align: right; font-size: .85rem; }
+  table.r-matrix thead th:first-child { text-align: left; }
+  table.r-matrix tbody th { text-align: left; font-weight: 600; color: #1E3A5F; white-space: normal; min-width: 150px; }
+  table.r-matrix tbody td { text-align: right; font-variant-numeric: tabular-nums; }
+  table.r-matrix tr.hl th, table.r-matrix tr.hl td { background: #F3F7FC; font-weight: 700; color: #1E3A5F; }
+  table.r-matrix tr.minus td { color: #2A5A9A; }
+  .r-cap { font-size: .8rem; color: #6b7280; line-height: 1.6; margin: 7px 0 0; }
+
+  .r-warn { margin-top: 14px; font-size: .84rem; line-height: 1.65; color: #92400E; background: #FFFBEB; border: 1px solid #FDE68A; border-radius: 10px; padding: 12px 15px; }
+  .r-warn b { color: #92400E; }
+  .r-note { margin-top: 14px; font-size: .84rem; color: #5b6b7f; line-height: 1.7; background: #F7F9FC; border: 1px solid #eef1f5; border-radius: 10px; padding: 13px 15px; }
+  .r-note b { color: #1E3A5F; }
+
+  .jb-adj { margin-top: 18px; border-top: 1px solid #eef1f5; padding-top: 14px; }
+  .jb-adj summary { font-size: .9rem; font-weight: 700; color: #1E3A5F; cursor: pointer; }
+  .jb-adj .f-hint { margin: 9px 0 10px; }
+
+  .calc-cta { margin-top: 20px; display: flex; flex-wrap: wrap; gap: 10px; }
+  .calc-cta a, .calc-cta button { flex: 1 1 170px; text-align: center; padding: 13px 16px; border-radius: 10px; font-size: .94rem; font-weight: 700; text-decoration: none; border: 0; cursor: pointer; font-family: inherit; }
+  .calc-cta .a1 { background: #3B82F6; color: #fff; }
+  .calc-cta .a1:hover { background: #2563EB; }
+  .calc-cta .a2 { background: #EAF1FA; color: #1E3A5F; border: 1px solid #D3E0F0; }
+  .calc-cta .a2:hover { background: #D8E6F7; }
+
+  .disclaimer { margin-top: 24px; font-size: .85rem; line-height: 1.75; color: #5b6b7f; background: #FFF7ED; border: 1px solid #FED7AA; border-left: 5px solid #F59E0B; border-radius: 10px; padding: 16px 18px; }
+  .disclaimer b { color: #92400E; }
+  .jb-src { margin-top: 14px; font-size: .82rem; color: #6b7280; line-height: 1.75; }
+  .jb-src b { color: #1E3A5F; }
+
+  @media print {
+    .site-header, .mobile-callbar, .jb-cases, .calc-cta, [data-site-footer] { display: none !important; }
+    .jb-wrap { grid-template-columns: 1fr; }
+    .jb-panel, .jb-sum { break-inside: avoid; }
+  }
+</style>
+</head>
+<body class="page-sub">
+<a class="skip-link" href="#main">본문으로 바로가기</a>
+
+<header class="site-header is-scrolled is-static" id="siteHeader">
+  <div class="container site-header__inner">
+    <a class="logo" href="/" aria-label="세무법인 지율 홈">
+      <img class="logo__img" src="assets/images/logo-brand.png?v=2" alt="세무법인 지율"
+           onload="this.closest('.logo').classList.add('has-img')" />
+      <span class="logo__fallback">
+        <span class="logo__mark" aria-hidden="true">
+          <svg viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg">
+            <defs><linearGradient id="hdrLogoG" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#1E3A5F"/><stop offset=".55" stop-color="#2A5A9A"/><stop offset="1" stop-color="#3B82F6"/>
+            </linearGradient></defs>
+            <rect width="40" height="40" rx="11" fill="url(#hdrLogoG)"/>
+            <g fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M11 13.5 H29"/><path d="M20 13.5 V19"/><path d="M20 19 L12 27.5"/><path d="M20 19 L28 27.5"/>
+            </g>
+          </svg>
+        </span>
+        <span class="logo__text">세무법인 <b>지율</b></span>
+      </span>
+      <span class="logo__brand">세무법인</span>
+    </a>
+    <nav class="gnb-sub" aria-label="바로가기">
+      <a href="/">세무칼럼</a>
+      <a href="calculator.html" aria-current="page">세금계산기</a>
+      <a href="intro.html"><span class="nav-label--wide">세무사/업무소개</span><span class="nav-label--narrow">업무분야</span></a>
+      <a href="media.html">언론·강의</a>
+      <a href="resources.html">자료실</a>
+      <a href="faq.html">자주 묻는 질문</a>
+      <a class="btn btn--primary btn--sm" href="contact.html"><span class="nav-label--wide">강의요청 및 상담문의</span><span class="nav-label--narrow">상담 문의</span></a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="sub-hero">
+    <div class="container">
+      <h1 class="sub-hero__title">종합부동산세 개정 시뮬레이터</h1>
+      <p class="sub-hero__lead">2026년 12월 2일 국회를 통과한 종합부동산세법 개정안을 반영했습니다.
+        같은 주택을 두고 <b>2026년 현행 세액</b>과 <b>2027년·2028년 세액</b>이 얼마나 달라지는지 한 화면에서 비교해 보세요.</p>
+    </div>
+  </section>
+
+
+  <section class="section">
+    <div class="container">
+      <div class="jb-wrap">
+        <!-- 입력 -->
+        <div class="jb-panel">
+          <h2>보유 현황 입력</h2>
+          <p class="jb-plead">대표 사례를 누르면 예시값이 채워집니다. 이후 모든 값을 바꿔 보실 수 있습니다.</p>
+
+          <div class="jb-cases" id="jbCases">
+            <button class="jb-case" type="button" data-case="live">실거주 1주택</button>
+            <button class="jb-case" type="button" data-case="non">미거주 1주택</button>
+            <button class="jb-case" type="button" data-case="multi">다주택</button>
+            <button class="jb-case" type="button" data-case="joint">부부 공동명의</button>
+            <button class="jb-case" type="button" data-case="corp">법인</button>
+            <button class="jb-case" type="button" data-case="land">종합합산 토지</button>
+          </div>
+
+          <div class="f-row">
+            <label for="jbMode">과세 유형</label>
+            <select id="jbMode">
+              <option value="single">1세대 1주택자</option>
+              <option value="other">그 밖의 개인(다주택 등)</option>
+              <option value="joint">부부 공동명의 1주택 비교</option>
+              <option value="corp">일반 법인(단일세율)</option>
+              <option value="land">종합합산과세대상 토지</option>
+              <option value="separate">별도합산과세대상 토지</option>
+            </select>
+            <p class="f-hint" id="jbModeNote"></p>
+          </div>
+
+          <div class="f-grid2">
+            <div class="f-row" id="jbCountWrap">
+              <label for="jbCount">세율 적용 주택 수</label>
+              <select id="jbCount">
+                <option value="1">1주택</option>
+                <option value="2">2주택</option>
+                <option value="3">3주택 이상</option>
+              </select>
+              <p class="f-hint">2028년부터는 주택 수와 무관한 단일세율입니다.</p>
+            </div>
+            <div class="f-row" id="jbResWrap">
+              <label for="jbResident">과세기준일 거주 여부</label>
+              <select id="jbResident">
+                <option value="yes">거주(부득이한 사유로 인한 간주 포함)</option>
+                <option value="no">미거주</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="f-row" id="jbShareWrap" hidden>
+            <label for="jbShare">특례 납세의무자 지분율(%)</label>
+            <input id="jbShare" type="number" min="50" max="99.99" step="0.01" value="50" />
+            <p class="f-hint">지분율 50%이면 나이·기간을 입력한 배우자를 특례 납세의무자로 봅니다.</p>
+          </div>
+
+          <div class="jb-yearwrap">
+            <table class="jb-year" id="jbInputs">
+              <thead><tr><th>연도별 입력</th><th>2026년</th><th>2027년</th><th>2028년</th></tr></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+          <p class="f-hint">공시가격은 시가가 아니라 <b>납세의무자별 공시가격 합계액</b>(공동명의는 주택 전체)이며 단위는 <b>억원</b>입니다.
+            나이·기간은 각 연도 <b>6월 1일</b> 기준으로 넣습니다.</p>
+          <label class="f-check"><input id="jbSync" type="checkbox" checked /> 2026년 공시가격을 바꾸면 2027·2028년에도 같이 적용</label>
+
+          <details class="jb-adj">
+            <summary>공제할 재산세액 · 세부담상한 보정 (선택)</summary>
+            <p class="f-hint">공제할 재산세액은 전체 재산세가 아니라 <b>종부세 과세표준에 대응하는 중복분</b>입니다.
+              세부담상한(150%) 초과세액도 별도로 산정한 금액을 넣습니다. 자료 없이 임의로 추정하지 않습니다. 단위: <b>만원</b>.</p>
+            <div class="jb-yearwrap">
+              <table class="jb-year" id="jbAdjust">
+                <thead><tr><th>구분</th><th>2026년</th><th>2027년</th><th>2028년</th></tr></thead>
+                <tbody></tbody>
+              </table>
+            </div>
+            <p class="f-hint">비워 두면 0으로 계산합니다. 법인 주택분에는 세부담상한이 적용되지 않습니다.</p>
+          </details>
+        </div>
+
+        <!-- 결과 -->
+        <div class="jb-panel">
+          <h2>2026년 대비 세액 증감</h2>
+          <p class="jb-plead" id="jbBasis"></p>
+          <div class="jb-cards" id="jbCards" aria-live="polite"></div>
+          <div class="jb-bars" id="jbBars"></div>
+          <p class="jb-msg" id="jbMsg"></p>
+          <div class="r-warn" id="jbWarn" hidden></div>
+
+          <div id="jbJointBox" hidden>
+            <h3 class="r-h">부부 공동명의 과세방식 비교</h3>
+            <div class="r-matrix-wrap"><table class="r-matrix" id="jbJoint"></table></div>
+            <p class="r-cap">개정법은 관할세무서장이 두 방식 중 <b>적은 금액</b>으로 결정·부과할 수 있도록 했습니다(개정 제10조의2제2항).
+              2026년은 유리한 방식으로 신청했다고 가정합니다. 양쪽 배우자의 거주 여부가 같은 사례만 계산합니다.</p>
+          </div>
+
+          <h3 class="r-h">연도별 계산 내역</h3>
+          <div class="r-matrix-wrap"><table class="r-matrix" id="jbDetail"></table></div>
+
+          <div class="calc-cta">
+            <a class="a1" href="contact.html">보유세 검토 상담하기</a>
+            <button class="a2" type="button" id="jbPrint">인쇄 / PDF 저장</button>
+          </div>
+
+          <div class="r-note">
+            <b>계산에 포함한 것</b> — 과세표준, 세율, 공제할 재산세액(입력분), 1세대 1주택 세액공제(고령자·장기보유/거주), 세부담상한 초과세액(입력분), 농어촌특별세 20%.<br />
+            <b>포함하지 않은 것</b> — 합산배제(임대주택·사원용주택 등), 주택 수 제외 특례, 1세대 1주택 특례주택 안분, 납부유예, 조특법 감면, 가산세, 원 단위 절사.
+            해당 특례가 있는 분은 이 결과를 신고용으로 쓰지 마시고 개별 검토를 받으시기 바랍니다.
+          </div>
+        </div>
+      </div>
+
+      <!-- 개정 요약: 시뮬레이터 아래에 둔다 -->
+      <div class="jb-sum">
+        <h2>무엇이 어떻게 바뀌나</h2>
+        <p class="jb-lead">개정법은 <b>2027년 1월 1일 시행</b>이고, 시행 이후 납세의무가 성립하는 분(2027년 6월 1일 과세기준일)부터 적용됩니다.
+          다만 종합합산 토지 세율은 <b>2028년 1월 1일</b>부터 시행합니다(부칙 제1조 단서).</p>
+        <div class="jb-tablewrap">
+          <table class="jb-sumtable">
+            <thead>
+              <tr><th>구분</th><th>현행(2026년)</th><th>개정</th><th>적용</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th>납세의무 기준<br />(주택분)</th>
+                <td>기본공제로만 판정</td>
+                <td>공시가격 합계가 <b>1세대 1주택 14억원</b>, 법인 0원, 그 밖 9억원을 초과하는 자<br />→ 거주 여부와 관계없이 14억원 이하 1주택은 과세 제외</td>
+                <td class="jb-when">2027년</td>
+              </tr>
+              <tr>
+                <th>기본공제</th>
+                <td>1세대 1주택 12억원<br />부부공동명의 각 9억원<br />그 밖 9억원</td>
+                <td>1세대 1주택 <b>거주 14억원 / 미거주 12억원</b><br />공동명의 1주택 <b>거주 9억원 / 미거주 6억원</b><br />그 밖 <b>4억원 + (5억원 × 거주주택가액 ÷ 주택가액 합계액)</b></td>
+                <td class="jb-when">2027년</td>
+              </tr>
+              <tr>
+                <th>공정시장가액비율</th>
+                <td>법정 하한 60%<br />(시행령 주택 60%·토지 100%)</td>
+                <td>주택·토지 모두 법정 하한 <b>70%</b>로 상향</td>
+                <td class="jb-when">2027년</td>
+              </tr>
+              <tr>
+                <th>주택분 세율</th>
+                <td>2주택 이하 0.5~2.7%<br />3주택 이상 0.5~5.0%(중과)</td>
+                <td>2027년: 2주택 이하 0.5~3.5% / 3주택 이상은 아래 단일세율<br />2028년부터: <b>주택 수와 무관한 단일세율 0.5~5.0%</b>(중과 폐지)</td>
+                <td class="jb-when">2027·2028년</td>
+              </tr>
+              <tr>
+                <th>법인 주택분 세율</th>
+                <td>2주택 이하 2.7% / 3주택 이상 5.0%</td>
+                <td>2027년 3.5% / 5.0% → 2028년부터 <b>5.0% 단일</b></td>
+                <td class="jb-when">2027·2028년</td>
+              </tr>
+              <tr>
+                <th>1세대 1주택<br />장기 세액공제</th>
+                <td><b>보유기간</b> 기준 20·40·50%</td>
+                <td><b>거주기간</b> 기준 20·40·50%로 변경<br />2027년에 한해 거주기간 공제율과 <b>보유기간 공제율(10·20·25%)</b> 중 큰 쪽 적용</td>
+                <td class="jb-when">2027년</td>
+              </tr>
+              <tr>
+                <th>세액공제 한도</th>
+                <td>한도 없음(합계 80% 범위)</td>
+                <td>공제금액 <b>2027년 800만원 · 2028년부터 600만원</b> 한도<br />공제를 받으려면 <b>9월 16일~9월 30일</b> 신청</td>
+                <td class="jb-when">2027년</td>
+              </tr>
+              <tr>
+                <th>부부공동명의 1주택</th>
+                <td>신청 시 1인을 납세의무자로 보는 특례</td>
+                <td>공동명의 1주택자를 <b>1세대 1주택자로 보아</b> 과세표준·세율·세액 계산<br />관할세무서장이 <b>개별과세 합계액과 특례 세액 중 적은 금액</b>으로 결정·부과 가능</td>
+                <td class="jb-when">2027년</td>
+              </tr>
+              <tr>
+                <th>종합합산 토지 세율</th>
+                <td>45억원 초과 3.0%</td>
+                <td>45억원 초과 <b>4.0%</b></td>
+                <td class="jb-when">2028년</td>
+              </tr>
+              <tr>
+                <th>납부유예</th>
+                <td>총급여 7천만원·종합소득 6천만원 이하</td>
+                <td><b>총급여 8천만원·종합소득 7천만원 이하</b>로 완화<br />만 65세 이상·10년 이상 거주자는 재산세+종부세가 소득의 10% 이상이면 신청 가능<br />납세보증보험증권을 담보로 제공하면 이자상당가산액 감면</td>
+                <td class="jb-when">2027년</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="jb-foot">※ 거주 요건은 <b>취학·질병요양·근무상 형편 등 부득이한 사유</b>가 있으면 거주한 것으로 봅니다(개정 제8조제2항, 거주 간주 과세는 총 4회 한도).
+          구체적인 거주 여부 판정과 공제금액 계산방법은 대통령령으로 정하도록 위임되어 있어 <b>시행령 확정 후 달라질 수 있습니다.</b></p>
+      </div>
+
+      <div class="disclaimer">
+        <b>이 시뮬레이터는 개정 효과를 가늠해 보는 용도입니다.</b>
+        2027·2028년 공정시장가액비율은 법정 하한인 70%(토지는 현행 100% 유지)를 가정한 값이며 <b>시행령으로 확정될 비율이 아닙니다.</b>
+        거주 여부 판정, 공제금액 계산방법 등 상당 부분이 대통령령에 위임되어 있어 최종 공포 법률과 시행령에 따라 결과가 달라질 수 있습니다.
+        실제 신고·납부는 반드시 전문가 검토를 거치시기 바랍니다.
+      </div>
+
+      <p class="jb-src">
+        <b>근거</b> — 종합부동산세법 일부개정법률안(대안, 의안번호 2223417) 제7조·제8조·제9조·제10조의2·제13조·제14조·제20조의2 및 부칙(2026년 12월 2일 국회 본회의 통과).
+        현행 세액은 종합부동산세법 제7조~제9조·제12조~제14조와 2026년 국세청 종합부동산세 안내 기준입니다.
+        <a href="https://www.law.go.kr/법령/종합부동산세법" target="_blank" rel="noopener noreferrer">국가법령정보센터</a> ·
+        <a href="https://likms.assembly.go.kr/bill/main.do" target="_blank" rel="noopener noreferrer">국회 의안정보시스템</a>
+      </p>
+    </div>
+  </section>
+</main>
+
+<div class="mobile-callbar" aria-label="빠른 상담">
+  <a class="mobile-callbar__tel" href="tel:02-552-6436">
+    <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h3.5l1.8 4.2-2 1.4a11.5 11.5 0 0 0 6.1 6.1l1.4-2L20 15.5V19a1.5 1.5 0 0 1-1.7 1.5A15.5 15.5 0 0 1 3.5 5.7A1.5 1.5 0 0 1 5 4Z"/></svg>
+    전화 상담
+  </a>
+  <a class="mobile-callbar__cta" href="contact.html">상담 신청</a>
+</div>
+
+<div data-site-footer hidden></div>
+<script src="assets/site-footer.js?v=10"></script>
+<script src="assets/dwell.js?v=1" defer></script>
+<script src="assets/jongbuse.js?v=1" defer></script>
+</body>
+</html>
