@@ -587,6 +587,40 @@ def _page_label(path, title_map):
     return path
 
 
+_public_stats_cache = {"at": 0.0, "data": None}
+_PUBLIC_STATS_TTL = 600  # 10분
+
+
+def build_public_stats():
+    """홈 화면에 노출하는 공개용 요약.
+
+    관리자 대시보드와 달리 **사람 기준 누적 조회수·방문자 수만** 내보낸다.
+    크롤러 수·체류시간·인기 페이지·유입 경로 등은 공개하지 않는다.
+    집계가 무거우므로 10분 캐시."""
+    now = time.time()
+    c = _public_stats_cache
+    if c["data"] is not None and now - c["at"] < _PUBLIC_STATS_TTL:
+        return c["data"]
+    out = {"pv": 0, "visitors": 0, "since": ""}
+    try:
+        conn = get_conn()
+        try:
+            r = conn.execute(
+                "SELECT COALESCE(SUM(CASE WHEN category='pv' THEN hits END),0) pv, "
+                "       COALESCE(SUM(CASE WHEN category='visitor' THEN hits END),0) vs, "
+                "       MIN(day) d FROM stat_counts WHERE category IN ('pv','visitor')"
+            ).fetchone()
+            out["pv"] = int(r["pv"] or 0)
+            out["visitors"] = int(r["vs"] or 0)
+            out["since"] = r["d"] or ""
+        finally:
+            conn.close()
+    except Exception:  # noqa: BLE001
+        pass
+    c["at"], c["data"] = now, out
+    return out
+
+
 def build_stats(days=None):
     """관리자 대시보드용 집계 요약.
     days=None 이면 기록 시작일부터 전체 누적, 숫자면 최근 N일."""
@@ -2255,6 +2289,11 @@ class Handler(SimpleHTTPRequestHandler):
             except ValueError:
                 days = 0
             self._send_html(render_stats_html(build_stats(days if days > 0 else None)))
+            return
+
+        # ---- 홈 화면용 공개 요약 (토큰 없음, 사람 기준 누적만) ----
+        if parsed.path == "/api/public-stats":
+            self._send_json(200, {"ok": True, "stats": build_public_stats()})
             return
 
         # ---- 방문 통계 내보내기 (토큰 필요, 스냅샷 백업용) ----
