@@ -1804,6 +1804,11 @@ def _render_yearend_html(slug):
     # 항목 블록은 서로를 참조하지 않는 독립 블록이라(각자 자기 <style>·<script> 를 가진다)
     # 떼어 내도 판정 로직은 그대로 돈다.
     html = _yearend_single_pane(html, slug)
+    # 템플릿에 들어 있는 '연말정산 자가진단 전체'용 WebApplication 은 뺀다 —
+    # 아래에서 이 항목용 WebApplication 을 따로 넣으므로 그냥 두면 한 페이지에 둘이 된다.
+    html = re.sub(
+        r'<script type="application/ld\+json">\s*\{[^<]*?"WebApplication"[^<]*?\}\s*</script>\s*',
+        "", html, count=1)
     # 제목·머리말도 그 항목 것으로 바꾼다(H1 이 14개 주소에서 모두 같던 문제).
     html = html.replace(
         '<h1 class="sub-hero__title">연말정산 자가진단</h1>',
