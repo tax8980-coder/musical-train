@@ -371,6 +371,7 @@ _STATIC_PAGE_LABELS = {
     "/calculator.html": "세금계산기",
     "/jongbuse.html": "종합부동산세 개정 시뮬레이터",
     "/yearend-check.html": "연말정산 자가진단",
+    "/start.html": "창업 세무 가이드",
 }
 
 # 옛 자동생성 slug → 정리된 slug. /column/<옛slug> 요청은 새 주소로 301 이동한다.
@@ -1744,6 +1745,7 @@ def _render_sitemap_xml():
         (o + "/calculator.html", "monthly", "0.7", _file_lastmod(os.path.join(BASE_DIR, "calculator.html"))),
         (o + "/yearend-check.html", "monthly", "0.7", _file_lastmod(os.path.join(BASE_DIR, "yearend-check.html"))),
         (o + "/jongbuse.html", "monthly", "0.7", _file_lastmod(os.path.join(BASE_DIR, "jongbuse.html"))),
+        (o + "/start.html", "monthly", "0.8", _file_lastmod(os.path.join(BASE_DIR, "start.html"))),
     ]
     # 세목별 허브(대표 페이지) — 홈 다음가는 우선순위
     for h in HUBS:
