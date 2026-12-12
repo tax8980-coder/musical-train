@@ -282,6 +282,46 @@ DWELL_MAX_SEC = 1800   # 1건당 상한 30분 (탭 방치 등 이상치 차단)
 DWELL_MIN_SEC = 1      # 1초 미만은 무시
 
 
+# 측정하는 이용행태. 이름을 여기 적힌 것으로 제한해 아무 값이나 쌓이지 않게 한다.
+EVENT_NAMES = {
+    "consult",    # 상담 신청·전화 버튼을 눌렀다
+    "calc",       # 계산기에서 결과를 받았다
+    "check",      # 자가진단을 끝까지 했다
+    "download",   # 자료실 파일을 내려받았다
+}
+
+
+def record_event(name, label="", ua=""):
+    """이용행태 1건을 일자별로 적립.
+
+    stat_counts 에 category='event', name='<이름>|<라벨>' 로 넣는다(스키마 변경 없음).
+    쌓이는 것은 **이름·라벨·횟수뿐**이다 — 누가 눌렀는지, 무엇을 입력했는지,
+    IP·쿠키·세션 같은 것은 일절 저장하지 않는다. 사람 방문만 센다."""
+    name = str(name or "").strip()
+    if name not in EVENT_NAMES:
+        return
+    if ua:
+        cat, _bot = classify_ua(ua)
+        if cat != "human":
+            return
+    label = re.sub(r"[^A-Za-z0-9가-힣._\-/ ]", "", str(label or ""))[:60]
+    try:
+        day = datetime.now(KST).strftime("%Y-%m-%d")
+        conn = get_conn()
+        try:
+            for key in ({name, name + "|" + label} if label else {name}):
+                conn.execute(
+                    "INSERT INTO stat_counts (day, category, name, hits) VALUES (?,?,?,1) "
+                    "ON CONFLICT(day,category,name) DO UPDATE SET hits = hits + 1",
+                    (day, "event", key[:100]),
+                )
+            conn.commit()
+        finally:
+            conn.close()
+    except Exception:  # noqa: BLE001
+        pass
+
+
 def record_dwell(path, ua, seconds):
     """사람 방문자의 페이지 체류시간(초)을 일자별 합계/건수로 적립.
     stat_counts 에 category='dwell', name='sum|<경로>' / 'cnt|<경로>' 및
@@ -632,6 +672,7 @@ def build_stats(days=None):
         "pv": 0, "visitors": 0, "ai": 0, "search": 0, "bot": 0,
         "ai_by_bot": [], "search_by_bot": [], "ai_pages": [], "top_pages": [], "daily": [],
         "dwell_avg": 0, "dwell_samples": 0, "dwell_pages": [],
+        "events": [], "event_detail": [],
         "ref_types": [], "ref_sites": [], "keywords": [],
     }
     try:
@@ -697,6 +738,28 @@ def build_stats(days=None):
                 continue
             rows.append((_page_label(dpath, title_map), dpath, int(round(dwell_sum.get(dpath, 0) / c)), c))
         out["dwell_pages"] = sorted(rows, key=lambda r: r[3], reverse=True)[:15]
+
+        # 이용 행태(event) — 'consult|tel' 처럼 이름|라벨 로 들어 있다.
+        EV_LABEL = {"consult": "상담 신청", "calc": "계산기 사용", "check": "자가진단",
+                    "download": "자료 내려받기"}
+        EV_SUB = {"tel": "전화 버튼", "form": "상담 신청서", "contact": "상담 페이지",
+                  "v": "부가가치세", "s": "종합소득세", "g": "증여세", "i": "상속세",
+                  "r": "퇴직금", "x": "임원 퇴직금", "p": "월급 실수령액", "l": "결손금 소급공제",
+                  "jongbuse": "종합부동산세", "start": "세무사가 필요한가"}
+        # 연말정산 자가진단 항목은 items.json 의 이름을 그대로 쓴다(slug 가 그대로 보이지 않게).
+        for _it in load_yearend_items():
+            if _it.get("slug"):
+                EV_SUB.setdefault(_it["slug"], _it.get("nav") or _it.get("title") or _it["slug"])
+        ev_tot, ev_sub = {}, []
+        for r in q("SELECT name, SUM(hits) s FROM stat_counts WHERE category='event' AND day>=? GROUP BY name ORDER BY s DESC", (since,)):
+            nm, sep, lb = r["name"].partition("|")
+            if not sep:
+                ev_tot[nm] = int(r["s"])
+            else:
+                ev_sub.append((EV_LABEL.get(nm, nm), EV_SUB.get(lb, lb), int(r["s"])))
+        out["events"] = [(EV_LABEL.get(k, k), v) for k, v in
+                         sorted(ev_tot.items(), key=lambda kv: kv[1], reverse=True)]
+        out["event_detail"] = sorted(ev_sub, key=lambda t: t[2], reverse=True)[:20]
 
         out["ref_types"] = [(r["name"], r["s"]) for r in q(
             "SELECT name, SUM(hits) s FROM stat_counts WHERE category='reftype' AND day>=? GROUP BY name ORDER BY s DESC", (since,))]
@@ -838,6 +901,19 @@ def render_stats_html(s):
         "<table><thead><tr><th>페이지</th><th class=num>평균 체류</th><th class=num>표본</th></tr></thead><tbody>"
         + dwell_rows_html(s["dwell_pages"]) + "</tbody></table>"
         "<p class=note style='margin-top:10px'>※ 브라우저가 페이지를 떠날 때 보내는 값으로, 탭이 가려진 시간은 빼고 계산합니다. 1건당 최대 30분까지만 반영하며, 표본 3건 이상인 페이지만 표시합니다.</p></section>"
+        "<section><h2>이용 행태 (사람 방문)</h2>"
+        "<table><thead><tr><th>행동</th><th class=num>횟수</th></tr></thead><tbody>"
+        + rows_html(s["events"], "아직 집계된 행동이 없습니다") + "</tbody></table>"
+        + ("<h3 style='margin:16px 0 8px;font-size:1rem'>자세히</h3>"
+           "<table><thead><tr><th>행동</th><th>대상</th><th class=num>횟수</th></tr></thead><tbody>"
+           + "".join("<tr><td>" + _esc_html(a) + "</td><td>" + _esc_html(b)
+                     + "</td><td class=num>" + format(c, ",") + "</td></tr>"
+                     for a, b, c in s["event_detail"]) + "</tbody></table>"
+           if s["event_detail"] else "")
+        + "<p class=note style='margin-top:10px'>※ 상담 신청·전화 버튼 클릭, 계산기에서 결과를 받은 횟수, "
+          "자가진단을 끝낸 횟수, 자료를 내려받은 횟수입니다. <b>이름·횟수만</b> 쌓이며 입력한 금액이나 "
+          "답변, 방문자를 식별할 수 있는 값은 저장하지 않습니다. 같은 화면에서 같은 행동은 한 번만 셉니다. "
+          "자료 내려받기는 실제 전송된 것만 서버가 직접 셉니다.</p></section>"
         "<section><h2>인기 페이지 (사람 방문)</h2>"
         "<table><thead><tr><th>페이지</th><th class=num>페이지뷰</th></tr></thead><tbody>" + rows_html(s["top_pages"]) + "</tbody></table></section>"
         "<section><h2>유입 경로 (사람 방문)</h2>"
@@ -2301,6 +2377,18 @@ class Handler(SimpleHTTPRequestHandler):
             return
 
         # ---- 체류시간 수집(공개, 브라우저 sendBeacon) ----
+        if parsed.path == "/api/event":
+            try:
+                length = int(self.headers.get("Content-Length") or 0)
+                data = {}
+                if 0 < length <= 512:
+                    data = json.loads(self.rfile.read(length).decode("utf-8", "replace"))
+                record_event(data.get("name"), data.get("label"),
+                             self.headers.get("User-Agent", ""))
+            except Exception:  # noqa: BLE001
+                pass
+            self._send_json(200, {"ok": True})
+            return
         if parsed.path == "/api/dwell":
             try:
                 length = int(self.headers.get("Content-Length") or 0)
@@ -2729,6 +2817,8 @@ class Handler(SimpleHTTPRequestHandler):
         self.send_header("Content-Length", str(len(data)))
         self.end_headers()
         self.wfile.write(data)
+        # 자료 내려받기는 서버가 직접 센다(클릭이 아니라 실제 전송된 것만).
+        record_event("download", safe, self.headers.get("User-Agent", ""))
 
     def _fetch_leads(self, query):
         status = (query.get("status", [""])[0] or "").strip()
