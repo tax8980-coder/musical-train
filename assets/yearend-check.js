@@ -35,13 +35,18 @@
   var first = window.__YC_OPEN || (m && m[1]) || (location.hash || '').replace('#', '') || slugs[0];
   open(first, false, false);
 
-  Array.prototype.forEach.call(navLinks, function (a) {
-    a.addEventListener('click', function (e) {
-      if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-      e.preventDefault();
-      open(a.getAttribute('data-slug'), true, false);
+  // 항목별 주소(/yearend-check/<slug>)에는 서버가 그 항목만 실어 보낸다(2026-12-12).
+  // 이때 다른 항목 링크를 가로채면 아무 일도 일어나지 않으므로, 그대로 이동시킨다.
+  // 전체 페이지(/yearend-check.html)에서만 화면을 바꾸지 않고 항목을 전환한다.
+  if (panes.length > 1) {
+    Array.prototype.forEach.call(navLinks, function (a) {
+      a.addEventListener('click', function (e) {
+        if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+        e.preventDefault();
+        open(a.getAttribute('data-slug'), true, false);
+      });
     });
-  });
+  }
 
   /* ---------- 링크 복사 (카드뉴스와 같은 방식: 클립보드 → execCommand → prompt) ---------- */
   var toast = document.getElementById('ycToast');

@@ -1721,9 +1721,137 @@ def _render_yearend_html(slug):
         (r'<meta name="twitter:description" content="[^"]*" />', '<meta name="twitter:description" content="' + _esc_html(desc) + '" />'),
     ):
         html = re.sub(pat, lambda _m, s=new_: s, html, count=1)
-    return html.replace(
-        "</head>",
-        "<script>window.__YC_OPEN=" + json.dumps(slug, ensure_ascii=False) + ";</script></head>", 1)
+    # ---- 항목별 독립 콘텐츠 --------------------------------------------------
+    # 예전에는 14개 항목 전체(본문 15,577자)를 그대로 실어 보내고 JS 로 하나만 보여 줬다.
+    # 주소는 14개인데 내용은 같아, 검색엔진에는 같은 글이 14번 올라온 것으로 보였다.
+    # 이제 그 항목의 pane 만 남긴다(나머지는 바로 위 yc-nav 링크로 간다).
+    # 항목 블록은 서로를 참조하지 않는 독립 블록이라(각자 자기 <style>·<script> 를 가진다)
+    # 떼어 내도 판정 로직은 그대로 돈다.
+    html = _yearend_single_pane(html, slug)
+    # 제목·머리말도 그 항목 것으로 바꾼다(H1 이 14개 주소에서 모두 같던 문제).
+    html = html.replace(
+        '<h1 class="sub-hero__title">연말정산 자가진단</h1>',
+        '<h1 class="sub-hero__title">' + _esc_html(title) + "</h1>", 1)
+    if desc:
+        html = re.sub(
+            r'<p class="sub-hero__lead">.*?</p>',
+            lambda _m: '<p class="sub-hero__lead">' + _esc_html(desc) + "</p>",
+            html, count=1, flags=re.S)
+    ld = {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": title,
+        "url": canonical,
+        "description": desc,
+        "applicationCategory": "FinanceApplication",
+        "operatingSystem": "All",
+        "inLanguage": "ko-KR",
+        "isAccessibleForFree": True,
+        "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"},
+        "publisher": {"@id": SITE_ORIGIN + "/#org"},
+        "isPartOf": {"@type": "WebApplication", "name": "연말정산 자가진단",
+                     "url": SITE_ORIGIN + "/yearend-check.html"},
+    }
+    bc = [
+        {"@type": "ListItem", "position": 1, "name": "연말정산 자가진단",
+         "item": SITE_ORIGIN + "/yearend-check.html"},
+        {"@type": "ListItem", "position": 2, "name": title, "item": canonical},
+    ]
+    head_add = ("<script>window.__YC_OPEN=" + json.dumps(slug, ensure_ascii=False) + ";</script>"
+                + '<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False) + "</script>"
+                + '<script type="application/ld+json">' + json.dumps(
+                    {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": bc},
+                    ensure_ascii=False) + "</script>")
+    return html.replace("</head>", head_add + "</head>", 1)
+
+
+def _yearend_single_pane(html, slug):
+    """yc-panes 구간에서 slug 하나의 pane 만 남긴다. 구간을 못 찾으면 원본 그대로."""
+    a = html.find("<!-- YC:PANES -->")
+    b = html.find("<!-- /YC:PANES -->")
+    if a == -1 or b == -1 or b <= a:
+        return html
+    block = html[a:b]
+    marker = '<div class="yc-pane" data-slug="'
+    first = block.find(marker)
+    if first == -1:
+        return html
+    head, rest = block[:first], block[first:]
+    panes, i = [], 0
+    while True:
+        j = rest.find(marker, i + 1)
+        panes.append(rest[i:(j if j != -1 else len(rest))])
+        if j == -1:
+            break
+        i = j
+    want = marker + slug + '"'
+    keep = [p for p in panes if p.startswith(want)]
+    if not keep:
+        return html
+    # 마지막 pane 뒤에 붙어 있던 닫는 태그(</div> 등)는 그대로 살려 둔다.
+    tail = ""
+    last = panes[-1]
+    k = last.rfind("</div>")
+    if k != -1 and keep[0] is not last:
+        # 전체 panes 를 감싸던 </div> 는 마지막 조각 끝에 있다 — 남긴 pane 뒤로 옮긴다.
+        tail = last[last.rfind("</section>") + len("</section>"):] if "</section>" in last else ""
+    return html[:a] + head + keep[0] + tail + html[b:]
+
+
+RSS_COUNT = 30
+
+
+def _rfc822(date_str):
+    """'YYYY-MM-DD' → RSS 가 요구하는 RFC-822 날짜. 못 읽으면 지금 시각."""
+    try:
+        d = datetime.strptime(str(date_str)[:10], "%Y-%m-%d").replace(tzinfo=KST)
+    except Exception:
+        d = datetime.now(KST)
+    days = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]
+    months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun",
+              "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
+    return "%s, %02d %s %d 09:00:00 +0900" % (
+        days[d.weekday()], d.day, months[d.month - 1], d.year)
+
+
+def _render_rss_xml():
+    """최신 칼럼 RSS 2.0 피드.
+
+    네이버 서치어드바이저는 사이트맵과 별개로 RSS 를 받아 새 글을 빨리 수집한다.
+    (구글은 사이트맵만으로 충분하지만 RSS 도 같이 읽는다.)
+    posts.json 에서 매번 만들므로 새 칼럼이 올라오면 자동으로 들어간다."""
+    o = SITE_ORIGIN
+    posts = sorted(load_posts().get("posts", []),
+                   key=lambda p: str(p.get("date") or ""), reverse=True)[:RSS_COUNT]
+    now = _rfc822(posts[0].get("date") if posts else None)
+    items = []
+    for p in posts:
+        link = o + "/column/" + quote(p.get("slug", ""), safe="")
+        desc = (p.get("summary") or "").strip()
+        cats = "".join("<category>" + _esc_html(t) + "</category>" for t in (p.get("tags") or []))
+        items.append(
+            "<item>"
+            "<title>" + _esc_html(p.get("title") or "") + "</title>"
+            "<link>" + _esc_html(link) + "</link>"
+            "<guid isPermaLink=\"true\">" + _esc_html(link) + "</guid>"
+            "<pubDate>" + _rfc822(p.get("date")) + "</pubDate>"
+            "<dc:creator>손창용 세무사</dc:creator>"
+            + cats +
+            "<description>" + _esc_html(desc) + "</description>"
+            "</item>")
+    return (
+        '<?xml version="1.0" encoding="UTF-8"?>\n'
+        '<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:dc="http://purl.org/dc/elements/1.1/">\n<channel>\n'
+        "<title>세무법인 지율 세무칼럼</title>\n"
+        "<link>" + o + "/</link>\n"
+        "<description>세무학 박사 손창용 세무사가 법인세·상속증여·조세특례를 "
+        "법령과 판례에 근거해 풀어 쓴 세무 칼럼입니다.</description>\n"
+        "<language>ko</language>\n"
+        "<lastBuildDate>" + now + "</lastBuildDate>\n"
+        "<generator>jiyul-landing</generator>\n"
+        '<atom:link href="' + o + '/rss.xml" rel="self" type="application/rss+xml" />\n'
+        + "\n".join(items) +
+        "\n</channel>\n</rss>\n")
 
 
 def _render_sitemap_xml():
@@ -1792,6 +1920,56 @@ def _related_posts(post, posts, n=2):
     return others[:n]
 
 
+# 칼럼 태그 → 그 세목에서 바로 써 볼 수 있는 도구. 칼럼 하단에 최대 3개 보여 준다.
+# (칼럼을 읽고 "그래서 내 경우엔 얼마인가"로 바로 넘어가게 하는 자리다.)
+TOOL_LINKS = [
+    ({"연말정산"}, "연말정산 자가진단", "/yearend-check.html",
+     "배우자·부양가족·월세액 등 14개 항목을 예·아니오로 확인"),
+    ({"증여세"}, "증여세 계산기", "/calculator.html#gift",
+     "10년 합산·혼인출산공제·대납까지 반영"),
+    ({"상속세"}, "상속세 계산기", "/calculator.html#inherit",
+     "일괄공제·배우자공제·금융재산공제 반영"),
+    ({"부가가치세"}, "부가가치세 계산기", "/calculator.html#vat",
+     "간이과세와 일반과세 중 어느 쪽이 유리한지 비교"),
+    ({"소득세"}, "종합소득세 계산기", "/calculator.html#income",
+     "세액과 함께 장부의무·경비율까지 판정"),
+    ({"원천세", "4대보험", "노동법"}, "월급 실수령액 계산기", "/calculator.html#pay",
+     "4대보험과 근로소득 간이세액표로 계산"),
+    ({"종합부동산세", "재산세"}, "종합부동산세 개정 시뮬레이터", "/jongbuse.html",
+     "2026년 대비 2027·2028년 세액 비교"),
+]
+TOOL_FALLBACK = [
+    ("세금계산기", "/calculator.html", "증여·상속·퇴직금·월급·부가세·종소세를 근거 조문과 함께"),
+    ("창업 세무 가이드", "/start.html", "처음 사업을 시작하셨다면 첫해 일정부터"),
+]
+
+
+def _tools_for(p):
+    """이 칼럼과 세목이 겹치는 도구 목록(최대 3개). 겹치는 게 없으면 대표 도구."""
+    tags = set(p.get("tags") or [])
+    title = str(p.get("title") or "")
+    out = []
+    for keys, name, href, note in TOOL_LINKS:
+        if (tags & keys) or any(k in title for k in keys):
+            out.append((name, href, note))
+    if not out:
+        out = list(TOOL_FALLBACK)
+    return out[:3]
+
+
+def _render_tools(p):
+    """칼럼 하단 '직접 계산해 보기'. 자가진단·계산기로 가는 내부 링크."""
+    lis = "".join(
+        '<li class="related__item"><a class="related__link" href="' + _esc_html(href) + '">'
+        + _esc_html(name) + "</a><span class=\"related__tags\">" + _esc_html(note) + "</span></li>"
+        for name, href, note in _tools_for(p))
+    return (
+        '<section class="related" aria-label="직접 계산해 보기">'
+        '<h2 class="related__title">🧮 직접 계산해 보기</h2>'
+        '<ul class="related__list">' + lis + "</ul></section>"
+    )
+
+
 def _render_related(p, posts):
     """칼럼 하단 '함께 읽으면 좋은 칼럼': 관련 칼럼 2편(제목+세목태그) + 네이버 블로그 링크."""
     items = ""
@@ -1828,7 +2006,7 @@ def _render_article(p, posts=None):
     hub_top = (' <a class="article__back-hub" href="/' + ctx["slug"] + '">' + _esc_html(ctx["title"]) + "</a>") if ctx else ""
     more_btn = ('<a class="btn btn--outline btn--sm" href="/' + ctx["slug"] + '">'
                 + _esc_html(ctx["title"]) + "에서 더 보기</a> ") if ctx else ""
-    related = _render_related(p, posts) if posts else ""
+    related = (_render_related(p, posts) if posts else "") + _render_tools(p)
     return (
         '<nav class="article__back"><a href="/">← 전체 세무칼럼 노트</a>' + hub_top + "</nav>"
         + '<header class="article__head">'
@@ -1845,6 +2023,18 @@ def _render_article(p, posts=None):
         + '<a class="btn btn--primary btn--sm" href="/contact.html"><span class="only-pc">강의요청 및 상담문의하기</span><span class="only-mo">상담 문의하기</span></a>'
         + "</footer>"
     )
+
+
+def _post_image(post):
+    """칼럼 대표 이미지: 본문에 그림이 있으면 그 첫 장, 없으면 사이트 공용 og 이미지.
+    (59편 중 그림이 있는 칼럼은 4편뿐이라 나머지는 공용 이미지가 맞다.)"""
+    m = re.search(r'<img[^>]+src="([^"]+)"', post.get("content_html") or "")
+    if m:
+        u = m.group(1)
+        if u.startswith("http"):
+            return u
+        return SITE_ORIGIN + ("" if u.startswith("/") else "/") + u
+    return SITE_ORIGIN + "/assets/images/og.png?v=4"
 
 
 def _render_post_html(slug):
@@ -1896,16 +2086,44 @@ def _render_post_html(slug):
         "@type": "Article",
         "headline": title,
         "description": summary,
-        "author": {"@type": "Person", "name": "손창용", "jobTitle": "대표 세무사"},
-        "publisher": {"@type": "Organization", "name": "세무법인 지율"},
+        # 글쓴이는 소개 페이지로 연결한다 — 검색엔진이 '누가 썼는지'를 사이트 안의
+        # 실제 인물 페이지와 묶을 수 있게(E-E-A-T). @id 는 사이트 전체에서 같은 값.
+        "author": {
+            "@type": "Person",
+            "@id": SITE_ORIGIN + "/intro.html#son",
+            "name": "손창용",
+            "jobTitle": "대표 세무사",
+            "url": SITE_ORIGIN + "/intro.html",
+        },
+        "publisher": {
+            "@type": "Organization",
+            "@id": SITE_ORIGIN + "/#org",
+            "name": "세무법인 지율",
+            "url": SITE_ORIGIN + "/",
+            "logo": {"@type": "ImageObject", "url": SITE_ORIGIN + "/assets/images/logo-brand.png"},
+        },
         "mainEntityOfPage": canonical,
         "url": canonical,
-        "image": SITE_ORIGIN + "/assets/images/og.png?v=4",
+        "image": _post_image(post),
+        "inLanguage": "ko-KR",
     }
     if post.get("date"):
         ld["datePublished"] = post["date"]
+        # 노션 동기화가 추가만 하고 수정 이력을 남기지 않으므로(= 발행 후 고쳐 쓰지 않는다)
+        # 수정일은 발행일과 같게 둔다. 없는 날짜를 지어내지 않기 위해서다.
+        ld["dateModified"] = post["date"]
     ld_tag = '<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False) + "</script>\n</head>"
     html = html.replace("</head>", ld_tag, 1)
+    # 이동경로(홈 → 세목 노트 → 이 칼럼). 허브 페이지에는 이미 들어가 있고 칼럼에는 없었다.
+    _bc_hub = _primary_hub_for(post)
+    _bc = [{"@type": "ListItem", "position": 1, "name": "세무칼럼", "item": SITE_ORIGIN + "/"}]
+    if _bc_hub:
+        _bc.append({"@type": "ListItem", "position": 2, "name": _bc_hub["title"],
+                    "item": SITE_ORIGIN + "/" + _bc_hub["slug"]})
+    _bc.append({"@type": "ListItem", "position": len(_bc) + 1, "name": title, "item": canonical})
+    html = html.replace("</head>", '<script type="application/ld+json">' + json.dumps(
+        {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": _bc},
+        ensure_ascii=False) + "</script>\n</head>", 1)
     # 브레드크럼 스타일(허브 공용 CSS) 주입
     html = html.replace("</head>", HUB_INLINE_CSS + "</head>", 1)
     # 노트 slug→제목 맵 주입(클라이언트가 ?from=<노트>를 제목으로 표시)
@@ -2472,6 +2690,12 @@ class Handler(SimpleHTTPRequestHandler):
                 return
             except Exception as exc:  # noqa: BLE001
                 self.log_error("SSR hub failed: %s", exc)
+        if parsed.path in ("/rss.xml", "/rss", "/feed", "/feed.xml"):
+            try:
+                self._send_xml(_render_rss_xml())
+                return
+            except Exception as exc:  # noqa: BLE001
+                self.log_error("rss generation failed: %s", exc)
         if parsed.path == "/sitemap.xml":
             try:
                 self._send_xml(_render_sitemap_xml())

@@ -384,6 +384,12 @@
         setAttr('ogTitle', 'content', p.title + ' | 세무법인 지율');
         setAttr('ogDesc', 'content', descText);
         try {
+          // 서버(SSR)가 이미 Article 구조화데이터를 심어 두었으면 그대로 둔다.
+          // 예전에는 무조건 하나 더 붙여서 한 페이지에 Article 이 둘이었다(2026-12-12 수정).
+          var hasLd = Array.prototype.some.call(
+            document.querySelectorAll('script[type="application/ld+json"]'),
+            function (el) { return el.textContent.indexOf('"Article"') >= 0; });
+          if (hasLd) throw new Error('ssr-ld-exists');
           var ld = {
             '@context': 'https://schema.org',
             '@type': 'Article',
@@ -470,6 +476,37 @@
             sec.innerHTML = '<h2 class="related__title">📚 함께 읽으면 좋은 칼럼</h2><ul class="related__list">' + items + '</ul>';
             var foot = box.querySelector('.article__foot');
             if (foot) box.insertBefore(sec, foot); else box.appendChild(sec);
+
+            // 「직접 계산해 보기」 — 칼럼 세목에 맞는 자가진단·계산기로 보낸다.
+            // ※ 목록은 server.py 의 TOOL_LINKS 와 같은 순서·같은 문구로 유지할 것.
+            var TOOLS = [
+              [['연말정산'], '연말정산 자가진단', '/yearend-check.html', '배우자·부양가족·월세액 등 14개 항목을 예·아니오로 확인'],
+              [['증여세'], '증여세 계산기', '/calculator.html#gift', '10년 합산·혼인출산공제·대납까지 반영'],
+              [['상속세'], '상속세 계산기', '/calculator.html#inherit', '일괄공제·배우자공제·금융재산공제 반영'],
+              [['부가가치세'], '부가가치세 계산기', '/calculator.html#vat', '간이과세와 일반과세 중 어느 쪽이 유리한지 비교'],
+              [['소득세'], '종합소득세 계산기', '/calculator.html#income', '세액과 함께 장부의무·경비율까지 판정'],
+              [['원천세', '4대보험', '노동법'], '월급 실수령액 계산기', '/calculator.html#pay', '4대보험과 근로소득 간이세액표로 계산'],
+              [['종합부동산세', '재산세'], '종합부동산세 개정 시뮬레이터', '/jongbuse.html', '2026년 대비 2027·2028년 세액 비교']
+            ];
+            var FALLBACK = [
+              ['세금계산기', '/calculator.html', '증여·상속·퇴직금·월급·부가세·종소세를 근거 조문과 함께'],
+              ['창업 세무 가이드', '/start.html', '처음 사업을 시작하셨다면 첫해 일정부터']
+            ];
+            var tags = p.tags || [], ttl = p.title || '', picked = [];
+            TOOLS.forEach(function (t) {
+              var hit = t[0].some(function (k) { return tags.indexOf(k) >= 0 || ttl.indexOf(k) >= 0; });
+              if (hit) picked.push([t[1], t[2], t[3]]);
+            });
+            if (!picked.length) picked = FALLBACK.slice();
+            var tli = picked.slice(0, 3).map(function (t) {
+              return '<li class="related__item"><a class="related__link" href="' + esc(t[1]) + '">' +
+                esc(t[0]) + '</a><span class="related__tags">' + esc(t[2]) + '</span></li>';
+            }).join('');
+            var tsec = document.createElement('section');
+            tsec.className = 'related';
+            tsec.setAttribute('aria-label', '직접 계산해 보기');
+            tsec.innerHTML = '<h2 class="related__title">🧮 직접 계산해 보기</h2><ul class="related__list">' + tli + '</ul>';
+            if (foot) box.insertBefore(tsec, foot); else box.appendChild(tsec);
           })
           .catch(function () {});
 
