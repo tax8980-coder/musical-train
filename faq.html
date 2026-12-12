@@ -75,6 +75,13 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nanum+Brush+Script&display=swap" />
 <link rel="stylesheet" href="assets/styles.css?v=62" />
+<style>
+  .faq-sec { font-size: 1.14rem; font-weight: 800; color: #1E3A5F; margin: 0 0 6px; letter-spacing: -.01em; }
+  .accordion + .faq-sec { margin-top: 40px; }
+  .faq-secnote { font-size: .9rem; color: #64748B; line-height: 1.7; margin: 0 0 16px; }
+  .faq-secnote a { color: #2A5A9A; font-weight: 600; }
+  @media (max-width: 767px) { .faq-sec { font-size: 1.05rem; } .accordion + .faq-sec { margin-top: 30px; } }
+</style>
 </head>
 <body class="page-sub">
 <a class="skip-link" href="#main">본문으로 바로가기</a>
@@ -122,15 +129,131 @@
 
   <section class="section">
     <div class="container container--narrow">
+      <h2 class="faq-sec">처음 사업을 시작하셨다면</h2>
+      <p class="faq-secnote">창업 첫해에 가장 많이 받는 질문입니다. 전체 일정과 챙길 것은 <a href="start.html">창업 세무 가이드</a>에 정리해 두었습니다.</p>
+      <div class="accordion" id="accordionStart">
+        <div class="accordion__item">
+          <h3 class="accordion__heading">
+            <button class="accordion__trigger" type="button" id="faqs1-t" aria-expanded="true" aria-controls="faqs1-p">
+              <span>사업자등록은 언제까지 해야 하나요?</span>
+              <svg class="accordion__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14"/><path d="M5 12h14"/></svg>
+            </button>
+          </h3>
+          <div class="accordion__panel" id="faqs1-p" role="region" aria-labelledby="faqs1-t">
+            <div class="accordion__content"><p>사업을 시작한 날부터 <b>20일 이내</b>에 신청해야 합니다. 시작 전에 미리 신청하셔도 됩니다(부가가치세법 제8조 제1항).</p><p>늦으면 사업 시작일부터 등록 신청 전날까지의 <b>공급가액 1%</b>가 가산세로 붙고, 그 기간에 부담한 매입세액도 원칙적으로 공제받지 못합니다(같은 법 제60조 제1항).</p></div>
+          </div>
+        </div>
+        <div class="accordion__item">
+          <h3 class="accordion__heading">
+            <button class="accordion__trigger" type="button" id="faqs2-t" aria-expanded="false" aria-controls="faqs2-p">
+              <span>간이과세와 일반과세 중 어느 쪽이 유리한가요?</span>
+              <svg class="accordion__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14"/><path d="M5 12h14"/></svg>
+            </button>
+          </h3>
+          <div class="accordion__panel" id="faqs2-p" role="region" aria-labelledby="faqs2-t" hidden>
+            <div class="accordion__content"><p>매출만 보고 정할 문제가 아닙니다. 다음 두 가지에 해당하면 매출이 적어도 <b>일반과세</b>가 나은 경우가 많습니다.</p><p>첫째, <b>거래처가 사업자</b>인 경우입니다. 직전연도 공급대가가 4,800만원 미만인 간이과세자는 세금계산서를 발급할 수 없어 거래가 끊길 수 있습니다. 둘째, 개업 초기에 <b>인테리어·설비 투자가 큰</b> 경우입니다. 간이과세자는 매입세액이 아무리 많아도 환급을 받지 못합니다.</p><p>직접 비교해 보시려면 <a href="calculator.html#vat">부가가치세 간편계산</a>에 숫자를 넣어 보십시오.</p></div>
+          </div>
+        </div>
+        <div class="accordion__item">
+          <h3 class="accordion__heading">
+            <button class="accordion__trigger" type="button" id="faqs3-t" aria-expanded="false" aria-controls="faqs3-p">
+              <span>간이과세자인데 거래처가 세금계산서를 달라고 합니다</span>
+              <svg class="accordion__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14"/><path d="M5 12h14"/></svg>
+            </button>
+          </h3>
+          <div class="accordion__panel" id="faqs3-p" role="region" aria-labelledby="faqs3-t" hidden>
+            <div class="accordion__content"><p>직전연도 공급대가가 <b>4,800만원 미만</b>인 간이과세자는 세금계산서를 발급할 수 없고 영수증만 발급합니다(부가가치세법 제36조 제1항 제2호). 4,800만원 이상이면 일반과세자와 같이 세금계산서를 발급합니다.</p><p>거래처가 대부분 사업자라면 일반과세로 전환하는 편을 검토하실 만합니다. 간이과세를 포기하면 그달의 다음 달 1일부터 일반과세자가 됩니다.</p></div>
+          </div>
+        </div>
+        <div class="accordion__item">
+          <h3 class="accordion__heading">
+            <button class="accordion__trigger" type="button" id="faqs4-t" aria-expanded="false" aria-controls="faqs4-p">
+              <span>대표자인 제 급여를 경비로 넣을 수 있나요?</span>
+              <svg class="accordion__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14"/><path d="M5 12h14"/></svg>
+            </button>
+          </h3>
+          <div class="accordion__panel" id="faqs4-p" role="region" aria-labelledby="faqs4-t" hidden>
+            <div class="accordion__content"><p><b>개인사업자는 안 됩니다.</b> 사업에서 번 돈이 곧 대표자의 소득이므로, 본인에게 급여를 준다는 개념 자체가 성립하지 않습니다. 본인 몫으로 가져간 돈은 인출금일 뿐 경비가 아닙니다.</p><p><b>법인은 됩니다.</b> 법인과 대표이사는 별개이므로 정관이나 주주총회에서 정한 한도 안에서 지급한 보수는 손금으로 인정됩니다. 개인사업자가 법인 전환을 검토하는 이유 중 하나이기도 합니다.</p><p>다만 배우자나 자녀에게 주는 급여는 개인사업자도 경비로 넣을 수 있습니다. 실제로 일을 했고, 같은 일을 하는 다른 직원과 비슷한 수준이어야 하며, 원천징수 신고가 되어 있어야 합니다.</p></div>
+          </div>
+        </div>
+        <div class="accordion__item">
+          <h3 class="accordion__heading">
+            <button class="accordion__trigger" type="button" id="faqs5-t" aria-expanded="false" aria-controls="faqs5-p">
+              <span>현금으로 받은 매출도 신고해야 하나요?</span>
+              <svg class="accordion__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14"/><path d="M5 12h14"/></svg>
+            </button>
+          </h3>
+          <div class="accordion__panel" id="faqs5-p" role="region" aria-labelledby="faqs5-t" hidden>
+            <div class="accordion__content"><p>신고해야 합니다. 빠뜨리면 <b>과소신고가산세 10%</b>(장부를 조작하는 등 부정행위라면 40%)와 납부지연가산세가 함께 붙습니다(국세기본법 제47조의3).</p><p>현금매출은 드러나지 않는다고 생각하기 쉽지만, 거래처가 신고한 자료, 카드·현금영수증 집계, 동종업계 부가가치율 비교로 상당 부분 파악됩니다. 특히 현금영수증 의무발행업종은 10만원 이상 거래에서 발급하지 않으면 거래대금의 20%가 가산세로 붙습니다.</p></div>
+          </div>
+        </div>
+        <div class="accordion__item">
+          <h3 class="accordion__heading">
+            <button class="accordion__trigger" type="button" id="faqs6-t" aria-expanded="false" aria-controls="faqs6-p">
+              <span>간이영수증만 있는데 경비로 인정되나요?</span>
+              <svg class="accordion__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14"/><path d="M5 12h14"/></svg>
+            </button>
+          </h3>
+          <div class="accordion__panel" id="faqs6-p" role="region" aria-labelledby="faqs6-t" hidden>
+            <div class="accordion__content"><p>건당 <b>3만원 이하</b>(부가세 포함)면 간이영수증으로도 됩니다. 그러나 3만원을 넘으면 세금계산서·계산서·신용카드매출전표·현금영수증 중 하나를 받아야 합니다(소득세법 시행령 제208조의2 제1항).</p><p>적격증빙 없이 경비로 넣으면 그 금액의 <b>2%</b>가 가산세로 붙습니다(소득세법 제81조의6). 경비 자체는 인정받더라도 가산세는 따로 내야 한다는 뜻입니다.</p></div>
+          </div>
+        </div>
+        <div class="accordion__item">
+          <h3 class="accordion__heading">
+            <button class="accordion__trigger" type="button" id="faqs7-t" aria-expanded="false" aria-controls="faqs7-p">
+              <span>세금 낼 돈이 없으면 신고를 미뤄도 되나요?</span>
+              <svg class="accordion__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14"/><path d="M5 12h14"/></svg>
+            </button>
+          </h3>
+          <div class="accordion__panel" id="faqs7-p" role="region" aria-labelledby="faqs7-t" hidden>
+            <div class="accordion__content"><p>아닙니다. <b>신고와 납부는 별개</b>입니다. 돈이 없더라도 신고는 기한 안에 하시는 편이 훨씬 유리합니다.</p><p>신고를 아예 하지 않으면 <b>무신고가산세 20%</b>(부정행위는 40%)가 붙습니다(국세기본법 제47조의2). 신고만 해 두면 이 20%는 발생하지 않고, 늦게 낸 기간에 대한 납부지연가산세만 부담하게 됩니다.</p><p>세액이 일정 금액을 넘으면 분할납부가 되고, 사정에 따라 납부기한 연장이나 징수유예를 신청할 수도 있습니다.</p></div>
+          </div>
+        </div>
+        <div class="accordion__item">
+          <h3 class="accordion__heading">
+            <button class="accordion__trigger" type="button" id="faqs8-t" aria-expanded="false" aria-controls="faqs8-p">
+              <span>집에서 일하는데 월세·공과금을 경비로 넣을 수 있나요?</span>
+              <svg class="accordion__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14"/><path d="M5 12h14"/></svg>
+            </button>
+          </h3>
+          <div class="accordion__panel" id="faqs8-p" role="region" aria-labelledby="faqs8-t" hidden>
+            <div class="accordion__content"><p>사업에 쓴 부분만큼은 넣을 수 있습니다. 다만 <b>전부</b>를 넣으면 부인됩니다.</p><p>집 전체 면적에서 업무에 쓰는 공간이 차지하는 비율처럼 합리적인 기준으로 나눠야 하고, 그 기준을 설명할 수 있는 자료를 남겨 두셔야 합니다. 임대차계약서에 사업장 소재지가 그 주소로 되어 있고, 사업자등록증 주소와 맞는 것이 기본입니다.</p></div>
+          </div>
+        </div>
+        <div class="accordion__item">
+          <h3 class="accordion__heading">
+            <button class="accordion__trigger" type="button" id="faqs9-t" aria-expanded="false" aria-controls="faqs9-p">
+              <span>장부를 꼭 써야 하나요? 안 쓰면 어떻게 되나요?</span>
+              <svg class="accordion__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14"/><path d="M5 12h14"/></svg>
+            </button>
+          </h3>
+          <div class="accordion__panel" id="faqs9-p" role="region" aria-labelledby="faqs9-t" hidden>
+            <div class="accordion__content"><p>매출 규모에 따라 <b>간편장부</b>로 되는지 <b>복식부기</b>를 해야 하는지가 갈립니다(소득세법 시행령 제208조 제5항).</p><p>복식부기의무자가 장부 없이 신고하면 <b>무기장가산세 20%</b>가 붙고(소득세법 제81조의5), 이월결손금 공제와 각종 세액감면도 받을 수 없습니다. 반대로 간편장부 대상자가 복식부기로 신고하면 <b>기장세액공제 20%</b>(100만원 한도)를 받습니다.</p><p>내 경우가 어디에 해당하는지는 <a href="calculator.html#income">종합소득세 간편계산</a>에서 바로 확인하실 수 있습니다.</p></div>
+          </div>
+        </div>
+        <div class="accordion__item">
+          <h3 class="accordion__heading">
+            <button class="accordion__trigger" type="button" id="faqs10-t" aria-expanded="false" aria-controls="faqs10-p">
+              <span>혼자 신고해도 될지, 맡겨야 할지 모르겠습니다</span>
+              <svg class="accordion__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14"/><path d="M5 12h14"/></svg>
+            </button>
+          </h3>
+          <div class="accordion__panel" id="faqs10-p" role="region" aria-labelledby="faqs10-t" hidden>
+            <div class="accordion__content"><p>규모가 작고 거래가 단순하면 홈택스에서 직접 신고하셔도 됩니다. 저희도 그런 경우에는 그렇게 말씀드립니다.</p><p>판단 기준이 되는 것은 매출 규모, 직원 유무, 세금계산서 발급 여부, 사업용 자산 취득, 받을 수 있는 세액공제·감면이 있는지입니다. <a href="start.html#check">세무사가 필요한 시점인가요</a>에서 7개 질문에 답해 보시면 지금이 어느 단계인지 가늠하실 수 있습니다.</p></div>
+          </div>
+        </div>
+      </div>
+
+      <h2 class="faq-sec">상담 · 기장 · 이전</h2>
       <div class="accordion" id="accordion">
         <div class="accordion__item">
           <h3 class="accordion__heading">
-            <button class="accordion__trigger" type="button" id="faq1-t" aria-expanded="true" aria-controls="faq1-p">
+            <button class="accordion__trigger" type="button" id="faq1-t" aria-expanded="false" aria-controls="faq1-p">
               <span>상담 비용이 발생하나요?</span>
               <svg class="accordion__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14"/><path d="M5 12h14"/></svg>
             </button>
           </h3>
-          <div class="accordion__panel" id="faq1-p" role="region" aria-labelledby="faq1-t">
+          <div class="accordion__panel" id="faq1-p" role="region" aria-labelledby="faq1-t" hidden>
             <div class="accordion__content"><p>최초 상담은 무료로 진행하며, 사안 검토에 별도의 자료 분석이나 의견서 작성이 필요한 경우에만 사전에 비용을 안내드립니다.</p></div>
           </div>
         </div>
