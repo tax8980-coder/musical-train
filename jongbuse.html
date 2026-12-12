@@ -76,6 +76,16 @@
   table.jb-year thead th:first-child { text-align: left; }
   table.jb-year tbody th { text-align: left; font-weight: 600; color: #1E3A5F; white-space: normal; min-width: 128px; }
   table.jb-year input[type="number"] { padding: 8px 9px; font-size: .9rem; min-width: 84px; }
+  table.jb-year input[type="text"] { padding: 8px 9px; font-size: .9rem; min-width: 126px; text-align: right; font-variant-numeric: tabular-nums; }
+  .jb-unit { display: block; margin-top: 3px; font-size: .72rem; color: #6b7a8c; text-align: right; }
+  @media (max-width: 560px) {
+    table.jb-year { min-width: 0; }
+    table.jb-year th, table.jb-year td { padding: 6px 4px; }
+    table.jb-year tbody th { min-width: 96px; font-size: .8rem; }
+    table.jb-year input[type="text"] { min-width: 104px; font-size: .8rem; padding: 7px 6px; }
+    table.jb-year input[type="number"] { min-width: 62px; }
+    .jb-unit { font-size: .68rem; }
+  }
 
   .jb-badge { display: inline-block; margin-left: 5px; padding: 1px 7px; border-radius: 999px; background: #EAF1FA; color: #2A5A9A; font-size: .72rem; font-weight: 700; vertical-align: middle; }
 
@@ -254,7 +264,8 @@
               <tbody></tbody>
             </table>
           </div>
-          <p class="f-hint">공시가격은 시가가 아니라 <b>납세의무자별 공시가격 합계액</b>(공동명의는 주택 전체)이며 단위는 <b>억원</b>입니다.
+          <p class="f-hint">공시가격은 시가가 아니라 <b>납세의무자별 공시가격 합계액</b>(공동명의는 주택 전체)이며 단위는 <b>원</b>입니다.
+            숫자만 넣으면 콤마와 억원 환산이 자동으로 표시됩니다(예: 2,000,000,000 → 20억원).
             나이·기간은 각 연도 <b>6월 1일</b> 기준으로 넣습니다.</p>
           <label class="f-check"><input id="jbSync" type="checkbox" checked /> 2026년 공시가격을 바꾸면 2027·2028년에도 같이 적용</label>
 
@@ -410,6 +421,6 @@
 <div data-site-footer hidden></div>
 <script src="assets/site-footer.js?v=10"></script>
 <script src="assets/dwell.js?v=1" defer></script>
-<script src="assets/jongbuse.js?v=1" defer></script>
+<script src="assets/jongbuse.js?v=2" defer></script>
 </body>
 </html>

@@ -2,7 +2,7 @@
    근거: 종합부동산세법 일부개정법률안(대안, 의안 2223417, 2026-12-02 국회 본회의 통과)
          제7조·제8조·제9조·제10조의2·제13조·제14조 및 부칙 + 현행 종합부동산세법.
    - 모든 계산은 브라우저 안에서만 이뤄지며 입력값은 서버로 전송하지 않는다.
-   - 금액 단위: 화면 입력은 공시가격 '억원', 보정액 '만원' / 내부 계산은 '원'. */
+   - 금액 단위: 공시가격은 화면·내부 모두 '원', 보정액은 화면 '만원' / 내부 '원'. */
 (function () {
   'use strict';
 
@@ -21,7 +21,7 @@
   var SEP_RATES  = [.005, .006, .007];
 
   function $(id) { return document.getElementById(id); }
-  function num(id) { var n = Number($(id).value); return isFinite(n) ? n : 0; }
+  function num(id) { var n = Number(String($(id).value).replace(/,/g, '')); return isFinite(n) ? n : 0; }
   function clamp(x, a, b) { return Math.max(a, Math.min(b, x)); }
   function esc(s) {
     return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;')
@@ -142,8 +142,8 @@
 
   /* ── 입력칸 만들기 ───────────────────────────────────── */
   var FIELDS = {
-    price:    ['공시가격 합계액 (억원)', [30, 30, 30], 0, 100000, .01],
-    resprice: ['거주주택 공시가격 (억원)', [15, 15, 15], 0, 100000, .01],
+    price:    ['공시가격 합계액 (원)', [3000000000, 3000000000, 3000000000], 0, 1e13, 1, true],
+    resprice: ['거주주택 공시가격 (원)', [1500000000, 1500000000, 1500000000], 0, 1e13, 1, true],
     age:      ['만 나이 (세)', [65, 65, 65], 0, 120, 1],
     hold:     ['보유기간 (년)', [15, 15, 15], 0, 120, .1],
     stay:     ['거주기간 (년)', [0, 0, 0], 0, 120, .1],
@@ -158,11 +158,24 @@
     capB:  ['개별과세 B: 세부담상한 초과세액', [0, 0, 0]]
   };
 
+  /* 원 단위로 입력받는 금액칸(공시가격·거주주택 가액) */
+  var MONEY = [];
+  Object.keys(FIELDS).forEach(function (k) {
+    if (FIELDS[k][5]) { MONEY.push(k + '0'); MONEY.push(k + '1'); MONEY.push(k + '2'); }
+  });
+  function comma(n) { return Math.round(Number(n) || 0).toLocaleString('ko-KR'); }
+
   function buildRows(tableId, defs, isAdj) {
     var html = Object.keys(defs).map(function (k) {
       var d = defs[k];
+      var money = !isAdj && d[5];
       var min = isAdj ? 0 : d[2], max = isAdj ? 1e9 : d[3], step = isAdj ? 1 : d[4];
       return '<tr id="row_' + k + '"><th>' + esc(d[0]) + '</th>' + d[1].map(function (v, i) {
+        if (money) {
+          return '<td><input type="text" inputmode="numeric" autocomplete="off" id="' + k + i +
+            '" aria-label="' + Y[i] + '년 ' + esc(d[0]) + '" value="' + comma(v) + '" />' +
+            '<span class="jb-unit" id="u_' + k + i + '"></span></td>';
+        }
         return '<td><input type="number" id="' + k + i + '" aria-label="' + Y[i] + '년 ' + esc(d[0]) +
           '" min="' + min + '" max="' + max + '" step="' + step + '" value="' + v + '" /></td>';
       }).join('') + '</tr>';
@@ -172,7 +185,28 @@
   buildRows('jbInputs', FIELDS, false);
   buildRows('jbAdjust', ADJ, true);
 
-  function setRow(k, vs) { vs.forEach(function (v, i) { $(k + i).value = v; }); }
+  function setRow(k, vs) {
+    var money = FIELDS[k] && FIELDS[k][5];
+    vs.forEach(function (v, i) { $(k + i).value = money ? comma(v) : v; });
+  }
+  /* 입력 중 콤마 다시 찍기(커서 위치 보정) */
+  function reformat(el) {
+    var raw = String(el.value).replace(/[^\d]/g, '');
+    var before = el.value, pos = el.selectionStart;
+    var out = raw ? Number(raw).toLocaleString('ko-KR') : '';
+    if (out === before) return;
+    el.value = out;
+    try {
+      var d = out.length - before.length;
+      el.setSelectionRange(Math.max(0, pos + d), Math.max(0, pos + d));
+    } catch (e) {}
+  }
+  function syncUnits() {
+    MONEY.forEach(function (id) {
+      var sp = $('u_' + id);
+      if (sp) sp.textContent = eok(num(id));
+    });
+  }
   function cls(d) { return d > 0 ? 'up' : d < 0 ? 'down' : 'same'; }
   function delta(v, b) {
     var d = v - b;
@@ -211,9 +245,11 @@
       : isCorp ? '합산배제·감면이 없는 일반 법인입니다. 법인은 기본공제와 세부담상한이 없습니다.'
       : '합산배제·특례주택이 없는 일반적인 1세대 1주택 사례를 가정합니다.';
 
+    syncUnits();
+
     var all = Y.map(function (year, i) {
-      var price = Math.max(0, num('price' + i)) * 1e8;
-      var resprice = clamp(num('resprice' + i) * 1e8, 0, price);
+      var price = Math.max(0, num('price' + i));
+      var resprice = clamp(num('resprice' + i), 0, price);
       var hold = clamp(num('hold' + i), 0, 120);
       var stay = clamp(num('stay' + i), 0, hold);
       var age = clamp(num('age' + i), 0, 120);
@@ -228,7 +264,7 @@
       if (year === 2026) $('ratio' + i).value = ratio;
       if (year >= 2027 && num('ratio' + i) !== ratio) notes.push(year + '년 공정시장가액비율을 70~100% 범위로 보정했습니다.');
       if (hasCredit && num('stay' + i) > hold) notes.push(year + '년 거주기간을 보유기간 이내로 보정했습니다.');
-      if (isOther && num('resprice' + i) * 1e8 > price) notes.push(year + '년 거주주택 가액을 공시가격 합계 이내로 보정했습니다.');
+      if (isOther && num('resprice' + i) > price) notes.push(year + '년 거주주택 가액을 공시가격 합계 이내로 보정했습니다.');
 
       var common = {
         year: year, mode: mode, price: price, resprice: resprice, age: age, hold: hold, stay: stay,
@@ -340,12 +376,12 @@
 
   /* ── 대표 사례 ───────────────────────────────────────── */
   var CASES = {
-    live:  { mode: 'single', resident: 'yes', count: 1, price: 20, resprice: 0,  age: 65, hold: 15, stay: 15 },
-    non:   { mode: 'single', resident: 'no',  count: 1, price: 20, resprice: 0,  age: 65, hold: 15, stay: 0 },
-    multi: { mode: 'other',  resident: 'yes', count: 3, price: 30, resprice: 15, age: 50, hold: 0,  stay: 0 },
-    joint: { mode: 'joint',  resident: 'yes', count: 1, price: 24, resprice: 0,  age: 65, hold: 15, stay: 10 },
-    corp:  { mode: 'corp',   resident: 'no',  count: 2, price: 30, resprice: 0,  age: 0,  hold: 0,  stay: 0 },
-    land:  { mode: 'land',   resident: 'no',  count: 1, price: 60, resprice: 0,  age: 0,  hold: 0,  stay: 0 }
+    live:  { mode: 'single', resident: 'yes', count: 1, price: 2000000000, resprice: 0,          age: 65, hold: 15, stay: 15 },
+    non:   { mode: 'single', resident: 'no',  count: 1, price: 2000000000, resprice: 0,          age: 65, hold: 15, stay: 0 },
+    multi: { mode: 'other',  resident: 'yes', count: 3, price: 3000000000, resprice: 1500000000, age: 50, hold: 0,  stay: 0 },
+    joint: { mode: 'joint',  resident: 'yes', count: 1, price: 2400000000, resprice: 0,          age: 65, hold: 15, stay: 10 },
+    corp:  { mode: 'corp',   resident: 'no',  count: 2, price: 3000000000, resprice: 0,          age: 0,  hold: 0,  stay: 0 },
+    land:  { mode: 'land',   resident: 'no',  count: 1, price: 6000000000, resprice: 0,          age: 0,  hold: 0,  stay: 0 }
   };
 
   function resetRatio() {
@@ -381,9 +417,11 @@
 
   document.addEventListener('input', function (e) {
     if (!e.target || !e.target.id) return;
+    if (MONEY.indexOf(e.target.id) >= 0) reformat(e.target);
     if (e.target.id === 'price0' && $('jbSync').checked) {
-      var v = num('price0');
-      setRow('price', [v, v, v]);
+      // 입력 중인 칸은 그대로 두고 2027·2028년에만 같은 값을 복사한다
+      $('price1').value = $('price0').value;
+      $('price2').value = $('price0').value;
     }
     if (e.target.id === 'jbMode') resetRatio();
     render();
