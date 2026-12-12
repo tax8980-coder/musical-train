@@ -2,7 +2,9 @@
    근거: 종합부동산세법 일부개정법률안(대안, 의안 2223417, 2026-12-02 국회 본회의 통과)
          제7조·제8조·제9조·제10조의2·제13조·제14조 및 부칙 + 현행 종합부동산세법.
    - 모든 계산은 브라우저 안에서만 이뤄지며 입력값은 서버로 전송하지 않는다.
-   - 금액 단위: 공시가격은 화면·내부 모두 '원', 보정액은 화면 '만원' / 내부 '원'. */
+   - 금액 단위: 공시가격은 화면·내부 모두 '원', 보정액은 화면 '만원' / 내부 '원'.
+   - 공유 주소: 입력값을 담을 수 있다(맨 아래 '공유 주소' 절). v=1 이 붙은 주소로 들어오면
+     예시 사례 대신 그 값으로 채운다. */
 (function () {
   'use strict';
 
@@ -246,6 +248,7 @@
       : '합산배제·특례주택이 없는 일반적인 1세대 1주택 사례를 가정합니다.';
 
     syncUnits();
+    refreshShare();
 
     var all = Y.map(function (year, i) {
       var price = Math.max(0, num('price' + i));
@@ -431,6 +434,91 @@
     render();
   });
 
-  // 첫 화면: 실거주 1주택 사례
-  applyCase('live', document.querySelector('.jb-case[data-case="live"]'));
+  /* ---------- 공유 주소 ----------
+     주소에 입력값을 담을 수 있다. 값은 '연도3개를 -로 이은' 형태(예: price=20억-20억-20억).
+     v=1 이 없으면 평범한 방문으로 보고 예시 사례를 띄운다. */
+  var SHARE_FIELDS = Object.keys(FIELDS);
+  var SHARE_ADJ = Object.keys(ADJ);
+  var shareBox = $('jbShareUrl');
+  var shareVals = $('jbShareVals');
+  var toast = $('jbToast');
+  var toastTimer = null;
+
+  function triple(k) { return [0, 1, 2].map(function (i) { return num(k + i); }); }
+
+  function shareUrl() {
+    var base = location.protocol + '//' + location.host + location.pathname;
+    if (!shareVals || !shareVals.checked) return base;
+    var q = ['v=1', 'm=' + $('jbMode').value, 'r=' + $('jbResident').value, 'c=' + $('jbCount').value];
+    if ($('jbMode').value === 'joint') q.push('sh=' + num('jbShare'));
+    SHARE_FIELDS.forEach(function (k) { q.push(k + '=' + triple(k).join('-')); });
+    SHARE_ADJ.forEach(function (k) {
+      var v = triple(k);
+      if (v[0] || v[1] || v[2]) q.push(k + '=' + v.join('-'));
+    });
+    return base + '?' + q.join('&');
+  }
+
+  function refreshShare() { if (shareBox) shareBox.value = shareUrl(); }
+
+  function readQuery() {
+    var o = {};
+    location.search.replace(/^\?/, '').split('&').forEach(function (kv) {
+      if (!kv) return;
+      var i = kv.indexOf('=');
+      o[decodeURIComponent(i < 0 ? kv : kv.slice(0, i))] = decodeURIComponent(i < 0 ? '' : kv.slice(i + 1));
+    });
+    return o;
+  }
+
+  function applyShared() {
+    var q = readQuery();
+    if (q.v !== '1') return false;
+    if (q.m) $('jbMode').value = q.m;
+    if (q.r) $('jbResident').value = q.r;
+    if (q.c) $('jbCount').value = q.c;
+    if (q.sh) $('jbShare').value = q.sh;
+    SHARE_FIELDS.concat(SHARE_ADJ).forEach(function (k) {
+      if (!q[k]) return;
+      var v = String(q[k]).split('-').map(function (x) { var n = Number(x); return isFinite(n) && n > 0 ? n : 0; });
+      if (v.length === 3) setRow(k, v);
+    });
+    if (shareVals) shareVals.checked = true;
+    $('jbSync').checked = false;   // 연도별로 다른 값이 올 수 있으므로 동기화는 끈다
+    render();
+    return true;
+  }
+
+  function showToast(msg) {
+    if (!toast) return;
+    toast.textContent = msg;
+    toast.classList.add('is-on');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toast.classList.remove('is-on'); }, 2200);
+  }
+  function legacyCopy(url) {
+    var t = document.createElement('textarea');
+    t.value = url;
+    t.setAttribute('readonly', '');
+    t.style.position = 'fixed'; t.style.top = '0'; t.style.left = '0'; t.style.opacity = '0';
+    document.body.appendChild(t);
+    t.focus(); t.select();
+    try { t.setSelectionRange(0, url.length); } catch (e) {}
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+    document.body.removeChild(t);
+    if (ok) showToast('링크를 복사했습니다');
+    else window.prompt('아래 주소를 복사하세요', url);
+  }
+  function copyUrl(url) {
+    if (navigator.clipboard && navigator.clipboard.writeText && window.isSecureContext) {
+      navigator.clipboard.writeText(url).then(function () { showToast('링크를 복사했습니다'); })
+        .catch(function () { legacyCopy(url); });
+    } else { legacyCopy(url); }
+  }
+  if ($('jbCopy')) $('jbCopy').addEventListener('click', function () { copyUrl(shareUrl()); });
+  if (shareBox) shareBox.addEventListener('focus', function () { this.select(); });
+
+  // 첫 화면: 공유 주소로 들어왔으면 그 값, 아니면 실거주 1주택 사례
+  if (!applyShared()) applyCase('live', document.querySelector('.jb-case[data-case="live"]'));
 })();
