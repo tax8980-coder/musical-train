@@ -1,10 +1,10 @@
-/* 홈 첫 화면 안내 팝업 — 신간 「2026년 귀속 핵심 연말정산실무」 출간 + 연말정산 자가진단 알림. (2026-12-02)
+/* 홈 첫 화면 안내 팝업 — 신간 「2026년 귀속 핵심 연말정산실무」 출간 + 연말정산 자가진단 + 종합부동산세 개정 시뮬레이터. (2026-12-12)
    - 홈(index.html)에서만 불린다. 「오늘 하루 보지 않기」를 누르면 그날은 다시 안 뜬다(브라우저 저장).
    - END 날짜가 지나면 자동으로 더는 뜨지 않는다. 내용을 바꾸면 KEY 도 바꿔야 이전에 닫은 사람에게 다시 보인다.
    - 검색 크롤러용 내용이 아니므로 HTML 에 넣지 않고 여기서 그린다. */
 (function () {
   'use strict';
-  var KEY = 'jy_notice_2026_12_book';
+  var KEY = 'jy_notice_2026_12_book_jongbu';
   var END = '2027-03-01';            // 연말정산 시즌이 끝나면 자동 종료
 
   function today() {
@@ -40,7 +40,7 @@
     '.jn__bookinfo{min-width:0}' +
     '.jn__spec{display:block;margin:6px 0 0;font-size:12.5px;color:#7A8899}' +
     '.jn__go{display:inline-block;margin-top:7px;font-size:13px;font-weight:800;color:#2563EB}' +
-    '.jn__foot{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 18px 16px}' +
+    '.jn__foot{position:sticky;bottom:0;display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 18px 14px;background:#fff;border-top:1px solid #EEF2F7;border-radius:0 0 18px 18px}' +
     '.jn__skip{border:0;background:none;color:#5B6B7F;font:inherit;font-size:13.5px;cursor:pointer;padding:8px 4px;text-decoration:underline}' +
     '.jn__close{border:0;border-radius:10px;background:#1E3A5F;color:#fff;font:inherit;font-size:14.5px;font-weight:800;padding:10px 22px;cursor:pointer}' +
     '.jn__close:hover{background:#152C48}' +
@@ -70,6 +70,11 @@
           '<span class="jn__name">연말정산 자가진단 <span class="jn__new">2026년 귀속</span></span>' +
           '<p class="jn__desc">책의 자가진단 방식 그대로, 배우자·부양가족·교육비·월세·주택자금·신용카드 등 <b>14개 공제</b>를 질문에 답하면 바로 알려 드립니다.</p>' +
           '<span class="jn__go">자가진단 시작하기 →</span>' +
+        '</a>' +
+        '<a class="jn__item" href="/jongbuse.html">' +
+          '<span class="jn__name">종합부동산세 개정 시뮬레이터 <span class="jn__new jn__new--hot">개정</span></span>' +
+          '<p class="jn__desc">2026년 12월 2일 국회를 통과한 개정안 기준으로 <b>2026년 현행 세액과 2027·2028년 세액</b>을 비교합니다. 1주택·다주택·부부공동명의·법인·토지까지 한 화면에서 확인하세요.</p>' +
+          '<span class="jn__go">세액 비교해 보기 →</span>' +
         '</a>' +
       '</div>' +
       '<div class="jn__foot">' +

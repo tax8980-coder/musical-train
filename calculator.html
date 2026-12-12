@@ -32,6 +32,13 @@
   @media (max-width: 767px) { .sub-hero + .section { padding-top: 26px; } }
 
   .calc-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 26px; }
+
+  /* 종합부동산세 개정 시뮬레이터 안내 (별도 페이지) */
+  .calc-xlink { display: flex; flex-wrap: wrap; align-items: center; gap: 9px; margin: 0 0 20px; padding: 13px 16px;
+    border: 1px solid #D3E0F0; background: #F3F7FC; border-radius: 11px; font-size: .92rem; color: #1E3A5F; line-height: 1.6; }
+  .calc-xlink .tag { flex: 0 0 auto; background: #1E3A5F; color: #fff; border-radius: 999px; padding: 3px 10px; font-size: .74rem; font-weight: 800; letter-spacing: .02em; }
+  .calc-xlink a { color: #2563EB; font-weight: 700; text-decoration: none; border-bottom: 1px solid #BFD3EE; }
+  .calc-xlink a:hover { color: #1D4ED8; border-bottom-color: #1D4ED8; }
   .calc-tab { padding: 10px 18px; border-radius: 999px; border: 1px solid #D3E0F0; background: #EAF1FA; color: #1E3A5F; font-size: .95rem; font-weight: 700; cursor: pointer; }
   .calc-tab:hover { background: #D8E6F7; }
   .calc-tab.is-on { background: #1E3A5F; color: #fff; border-color: #1E3A5F; }
@@ -142,6 +149,8 @@
 
   <section class="section">
     <div class="container">
+      <p class="calc-xlink"><span class="tag">NEW</span><span>2026년 12월 2일 국회를 통과한 <b>종합부동산세 개정안</b> 기준으로 2026년 대비 2027·2028년 세액을 비교해 보려면 <a href="jongbuse.html">종합부동산세 개정 시뮬레이터</a>로 이동하세요.</span></p>
+
       <div class="calc-tabs" role="tablist">
         <button class="calc-tab is-on" type="button" data-tab="gift" role="tab">증여세</button>
         <button class="calc-tab" type="button" data-tab="inherit" role="tab">상속세</button>
