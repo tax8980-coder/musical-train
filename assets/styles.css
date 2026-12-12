@@ -1358,6 +1358,21 @@ body.is-locked { overflow: hidden; }
   font-weight: 600;
 }
 .gnb-sub a[aria-current="page"]:hover { color: #fff; background: #2F6FE0; }
+/* 841~1040px: 메뉴 이름이 긴 페이지(창업가이드)에 있으면 현재 페이지 표시의
+   좌우 20px 여백 때문에 한 줄을 조금 넘겼다. 이 구간에서는 14px 로 줄인다. */
+@media (max-width: 1040px) and (min-width: 768px) {
+  .gnb-sub a[aria-current="page"] { padding: 0 14px; }
+}
+/* 768~840px(아이패드 세로 등): 로고 + 메뉴 8개 + 상담 버튼이 한 줄에 겨우 들어가는 구간.
+   이 폭에서는 하단 고정 상담바가 아직 안 나오므로 상단 상담 버튼을 숨길 수 없다.
+   대신 글자와 간격을 조금 줄여 가로 스크롤이 생기지 않게 한다. */
+@media (max-width: 840px) and (min-width: 768px) {
+  .gnb-sub { gap: 8px; }
+  .gnb-sub a { font-size: 13px; }
+  /* 현재 페이지 표시(파란 박스)의 좌우 여백도 줄인다 — 메뉴 이름이 긴 페이지
+     (창업가이드·세금계산기)에 있을 때 이 여백 때문에 한 줄을 넘겼다. */
+  .gnb-sub a[aria-current="page"] { padding: 0 12px; }
+}
 /* 네비 라벨: 넓을 때는 '세무사/업무소개'·'강의요청 및 상담문의',
    좁아지면(≤900px) 짧은 '업무분야'·'상담 문의' 로 바꾼다.
    900px 아래에서는 긴 라벨 두 개가 약 100px 를 더 먹어 메뉴가 헤더 밖으로
@@ -1447,7 +1462,7 @@ body.is-locked { overflow: hidden; }
 .gform-or::before, .gform-or::after { content: ""; flex: 1; height: 1px; background: var(--line); }
 
 /* 자료실 (resources.html) — 한 줄에 2개(2열 그리드) */
-.file-list { list-style: none; display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin: 0; padding: 0; }
+.file-list { list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 0; padding: 0; }
 .file-list__state { grid-column: 1 / -1; padding: 28px 4px; text-align: center; color: var(--text-sub); }
 /* 자료실 구분 제목 (계약서 및 서식 / 보도자료) */
 .file-list__head {
@@ -1458,7 +1473,7 @@ body.is-locked { overflow: hidden; }
 .file-list__head:first-child { margin-top: 0; }
 .file-list__head span { font-size: 13px; font-weight: 600; color: var(--text-sub); }
 .file-item {
-  display: flex; align-items: center; gap: 16px;
+  display: flex; align-items: center; gap: 16px; flex-wrap: wrap;
   padding: 16px 18px; background: var(--white);
   border: 1px solid var(--line); border-radius: 12px;
   transition: border-color .15s ease, box-shadow .15s ease;
@@ -1470,7 +1485,7 @@ body.is-locked { overflow: hidden; }
   background: var(--blue-tint, #EAF1FB); color: var(--blue);
   font-size: 12px; font-weight: 700; letter-spacing: .01em;
 }
-.file-item__body { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+.file-item__body { flex: 1 1 160px; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
 .file-item__title {
   font-size: 16px; font-weight: 600; color: var(--navy);
   overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
@@ -1485,8 +1500,11 @@ body.is-locked { overflow: hidden; }
 }
 .file-item__cn:hover { background: #D8E6F7; }
 .file-item__cn::before { content: "🗂 "; font-weight: 400; }
+/* 2열을 유지하기에 좁은 구간은 1열로 — 1023px 이하에서는 한 줄에 하나씩 */
+@media (max-width: 1023px) {
+  .file-list { grid-template-columns: minmax(0, 1fr); }
+}
 @media (max-width: 767px) {
-  .file-list { grid-template-columns: 1fr; }
   .file-item { gap: 12px; padding: 14px; }
   .file-item__ext { width: 42px; height: 42px; }
   .file-item__title { font-size: 15px; white-space: normal; }
