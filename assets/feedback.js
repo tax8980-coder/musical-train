@@ -18,7 +18,9 @@
 
   var CSS = ''
     + '.jy-fb{margin:28px 0 8px;padding:18px 20px;border:1px solid #E3EBF5;border-radius:14px;background:#F8FBFF;text-align:center}'
-    + '.jy-fb__q{margin:0 0 12px;font-size:17px;font-weight:700;color:#1E3A5F}'
+    /* 질문과 버튼을 한 줄에 (2026-12-13). 좁은 화면에서 안 들어가면 버튼이 다음 줄로 내려간다 */
+    + '.jy-fb__top{display:flex;align-items:center;justify-content:center;gap:10px 16px;flex-wrap:wrap}'
+    + '.jy-fb__q{margin:0;font-size:17px;font-weight:700;color:#1E3A5F}'
     + '.jy-fb__btns{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}'
     + '.jy-fb__b{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:9px 18px;border-radius:999px;'
     + 'border:1px solid #C9D7EA;background:#fff;color:#1E3A5F;font:inherit;font-size:16px;font-weight:700;cursor:pointer}'
@@ -28,8 +30,6 @@
     + '.jy-fb[data-mine] .jy-fb__btns .jy-fb__b:not(.is-mine):hover{opacity:1}'
     + '.jy-fb__n{font-variant-numeric:tabular-nums;font-weight:800}'
     + '.jy-fb__n:empty{display:none}'
-    + '.jy-fb__sum{margin:10px 0 0;font-size:14px;color:#5B6B80}'
-    + '.jy-fb__sum:empty{display:none}'
     + '.jy-fb__why{margin-top:12px}'
     + '.jy-fb__why p{margin:0 0 8px;font-size:15px;color:#3A4A5E}'
     + '.jy-fb__why .jy-fb__b{min-height:38px;padding:6px 14px;font-size:15px;font-weight:600}'
@@ -72,21 +72,13 @@
 
   var MSG_DOWN = '더 도움이 될 수 있도록 노력하겠습니다.';
 
+  // 숫자는 버튼 옆에만 보인다. 「N명 중 M명이…」 줄은 사용자 지시로 뺐다(2026-12-13).
   function paint(box, c) {
     c = c || { up: 0, down: 0 };
-    if (box.getAttribute('data-mine') === 'down') {
-      box.querySelector('[data-n="up"]').textContent = c.up ? n(c.up) : '';
-      box.querySelector('[data-n="down"]').textContent = c.down ? n(c.down) : '';
-      box.querySelector('.jy-fb__sum').textContent = '';
-      return;
-    }
     box.querySelector('[data-n="up"]').textContent = c.up ? n(c.up) : '';
     box.querySelector('[data-n="down"]').textContent = c.down ? n(c.down) : '';
-    var tot = (c.up || 0) + (c.down || 0);
-    box.querySelector('.jy-fb__sum').textContent = !tot ? ''
-      : c.up ? n(tot) + '명 중 ' + n(c.up) + '명이 도움됐다고 했어요'
-      : n(tot) + '명이 의견을 남겼어요';
   }
+
 
   // 내가 고른 쪽을 표시한다. 다른 쪽은 계속 누를 수 있다(선택 바꾸기, 2026-12-13).
   function mark(box, vote) {
@@ -122,12 +114,12 @@
       return '<button type="button" class="jy-fb__b" data-r="' + r[0] + '">' + r[1] + '</button>';
     }).join(' ');
     box.innerHTML = ''
+      + '<div class="jy-fb__top">'
       + '<p class="jy-fb__q">이 내용이 도움이 되었나요?</p>'
       + '<div class="jy-fb__btns">'
       + '<button type="button" class="jy-fb__b" data-v="up">👍 도움됐어요 <span class="jy-fb__n" data-n="up"></span></button>'
       + '<button type="button" class="jy-fb__b" data-v="down">👎 아쉬워요 <span class="jy-fb__n" data-n="down"></span></button>'
-      + '</div>'
-      + '<p class="jy-fb__sum"></p>'
+      + '</div></div>'
       + '<div class="jy-fb__why" hidden><p>어떤 점이 아쉬웠나요?</p>' + why + '</div>'
       + '<p class="jy-fb__thx"></p>';
 
@@ -135,7 +127,7 @@
     if (mine) {
       var mv = mine.split(':')[0];
       mark(box, mv);
-      box.querySelector('.jy-fb__thx').textContent = mv === 'down' ? MSG_DOWN : '의견을 남겨 주셔서 감사합니다.';
+      box.querySelector('.jy-fb__thx').textContent = mv === 'down' ? MSG_DOWN : '도움이 되었다니 기쁩니다. 감사합니다!';
     }
     box.querySelectorAll('.jy-fb__btns .jy-fb__b').forEach(function (b) {
       b.addEventListener('click', function () {
@@ -147,7 +139,6 @@
         store(key, vote);
         box.querySelector('.jy-fb__thx').textContent = vote === 'up'
           ? '도움이 되었다니 기쁩니다. 감사합니다!' : MSG_DOWN;
-        if (vote === 'down') box.querySelector('.jy-fb__sum').textContent = '';
         post({ page: key, vote: vote, prev: prev }, function (r) {
           box.removeAttribute('data-busy');
           if (r && r.counts) paint(box, r.counts);
