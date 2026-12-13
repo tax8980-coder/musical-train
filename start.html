@@ -158,6 +158,33 @@
   .st-next a:hover { border-color: #9FBCDE; background: #F8FBFF; }
   .st-next b { display: block; font-size: .98rem; color: #1E3A5F; font-weight: 800; margin-bottom: 5px; }
   .st-next span { display: block; font-size: .86rem; color: #64748B; line-height: 1.6; }
+  /* ── 글자 크기를 세무칼럼 본문(.prose)과 맞춤 (2026-12-13) ──
+     칼럼 기준: 본문 17px(모바일 16px) · 소제목 h2 23px(모바일 20px) · h3 19px · 표 15px · 줄간격 1.85 */
+  .st-block > h2 { font-size: 23px; line-height: 1.4; }
+  .st-sub > h3, .st-item h3 { font-size: 19px; line-height: 1.5; }
+  .st-key h3, .st-help-end h3 { font-size: 19px; }
+  .sc-res__t { font-size: 21px; }
+  .st-block > .st-lead, .st-item p, .st-sub > p, .st-pick ul, .st-list,
+  .st-key p, .st-key ul, .st-help, .st-help-end p, .sc-res__d, .sc-q__t { font-size: 17px; line-height: 1.85; }
+  .sc-q__t { line-height: 1.6; }
+  .st-pick b, .st-next b { font-size: 17px; }
+  table.st-cmp, table.st-cal, table.st-cmp thead th, table.st-cal thead th, table.st-cal td.who { font-size: 15px; }
+  table.st-cmp th, table.st-cmp td, table.st-cal th, table.st-cal td { line-height: 1.6; }
+  .st-warn, .st-note, .st-key .where, .st-next span, .sc-opts label { font-size: 15px; }
+  .st-law { font-size: 14px; }
+  .st-more, .st-cta a, .sc-res__cta a, .sc-go button { font-size: 15px; }
+  .st-formula { font-size: 16px; }
+  @media (max-width: 767px) {
+    .st-block > h2 { font-size: 20px; }
+    .st-block > .st-lead, .st-item p, .st-sub > p, .st-pick ul, .st-list,
+    .st-key p, .st-key ul, .st-help, .st-help-end p, .sc-res__d, .sc-q__t, .st-pick b, .st-next b { font-size: 16px; }
+    table.st-cmp, table.st-cal, table.st-cmp thead th, table.st-cal thead th, table.st-cal td.who { font-size: 15px; }
+    table.st-cmp { overflow-wrap: break-word; }
+    table.st-cmp th, table.st-cmp td { padding: 9px 6px; }
+    /* 4칸 이상 표는 세무칼럼 표처럼 가로로 밀어 보기 (글자 중간 끊김 방지) */
+    .st-sub:has(> table.st-cmp col:nth-child(4)) { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    table.st-cmp:has(col:nth-child(4)) { min-width: 480px; }
+  }
 </style>
 <script type="application/ld+json">
 {
@@ -240,6 +267,7 @@
         <a class="col-tab is-on" href="/start.html" data-tab="start" aria-current="page">창업 가이드</a>
         <a class="col-tab" href="/start.html?tab=bank" data-tab="bank">사업용 계좌·카드 가이드</a>
         <a class="col-tab" href="/start.html?tab=vat" data-tab="vat">부가가치세 가이드</a>
+        <a class="col-tab" href="/start.html?tab=etax" data-tab="etax">전자세금계산서 가이드</a>
         <a class="col-tab" href="/start.html?tab=income" data-tab="income">소득세 가이드</a>
         <a class="col-tab" href="/start.html?tab=payroll" data-tab="payroll">원천세·4대보험 가이드</a>
         <a class="col-tab" href="/start.html?tab=corp" data-tab="corp">법인세 가이드</a>
@@ -648,6 +676,7 @@
               <tr><th>세금 부담</th><td>기본</td><td><b>훨씬 적음</b> (예: 음식점은 매출의 약 1.5%)</td></tr>
               <tr><th>연 매출 4,800만원 미만</th><td>해당 없음</td><td><b>납부 면제</b></td></tr>
               <tr><th>세금계산서 발급</th><td>가능</td><td>연 매출 4,800만원 미만이거나 첫 과세기간이면 <b>발급 불가</b>(영수증만)</td></tr>
+              <tr><td colspan="3"><a class="st-more" style="margin-top:0" href="/start.html?tab=etax" data-tab-link="etax">세금계산서 발급 방법·기한·가산세는 「전자세금계산서 가이드」에서 →</a></td></tr>
               <tr><th>매입 공제</th><td>매입세액 <b>전액</b></td><td>매입액의 <b>0.5%</b>만</td></tr>
               <tr><th>환급</th><td><b>받을 수 있음</b> (인테리어·설비 등 초기 투자분)</td><td><b>받을 수 없음</b></td></tr>
               <tr><th>신고 횟수</th><td>1년에 2번 (1월·7월)</td><td>1년에 1번 (1월)</td></tr>
@@ -721,6 +750,133 @@
         </div>
       </div>
       </div><!-- /부가가치세 가이드 탭 -->
+
+      <div class="st-panel" data-panel="etax" id="panel-etax">
+      <div class="st-help">
+        <p>전자세금계산서 발급과 수정 발급, <b>세무법인 지율</b>이 처음부터 함께 챙겨 드립니다. 혼자 판단하기 어려우면 언제든 물어보세요.</p>
+        <a href="/contact.html">상담 신청 →</a>
+      </div>
+      <!-- ───────── 전자세금계산서 (2026-12-13) ───────── -->
+      <div class="st-block" id="etax">
+        <h2>세금계산서, 처음 발급한다면 이것만 아시면 됩니다</h2>
+        <p class="st-lead">사업자에게 물건이나 서비스를 팔면 세금계산서를 발급합니다.
+          누가 전자로 발급해야 하는지, 언제까지 발급하고 늦으면 어떻게 되는지 정리했습니다.</p>
+
+        <div class="st-sub">
+          <h3><em>1</em>세금계산서는 누가, 누구에게 주나요</h3>
+          <table class="st-cmp">
+            <colgroup><col style="width:46%" /><col /></colgroup>
+            <thead><tr><th>사업자</th><th>발급하는 것</th></tr></thead>
+            <tbody>
+              <tr><th>일반과세자</th><td>사업자에게 팔 때 <b>세금계산서</b></td></tr>
+              <tr><th>간이과세자 (직전 연도 매출 4,800만원 이상)</th><td>세금계산서 발급 <b>의무</b></td></tr>
+              <tr><th>간이과세자 (4,800만원 미만, 신규 간이)</th><td>영수증만 발급 (세금계산서 발급 불가)</td></tr>
+              <tr><th>면세사업자</th><td>세금계산서가 아니라 <b>계산서</b></td></tr>
+            </tbody>
+          </table>
+          <p style="margin-top:12px">받는 쪽은 세금계산서가 있어야 <b>매입세액공제</b>를 받습니다. 거래처가 세금계산서를 요구하면 꼭 발급해야 합니다.</p>
+        </div>
+
+        <div class="st-sub">
+          <h3><em>2</em>꼭 "전자"로 발급해야 하는 사람</h3>
+          <table class="st-cmp">
+            <colgroup><col style="width:52%" /><col /></colgroup>
+            <thead><tr><th>대상</th><th>언제부터</th></tr></thead>
+            <tbody>
+              <tr><th>법인</th><td>처음부터</td></tr>
+              <tr><th>개인사업자 — 직전 연도 공급가액(면세 포함) <b>8,000만원 이상</b></th><td>그다음 해 <b>7월 1일부터</b></td></tr>
+            </tbody>
+          </table>
+          <ul class="st-list" style="margin-top:12px">
+            <li>개인사업자는 한 번 의무자가 되면 나중에 매출이 8,000만원 아래로 내려가도 <b>계속 전자로</b> 발급합니다.</li>
+            <li>세무서가 시작 <b>1개월 전까지</b> 통지합니다. 통지를 늦게 받으면 받은 달의 다다음 달 1일부터 시작합니다.</li>
+            <li><b>의무가 아니어도 전자로 발급할 수 있습니다.</b> 보관 걱정이 없고 아래 세액공제도 받을 수 있어 처음부터 전자 발급을 권합니다.</li>
+          </ul>
+          <span class="st-law">근거: 부가가치세법 제32조, 같은 법 시행령 제68조, 제36조의2</span>
+        </div>
+
+        <div class="st-sub">
+          <h3><em>3</em>언제 발급하나요 — 공급한 때, 늦어도 다음 달 10일</h3>
+          <ul class="st-list">
+            <li>원칙은 <b>공급한 때</b>입니다. 물건을 넘긴 날, 서비스를 마친 날입니다.</li>
+            <li>한 달 거래를 모아 내는 <b>월합계 발급</b>은 거래한 달의 <b>다음 달 10일까지</b>(토·공휴일이면 다음 영업일). 작성일자는 그 달 말일입니다.</li>
+            <li><b>돈을 받았는지와는 상관없습니다.</b> "대금을 아직 못 받아서" 발급을 미루면 가산세가 붙습니다.</li>
+            <li>발급 후 <b>다음 날까지 국세청에 전송</b>해야 합니다. <b>홈택스에서 발급하면 자동으로 전송</b>됩니다.</li>
+          </ul>
+          <span class="st-law">근거: 부가가치세법 제34조, 같은 법 시행령 제68조 제7항</span>
+        </div>
+
+        <div class="st-sub">
+          <h3><em>4</em>어떻게 발급하나요</h3>
+          <table class="st-cmp">
+            <colgroup><col style="width:40%" /><col /></colgroup>
+            <thead><tr><th>방법</th><th>특징</th></tr></thead>
+            <tbody>
+              <tr><th>국세청 홈택스</th><td>무료. 사업자 인증서(공동·금융인증서)로 로그인해 발급</td></tr>
+              <tr><th>회계프로그램·ERP·발급대행 사이트</th><td>거래가 많을 때 편리, 대부분 유료</td></tr>
+              <tr><th>전자세금계산서 발급이 되는 카드단말기</th><td>일부 업종에서 사용</td></tr>
+            </tbody>
+          </table>
+          <p style="margin-top:12px"><b>반드시 들어가야 하는 4가지:</b> ① 공급자 사업자등록번호·상호 ② 받는 사람 사업자등록번호
+            ③ 공급가액과 부가세 ④ 작성일자. 하나라도 틀리면 가산세 대상입니다.</p>
+        </div>
+
+        <div class="st-sub">
+          <h3><em>5</em>늦거나 빠뜨리면 — 가산세</h3>
+          <table class="st-cmp">
+            <colgroup><col /><col style="width:28%" /></colgroup>
+            <thead><tr><th>경우</th><th>가산세 (공급가액 기준)</th></tr></thead>
+            <tbody>
+              <tr><td>발급 기한은 넘겼지만 그 과세기간 확정신고 기한 안에 발급</td><td><b>1%</b></td></tr>
+              <tr><td>확정신고 기한까지도 발급하지 않음</td><td><b>2%</b></td></tr>
+              <tr><td>전자 의무자인데 종이로 발급</td><td>1%</td></tr>
+              <tr><td>국세청 전송이 늦음 (확정신고 기한 안)</td><td>0.3%</td></tr>
+              <tr><td>확정신고 기한까지 전송하지 않음</td><td>0.5%</td></tr>
+              <tr><td>필수 기재사항이 틀림</td><td>1%</td></tr>
+              <tr><td><b>거래 없이 발급하거나 받음 (가공)</b></td><td><b>4%</b></td></tr>
+              <tr><td>다른 사람 명의로 발급하거나 받음 (위장)</td><td>2%</td></tr>
+            </tbody>
+          </table>
+          <span class="st-law">근거: 부가가치세법 제60조 제2항·제3항</span>
+        </div>
+
+        <div class="st-sub">
+          <h3><em>6</em>전자로 발급하면 세금을 깎아 줍니다</h3>
+          <ul class="st-list">
+            <li>대상: <b>직전 연도 공급가액 3억원 미만인 개인사업자</b>, <b>그해 새로 개업한 개인사업자</b></li>
+            <li>전자세금계산서 <b>1건당 200원</b>을 부가세에서 빼 주고, 한도는 <b>연 100만원</b>입니다.</li>
+            <li><b>2027년 12월 31일까지</b> 발급분, <b>다음 날까지 국세청에 전송한 건</b>만 인정됩니다.</li>
+          </ul>
+          <span class="st-law">근거: 부가가치세법 제47조, 같은 법 시행령 제89조</span>
+        </div>
+
+        <div class="st-sub">
+          <h3><em>7</em>잘못 발급했다면 — 수정세금계산서</h3>
+          <p>금액을 잘못 적었거나, 반품·계약 해제·단가 변경이 생기면 <b>수정세금계산서</b>를 발급합니다.
+            사유마다 작성일자와 기한이 달라서, 처음이라면 발급 전에 확인받는 편이 안전합니다.</p>
+        </div>
+
+        <div class="st-sub">
+          <h3><em>8</em>처음 발급하는 분들이 자주 하는 실수</h3>
+          <ol class="st-list">
+            <li>월말 거래를 모았다가 <b>다음 달 10일을 넘김</b> → 1% 가산세</li>
+            <li>매출이 8,000만원을 넘었는데 <b>다음 해 7월 1일부터 전자 의무</b>라는 것을 모름</li>
+            <li>"돈을 받으면 발급하겠다"며 <b>공급한 때를 놓침</b></li>
+            <li>거래처 <b>사업자번호를 잘못 입력</b></li>
+            <li>간이과세자 거래처에게 <b>세금계산서를 받을 수 있는지</b> 확인하지 않음</li>
+            <li>받은 세금계산서를 <b>홈택스에서 조회해 보지 않아</b> 매입세액공제를 빠뜨림</li>
+          </ol>
+        </div>
+      </div>
+      <div class="st-help-end">
+        <h3>이 부분, 세무법인 지율에 맡기셔도 됩니다</h3>
+        <p>언제부터 전자 발급 의무인지, 이 거래는 언제 어떻게 발급해야 하는지, 잘못 낸 세금계산서는 어떻게 고치는지까지 <b>세무법인 지율</b>이 확인해 드립니다.</p>
+        <div class="st-cta">
+          <a class="a1" href="/contact.html">상담 신청하기</a>
+          <a class="a2" href="tel:02-552-6436">전화 02-552-6436</a>
+        </div>
+      </div>
+      </div><!-- /전자세금계산서 가이드 탭 -->
 
       <div class="st-panel" data-panel="income" id="panel-income">
       <div class="st-help">
@@ -1202,7 +1358,7 @@
   var $ = function (id) { return document.getElementById(id); };
 
   /* ── 탭: 창업 가이드 / 부가가치세 가이드 (2026-12-13) ──
-     - 주소: /start.html (기본) · ?tab=bank (사업용 계좌·카드) · ?tab=vat (부가세) · ?tab=income (소득세) · ?tab=payroll (원천세·4대보험) · ?tab=corp (법인세). 예전 공유 주소 #vat 등 앵커는 그 앵커가 든 탭을 연다.
+     - 주소: /start.html (기본) · ?tab=bank (사업용 계좌·카드) · ?tab=vat · ?tab=etax (전자세금계산서) (부가세) · ?tab=income (소득세) · ?tab=payroll (원천세·4대보험) · ?tab=corp (법인세). 예전 공유 주소 #vat 등 앵커는 그 앵커가 든 탭을 연다.
      - 열 패널을 먼저 보이고 나머지를 숨긴다(반대 순서면 문서가 잠깐 짧아져 스크롤이 튄다 — 홈 탭에서 겪은 문제). */
   var panels = document.querySelectorAll('.st-panel');
   var tabs = document.querySelectorAll('.st-tabs .col-tab');
@@ -1218,7 +1374,7 @@
     });
   }
   function tabFromUrl() {
-    var m = /[?&]tab=(bank|vat|income|payroll|corp)(&|$)/.exec(location.search);
+    var m = /[?&]tab=(bank|vat|etax|income|payroll|corp)(&|$)/.exec(location.search);
     if (m) return m[1];
     var h = location.hash.slice(1);
     if (h) {
