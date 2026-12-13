@@ -4,7 +4,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <title>창업 세무 가이드 | 세무법인 지율 - 손창용 세무사</title>
-<meta name="description" content="사업자등록부터 첫 종합소득세까지, 처음 사업을 시작한 대표자가 1년 동안 해야 할 세무 일정과 꼭 챙길 다섯 가지를 정리했습니다. 세무사가 필요한 시점인지 7개 질문으로 확인해 보세요." />
+<meta name="description" content="사업자등록부터 첫 종합소득세까지, 처음 사업을 시작한 대표자가 1년 동안 해야 할 세무 일정과 꼭 챙길 다섯 가지, 일반과세자·간이과세자 비교와 부가가치세 신고·납부 기한을 정리했습니다. 세무사가 필요한 시점인지 7개 질문으로 확인해 보세요." />
 <link rel="canonical" href="https://taxin4u.com/start.html" />
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="세무법인 지율" />
@@ -90,6 +90,38 @@
 
   .st-note { margin-top: 15px; font-size: .85rem; color: #64748B; line-height: 1.75; }
   .st-note b { color: #334155; }
+
+  /* 부가가치세 기본 · 사업계획 상담 (2026-12-13) */
+  .st-sub { padding-top: 20px; margin-top: 20px; border-top: 1px solid #eef1f5; }
+  .st-sub:first-of-type { border-top: 0; margin-top: 0; padding-top: 0; }
+  .st-sub > h3 { font-size: 1.02rem; font-weight: 800; color: #1E3A5F; margin: 0 0 9px; display: flex; align-items: baseline; gap: 9px; }
+  .st-sub > h3 em { font-style: normal; flex: 0 0 auto; width: 25px; height: 25px; border-radius: 50%; background: #1E3A5F; color: #fff;
+    font-size: .8rem; display: inline-flex; align-items: center; justify-content: center; }
+  .st-sub > p { font-size: .9rem; color: #475569; line-height: 1.75; margin: 0 0 10px; }
+  .st-formula { display: inline-block; margin: 2px 0 4px; padding: 9px 14px; border-radius: 10px; background: #F3F7FC; border: 1px solid #DCE6F2;
+    color: #1E3A5F; font-weight: 700; font-size: .9rem; }
+  .st-law { display: block; margin-top: 10px; font-size: .8rem; color: #64748B; line-height: 1.6; }
+  table.st-cmp { width: 100%; border-collapse: collapse; font-size: .88rem; table-layout: fixed; word-break: keep-all; overflow-wrap: anywhere; }
+  table.st-cmp th, table.st-cmp td { padding: 10px 10px; border-bottom: 1px solid #eef1f5; text-align: left; vertical-align: top; line-height: 1.6; }
+  table.st-cmp thead th { background: #F3F7FC; color: #1E3A5F; font-weight: 700; font-size: .85rem; border-bottom: 1px solid #DCE6F2; }
+  table.st-cmp tbody th { font-weight: 700; color: #1E3A5F; }
+  table.st-cmp td b { color: #1E3A5F; }
+  .st-pick { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 12px; }
+  .st-pick > div { border: 1px solid #E6EDF6; border-radius: 12px; padding: 13px 15px; background: #FBFDFF; }
+  .st-pick b { display: block; font-size: .9rem; color: #1E3A5F; margin-bottom: 5px; }
+  .st-pick ul, .st-list { margin: 0; padding-left: 18px; font-size: .87rem; color: #475569; line-height: 1.7; }
+  .st-list li + li { margin-top: 4px; }
+  .st-list b { color: #1E3A5F; }
+  .st-cta { margin-top: 14px; display: flex; gap: 9px; flex-wrap: wrap; }
+  .st-cta a { display: inline-flex; align-items: center; padding: 10px 18px; border-radius: 10px; font-size: .89rem; font-weight: 700; text-decoration: none; }
+  .st-cta .a1 { background: #1E3A5F; color: #fff; }
+  .st-cta .a2 { background: #fff; color: #1E3A5F; border: 1px solid #C7D7E8; }
+  @media (max-width: 767px) {
+    .st-pick { grid-template-columns: 1fr; }
+    table.st-cmp { font-size: .8rem; }
+    table.st-cmp th, table.st-cmp td { padding: 8px 5px; }
+    table.st-cmp thead th { font-size: .78rem; }
+  }
 
   /* 다음 단계 */
   .st-next { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 4px; }
@@ -300,6 +332,150 @@
             <span class="st-warn">복식부기의무자가 장부 없이 신고하면 <b>무기장가산세 20%</b>가 붙고,
               이월결손금 공제와 세액감면도 받지 못합니다 (소득세법 제81조의5)</span>
           </div>
+        </div>
+      </div>
+
+      <!-- ───────── 부가가치세 기본 (2026-12-13) ───────── -->
+      <div class="st-block" id="vat">
+        <h2>부가가치세, 처음이라면 이것만 아시면 됩니다</h2>
+        <p class="st-lead">사업을 시작하면 가장 먼저, 가장 자주 만나는 세금이 부가가치세입니다.
+          사업자등록부터 과세유형 선택, 신고·납부 기한까지 처음 하는 분이 꼭 알아야 할 것만 정리했습니다.</p>
+
+        <div class="st-sub">
+          <h3><em>1</em>부가가치세는 '손님에게 받아 대신 내는 세금'입니다</h3>
+          <p>물건값이나 서비스 요금에 붙은 10%는 사장님 돈이 아니라 <b>손님이 낸 세금을 잠시 맡아 두는 것</b>입니다.
+            이 돈을 매출로 생각하고 쓰면 신고 때 낼 돈이 없습니다. <b>매출이 들어올 때마다 따로 떼어 두는 습관</b>이 가장 중요합니다.</p>
+          <span class="st-formula">낼 세금 = 매출 때 받은 부가세 − 매입 때 낸 부가세</span>
+        </div>
+
+        <div class="st-sub">
+          <h3><em>2</em>사업자등록 — 사업을 시작한 날부터 20일 안에</h3>
+          <table class="st-cmp">
+            <colgroup><col style="width:24%" /><col /></colgroup>
+            <tbody>
+              <tr><th>기한</th><td>사업 개시일부터 <b>20일 이내</b>. 개업 전에도 신청할 수 있습니다</td></tr>
+              <tr><th>방법</th><td>홈택스(온라인) 또는 가까운 세무서</td></tr>
+              <tr><th>준비물</th><td>신분증, 사업장 임대차계약서, 허가·신고 업종이면 인허가증</td></tr>
+              <tr><th>늦으면</th><td>등록 전 매출에 <b>공급가액의 1% 가산세</b></td></tr>
+              <tr><th>등록 전 매입</th><td>인테리어·집기 비용은 그 과세기간(1~6월 또는 7~12월)이 <b>끝나고 20일 안에</b> 등록하면 공제받을 수 있습니다.
+                이 기한을 넘기면 공제받지 못합니다</td></tr>
+            </tbody>
+          </table>
+          <span class="st-law">근거: 부가가치세법 제8조 제1항, 제39조 제1항 제8호, 제60조 제1항</span>
+        </div>
+
+        <div class="st-sub">
+          <h3><em>3</em>일반과세자와 간이과세자, 무엇이 다른가요</h3>
+          <p>신규 개인사업자는 연 매출(부가세 포함) 예상액이 <b>1억 400만원 미만</b>이면 간이과세자를 고를 수 있습니다.
+            다만 일부 업종은 간이과세자가 될 수 없고, 법인은 항상 일반과세자입니다.</p>
+          <table class="st-cmp">
+            <colgroup><col style="width:24%" /><col style="width:38%" /><col /></colgroup>
+            <thead><tr><th></th><th>일반과세자</th><th>간이과세자</th></tr></thead>
+            <tbody>
+              <tr><th>세금 계산</th><td>매출세액 − 매입세액</td><td>매출 × 업종별 부가가치율(15~40%) × 10%</td></tr>
+              <tr><th>세금 부담</th><td>기본</td><td><b>훨씬 적음</b> (예: 음식점은 매출의 약 1.5%)</td></tr>
+              <tr><th>연 매출 4,800만원 미만</th><td>해당 없음</td><td><b>납부 면제</b></td></tr>
+              <tr><th>세금계산서 발급</th><td>가능</td><td>연 매출 4,800만원 미만이거나 첫 과세기간이면 <b>발급 불가</b>(영수증만)</td></tr>
+              <tr><th>매입 공제</th><td>매입세액 <b>전액</b></td><td>매입액의 <b>0.5%</b>만</td></tr>
+              <tr><th>환급</th><td><b>받을 수 있음</b> (인테리어·설비 등 초기 투자분)</td><td><b>받을 수 없음</b></td></tr>
+              <tr><th>신고 횟수</th><td>1년에 2번 (1월·7월)</td><td>1년에 1번 (1월)</td></tr>
+            </tbody>
+          </table>
+          <div class="st-pick">
+            <div>
+              <b>일반과세자가 나을 수 있는 분</b>
+              <ul>
+                <li>거래처가 사업자라서 <b>세금계산서를 요구하는</b> 경우 (도매, 기업 대상 납품·용역)</li>
+                <li>개업 때 <b>인테리어·설비에 큰돈</b>이 들어가 환급을 받을 수 있는 경우</li>
+              </ul>
+            </div>
+            <div>
+              <b>간이과세자가 유리한 분</b>
+              <ul>
+                <li>손님이 대부분 일반 소비자 (소매, 음식점, 미용 등)</li>
+                <li>초기 투자가 적은 경우</li>
+              </ul>
+            </div>
+          </div>
+          <span class="st-warn">간이과세를 포기하고 일반과세자로 등록하면 <b>3년 동안 간이과세로 돌아갈 수 없습니다.</b>
+            다만 연 매출이 4,800만원 이상 1억 400만원 미만이면 예외로 다시 신청할 수 있습니다.</span>
+          <span class="st-law">근거: 부가가치세법 제36조 제1항 제2호, 제61조, 제63조, 제69조, 제70조, 같은 법 시행령 제109조</span>
+        </div>
+
+        <div class="st-sub">
+          <h3><em>4</em>신고·납부 기한 — 신고하는 날이 곧 내는 날입니다</h3>
+          <table class="st-cmp">
+            <colgroup><col style="width:24%" /><col style="width:38%" /><col /></colgroup>
+            <thead><tr><th>구분</th><th>대상 기간</th><th>신고·납부 기한</th></tr></thead>
+            <tbody>
+              <tr><th rowspan="2">개인 일반과세자</th><td>1~6월 (1기)</td><td><b>7월 25일</b></td></tr>
+              <tr><td>7~12월 (2기)</td><td><b>다음 해 1월 25일</b></td></tr>
+              <tr><th>간이과세자</th><td>1~12월 (1년)</td><td><b>다음 해 1월 25일</b></td></tr>
+              <tr><th rowspan="2">법인</th><td>1~3월 / 4~6월</td><td><b>4월 25일 / 7월 25일</b></td></tr>
+              <tr><td>7~9월 / 10~12월</td><td><b>10월 25일 / 다음 해 1월 25일</b></td></tr>
+            </tbody>
+          </table>
+          <ul class="st-list" style="margin-top:12px">
+            <li><b>개인 일반과세자</b>는 4월·10월에 세무서가 보낸 <b>예정고지서</b>(직전 6개월 세액의 절반)로 냅니다. 50만원 미만이면 고지하지 않습니다.</li>
+            <li><b>간이과세자</b>는 7월에 직전 세액의 절반이 예정부과로 고지됩니다. 역시 50만원 미만이면 없습니다.</li>
+            <li>직전 과세기간 매출이 1억 5천만원 미만인 <b>소규모 법인</b>도 예정신고 대신 예정고지를 받습니다.</li>
+            <li><b>첫 신고 기간은 사업을 시작한 날부터</b> 시작합니다. 개업 전에 등록했다면 등록 신청일부터입니다.</li>
+            <li>신고를 안 하면 <b>무신고가산세 20%</b>, 덜 신고하면 <b>과소신고가산세 10%</b>에 하루 단위 납부지연가산세까지 붙습니다.
+              돈이 없어도 <b>신고는 반드시 기한 안에</b> 하세요. 신고와 납부는 별개입니다.</li>
+          </ul>
+          <span class="st-law">근거: 부가가치세법 제48조, 제49조, 제66조, 제67조, 국세기본법 제47조의2·제47조의3</span>
+        </div>
+
+        <div class="st-sub">
+          <h3><em>5</em>처음 하는 분들이 자주 하는 실수</h3>
+          <ol class="st-list">
+            <li>손님에게 받은 부가세까지 <b>매출로 생각하고 써 버림</b></li>
+            <li>개업 전 인테리어 비용의 <b>세금계산서를 안 받거나</b>, 등록이 늦어 공제를 놓침</li>
+            <li>간이과세자로 등록했는데 거래처가 <b>세금계산서를 요구해</b> 거래가 끊김</li>
+            <li>매출이 늘어 <b>1억 400만원을 넘었는데</b> 다음 해 7월부터 일반과세자로 바뀐다는 사실을 모름</li>
+            <li>카드 매출만 신고하고 <b>현금·계좌이체 매출을 빠뜨림</b></li>
+          </ol>
+          <div class="st-cta">
+            <a class="a2" href="/calculator.html#vat">간이 vs 일반, 계산기로 비교해 보기</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- ───────── 사업계획 단계 상담 (2026-12-13) ───────── -->
+      <div class="st-block" id="plan">
+        <h2>사업을 계획하는 단계에서 세무사와 한 번 상담하면 좋은 이유</h2>
+        <p class="st-lead">개업한 뒤에 세무사를 찾는 분이 많습니다. 그런데 <b>사업자등록 때 정한 것들은 나중에 바꾸기 어렵거나,
+          바꿔도 이미 지나간 세금은 돌아오지 않습니다.</b> 등록 전에 한 번만 점검해도 아래 같은 손해를 막을 수 있습니다.</p>
+
+        <table class="st-cmp">
+          <colgroup><col style="width:30%" /><col /></colgroup>
+          <thead><tr><th>등록 전에 정할 것</th><th>잘못 정하면 생기는 일</th></tr></thead>
+          <tbody>
+            <tr><th>개인사업자로 할지 법인으로 할지</th><td>매출이 크게 늘 사업인데 개인으로 시작하면, 나중에 법인으로 바꿀 때 절차와 비용이 따로 듭니다</td></tr>
+            <tr><th>간이과세자로 할지 일반과세자로 할지</th><td>인테리어·설비에 큰돈을 쓰고도 간이과세자로 등록하면 <b>부가세를 환급받지 못합니다.</b>
+              반대로 간이과세를 포기하고 일반과세를 고르면 원칙적으로 <b>3년간 되돌릴 수 없습니다</b></td></tr>
+            <tr><th>업종 코드</th><td>업종에 따라 간이과세 가능 여부, 경비율, 받을 수 있는 감면(창업중소기업 세액감면 등)이 달라집니다</td></tr>
+            <tr><th>사업장 위치</th><td>창업중소기업 세액감면은 <b>수도권 과밀억제권역 안이냐 밖이냐</b>와 나이(청년 여부)에 따라 감면율이 크게 달라집니다</td></tr>
+            <tr><th>공동사업 여부와 지분</th><td>가족·지인과 함께할 때 지분과 손익분배를 처음에 정하지 않으면 세금과 분쟁 문제가 함께 생깁니다</td></tr>
+            <tr><th>개업 전 지출 증빙</th><td>등록 전 인테리어·집기 비용도 세금계산서를 받고 기한 안에 등록하면 공제됩니다.
+              이 사실을 모르면 증빙을 안 받아 그대로 날립니다</td></tr>
+          </tbody>
+        </table>
+
+        <div class="st-sub" style="margin-top:20px;padding-top:18px;border-top:1px solid #eef1f5">
+          <h3>상담할 때 준비하면 좋은 것</h3>
+          <ul class="st-list">
+            <li>예상 업종과 사업장 주소 (임대차계약 전이면 후보지)</li>
+            <li>첫해 예상 매출, 손님이 사업자인지 일반 소비자인지</li>
+            <li>개업 전 들어갈 비용 (인테리어·설비·차량 등)</li>
+            <li>동업자나 가족 참여 여부, 직원 채용 계획</li>
+          </ul>
+        </div>
+
+        <p class="st-note">상담을 받았다고 꼭 기장을 맡겨야 하는 것은 아닙니다. 위 <a href="#check">자가진단</a>에서
+          "아직은 혼자 하셔도 됩니다"가 나오는 분이라도, <b>등록 전 한 번의 점검</b>이 그 뒤 몇 년의 세금을 바꿀 수 있습니다.</p>
+        <div class="st-cta">
+          <a class="a1" href="/contact.html">사업 계획 상담 문의</a>
         </div>
       </div>
 
