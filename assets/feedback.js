@@ -5,8 +5,10 @@
        세금계산기  : 탭([data-pane])마다 맨 끝                       → 키 /calculator.html#<탭>
        그 밖의 페이지: <main> 맨 끝 한 개                             → 키 = 경로
    - 숫자는 /api/feedback?base=<경로> 로 받아 버튼 옆에 공개한다(0이면 숫자를 감춤).
-   - 같은 브라우저는 페이지(탭)마다 한 번만(localStorage). 서버도 IP·페이지·하루 1번으로 막는다.
-   - 👎 를 누르면 이유 4개 중 하나를 고를 수 있다(자유 입력은 받지 않음). */
+   - 같은 브라우저는 페이지(탭)마다 한 표(localStorage). 다른 쪽을 누르면 표가 옮겨 간다(이전 선택을 prev 로 보냄).
+     서버도 IP·페이지·하루 한 표로 막는다.
+   - 👎 를 누르면 숫자 줄·이유 고르기 없이 「더 도움이 될 수 있도록 노력하겠습니다.」만 보여 준다
+     (2026-12-13 사용자 지시. 서버의 이유(why) 기능은 남아 있지만 화면에서는 쓰지 않음). */
 (function () {
   'use strict';
   if (window.__jyFeedback) return;
@@ -21,8 +23,9 @@
     + '.jy-fb__b{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:9px 18px;border-radius:999px;'
     + 'border:1px solid #C9D7EA;background:#fff;color:#1E3A5F;font:inherit;font-size:16px;font-weight:700;cursor:pointer}'
     + '.jy-fb__b:hover{border-color:#2563EB;color:#2563EB}'
-    + '.jy-fb__b[disabled]{cursor:default;opacity:.55}'
-    + '.jy-fb__b.is-mine{opacity:1;background:#1E3A5F;border-color:#1E3A5F;color:#fff}'
+    + '.jy-fb__b.is-mine{background:#1E3A5F;border-color:#1E3A5F;color:#fff;cursor:default}'
+    + '.jy-fb[data-mine] .jy-fb__btns .jy-fb__b:not(.is-mine){opacity:.7}'
+    + '.jy-fb[data-mine] .jy-fb__btns .jy-fb__b:not(.is-mine):hover{opacity:1}'
     + '.jy-fb__n{font-variant-numeric:tabular-nums;font-weight:800}'
     + '.jy-fb__n:empty{display:none}'
     + '.jy-fb__sum{margin:10px 0 0;font-size:14px;color:#5B6B80}'
@@ -67,8 +70,16 @@
 
   var boxes = [];
 
+  var MSG_DOWN = '더 도움이 될 수 있도록 노력하겠습니다.';
+
   function paint(box, c) {
     c = c || { up: 0, down: 0 };
+    if (box.getAttribute('data-mine') === 'down') {
+      box.querySelector('[data-n="up"]').textContent = c.up ? n(c.up) : '';
+      box.querySelector('[data-n="down"]').textContent = c.down ? n(c.down) : '';
+      box.querySelector('.jy-fb__sum').textContent = '';
+      return;
+    }
     box.querySelector('[data-n="up"]').textContent = c.up ? n(c.up) : '';
     box.querySelector('[data-n="down"]').textContent = c.down ? n(c.down) : '';
     var tot = (c.up || 0) + (c.down || 0);
@@ -77,10 +88,13 @@
       : n(tot) + '명이 의견을 남겼어요';
   }
 
-  function lock(box, vote) {
+  // 내가 고른 쪽을 표시한다. 다른 쪽은 계속 누를 수 있다(선택 바꾸기, 2026-12-13).
+  function mark(box, vote) {
+    box.setAttribute('data-mine', vote);
     box.querySelectorAll('.jy-fb__btns .jy-fb__b').forEach(function (b) {
-      b.disabled = true;
-      if (b.getAttribute('data-v') === vote) b.classList.add('is-mine');
+      var on = b.getAttribute('data-v') === vote;
+      b.classList.toggle('is-mine', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
     });
   }
 
@@ -119,19 +133,23 @@
 
     var mine = store(key);
     if (mine) {
-      lock(box, mine.split(':')[0]);
-      box.querySelector('.jy-fb__thx').textContent = '의견을 남겨 주셔서 감사합니다.';
+      var mv = mine.split(':')[0];
+      mark(box, mv);
+      box.querySelector('.jy-fb__thx').textContent = mv === 'down' ? MSG_DOWN : '의견을 남겨 주셔서 감사합니다.';
     }
     box.querySelectorAll('.jy-fb__btns .jy-fb__b').forEach(function (b) {
       b.addEventListener('click', function () {
-        if (b.disabled) return;
         var vote = b.getAttribute('data-v');
-        lock(box, vote);
+        var prev = box.getAttribute('data-mine') || '';
+        if (vote === prev || box.getAttribute('data-busy')) return;
+        box.setAttribute('data-busy', '1');
+        mark(box, vote);
         store(key, vote);
         box.querySelector('.jy-fb__thx').textContent = vote === 'up'
-          ? '도움이 되었다니 기쁩니다. 감사합니다!' : '';
-        if (vote === 'down') showWhy(box, key);
-        post({ page: key, vote: vote }, function (r) {
+          ? '도움이 되었다니 기쁩니다. 감사합니다!' : MSG_DOWN;
+        if (vote === 'down') box.querySelector('.jy-fb__sum').textContent = '';
+        post({ page: key, vote: vote, prev: prev }, function (r) {
+          box.removeAttribute('data-busy');
           if (r && r.counts) paint(box, r.counts);
         });
       });

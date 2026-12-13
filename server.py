@@ -363,6 +363,8 @@ def record_dwell(path, ua, seconds):
 # 모든 메뉴 끝의 「도움됐어요 / 아쉬워요」 (2026-12-13).
 # 숫자는 stat_counts 에 category='fb', name='up|<페이지키>' / 'down|<페이지키>' /
 # 'why|<이유>|<페이지키>' 로 일자별 적립 → 기존 통계 스냅샷(data/stats.json)으로 재배포에도 보존.
+# 선택을 바꾸면(👍→👎 등) 'unup|키' / 'undown|키' 를 1 올린다(취소 횟수). 실제 수 = up − unup.
+#   스냅샷은 (일자,이름)별 MAX 로 합치므로 값을 깎으면 복원 때 되살아난다 → 항상 '올리기만' 하는 방식.
 # 페이지키: 경로 + (창업가이드 '?tab=탭', 계산기 '#탭'). 누가 눌렀는지는 저장하지 않는다.
 FB_REASONS = {"hard": "어려워요", "more": "정보가 부족해요", "wrong": "틀린 내용이 있어요", "etc": "기타"}
 FB_DAILY_CAP = 60          # IP 하나가 하루에 남길 수 있는 의견 수 상한
@@ -423,13 +425,20 @@ def fb_counts(base):
         try:
             for r in conn.execute(
                 "SELECT name, SUM(hits) s FROM stat_counts WHERE category='fb' "
-                "AND (name LIKE 'up|%' OR name LIKE 'down|%') GROUP BY name"
+                "AND (name LIKE 'up|%' OR name LIKE 'down|%' OR name LIKE 'unup|%' OR name LIKE 'undown|%') "
+                "GROUP BY name"
             ):
                 kind, _, key = r["name"].partition("|")
                 kb = key.split("?", 1)[0].split("#", 1)[0]
                 if kb != base:
                     continue
-                out.setdefault(key, {"up": 0, "down": 0})[kind] = int(r["s"])
+                c = out.setdefault(key, {"up": 0, "down": 0})
+                if kind.startswith("un"):
+                    c[kind[2:]] -= int(r["s"])
+                else:
+                    c[kind] += int(r["s"])
+            for c in out.values():
+                c["up"], c["down"] = max(c["up"], 0), max(c["down"], 0)
         finally:
             conn.close()
     except Exception:  # noqa: BLE001
@@ -437,8 +446,9 @@ def fb_counts(base):
     return out
 
 
-def record_feedback(raw_key, vote, reason, ip, ua):
-    """의견 1건 적립. 반환: (ok, 메시지코드). 사람 방문만, IP·페이지·하루 1번."""
+def record_feedback(raw_key, vote, reason, ip, ua, prev=""):
+    """의견 1건 적립. 반환: (ok, 메시지코드). 사람 방문만.
+    IP·페이지·하루 한 표. 다른 쪽을 누르면 표를 옮긴다(prev = 브라우저가 기억하는 이전 선택)."""
     key = fb_page_key(raw_key)
     if not key:
         return False, "bad-page"
@@ -472,13 +482,24 @@ def record_feedback(raw_key, vote, reason, ip, ua):
                 conn.commit()
                 return True, "ok"
             if row:
-                return False, "dup"
+                if row["vote"] == vote:
+                    return False, "dup"
+                # 오늘 이미 누른 표를 다른 쪽으로 옮김
+                bump("un" + row["vote"] + "|" + key)
+                bump(vote + "|" + key)
+                conn.execute("UPDATE feedback_seen SET vote=?, reason=NULL WHERE day=? AND vhash=?",
+                             (vote, day, vhash))
+                conn.commit()
+                return True, "switched"
             n = conn.execute("SELECT COUNT(*) c FROM feedback_seen WHERE day=? AND ihash=?",
                              (day, ihash)).fetchone()["c"]
             if n >= FB_DAILY_CAP:
                 return False, "cap"
             conn.execute("INSERT INTO feedback_seen (day, vhash, ihash, vote) VALUES (?,?,?,?)",
                          (day, vhash, ihash, vote))
+            if prev in ("up", "down") and prev != vote:
+                # 지난날 누른 표를 오늘 바꿈 — 그 표를 빼고 새 표를 더한다(IP·페이지·하루 1번만 가능)
+                bump("un" + prev + "|" + key)
             bump(vote + "|" + key)
             conn.commit()
             return True, "ok"
@@ -895,14 +916,17 @@ def build_stats(days=None):
         fb = {}
         for r in q("SELECT name, SUM(hits) s FROM stat_counts WHERE category='fb' AND day>=? GROUP BY name", (since,)):
             parts = r["name"].split("|", 2)
-            if parts[0] in ("up", "down") and len(parts) >= 2:
+            if parts[0] in ("up", "down", "unup", "undown") and len(parts) >= 2:
                 key = "|".join(parts[1:])
-                fb.setdefault(key, {"up": 0, "down": 0, "why": {}})[parts[0]] += int(r["s"])
+                kind = parts[0]
+                sign = -1 if kind.startswith("un") else 1
+                fb.setdefault(key, {"up": 0, "down": 0, "why": {}})[kind.replace("un", "", 1) if sign < 0 else kind] += sign * int(r["s"])
             elif parts[0] == "why" and len(parts) == 3:
                 w = fb.setdefault(parts[2], {"up": 0, "down": 0, "why": {}})["why"]
                 w[parts[1]] = w.get(parts[1], 0) + int(r["s"])
         rows = []
         for key, v in fb.items():
+            v["up"], v["down"] = max(v["up"], 0), max(v["down"], 0)
             tot = v["up"] + v["down"]
             if not tot:
                 continue
@@ -2562,7 +2586,7 @@ class Handler(SimpleHTTPRequestHandler):
                 data = {}
             ok, code = record_feedback(data.get("page"), str(data.get("vote") or ""),
                                        str(data.get("reason") or ""), self._client_ip(),
-                                       self.headers.get("User-Agent", ""))
+                                       self.headers.get("User-Agent", ""), str(data.get("prev") or ""))
             key = fb_page_key(data.get("page")) or ""
             base = key.split("?", 1)[0].split("#", 1)[0]
             cnt = fb_counts(base).get(key, {"up": 0, "down": 0}) if key else {"up": 0, "down": 0}
