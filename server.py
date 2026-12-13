@@ -359,6 +359,135 @@ def record_dwell(path, ua, seconds):
         pass
 
 
+# ---------------------------------------------------------------- 방문자 의견
+# 모든 메뉴 끝의 「도움됐어요 / 아쉬워요」 (2026-12-13).
+# 숫자는 stat_counts 에 category='fb', name='up|<페이지키>' / 'down|<페이지키>' /
+# 'why|<이유>|<페이지키>' 로 일자별 적립 → 기존 통계 스냅샷(data/stats.json)으로 재배포에도 보존.
+# 페이지키: 경로 + (창업가이드 '?tab=탭', 계산기 '#탭'). 누가 눌렀는지는 저장하지 않는다.
+FB_REASONS = {"hard": "어려워요", "more": "정보가 부족해요", "wrong": "틀린 내용이 있어요", "etc": "기타"}
+FB_DAILY_CAP = 60          # IP 하나가 하루에 남길 수 있는 의견 수 상한
+_FB_KEY_RE = re.compile(r"^(/[A-Za-z0-9._\-/]{0,90}?)(\?tab=[a-z]{1,20}|#[a-z]{1,20})?$")
+START_TAB_LABELS = {
+    "start": "창업 가이드", "entity": "개인 vs 법인", "fund": "창업 지원금", "bank": "사업용 계좌·카드",
+    "book": "장부·증빙", "vat": "부가가치세", "etax": "전자세금계산서", "cash": "현금영수증",
+    "income": "소득세", "payroll": "원천세·4대보험", "corp": "법인세", "industry": "업종별",
+}
+CALC_TAB_LABELS = {
+    "vat": "부가가치세", "income": "종합소득세", "gift": "증여세", "inherit": "상속세", "retire": "퇴직금",
+    "exec": "임원 퇴직금", "pay": "월급 실수령액", "loss": "결손금 소급공제",
+}
+
+
+def fb_page_key(raw):
+    """브라우저가 보낸 페이지키를 검증·정규화. 실제 있는 페이지가 아니면 None."""
+    m = _FB_KEY_RE.match(str(raw or "").strip())
+    if not m:
+        return None
+    base, suffix = canon_page_path(m.group(1)), m.group(2) or ""
+    if base in _STATIC_PAGE_LABELS:
+        if suffix.startswith("?tab=") and (base != "/start.html" or suffix[5:] not in START_TAB_LABELS):
+            return None
+        if suffix.startswith("#") and (base != "/calculator.html" or suffix[1:] not in CALC_TAB_LABELS):
+            return None
+        return base + suffix
+    if suffix:
+        return None
+    mc = re.match(r"^/column/([A-Za-z0-9\-_]+)$", base)
+    if mc:
+        return base if _slug_exists(mc.group(1)) else None
+    if re.match(r"^/(cardnews|yearend-check)/[A-Za-z0-9\-_]+$", base):
+        return base
+    if base.strip("/") in HUB_BY_SLUG:
+        return base
+    return None
+
+
+def fb_label(key, title_map):
+    """페이지키 → 관리자 화면용 이름."""
+    if "?tab=" in key:
+        base, _, tab = key.partition("?tab=")
+        return _page_label(base, title_map) + " · " + START_TAB_LABELS.get(tab, tab)
+    if "#" in key:
+        base, _, tab = key.partition("#")
+        return _page_label(base, title_map) + " · " + CALC_TAB_LABELS.get(tab, tab)
+    if key == "/start.html":
+        return _page_label(key, title_map) + " · 창업 가이드"
+    return _page_label(key, title_map)
+
+
+def fb_counts(base):
+    """공개용: 한 페이지(경로)에 딸린 모든 키의 누적 👍/👎 수. {키: {up, down}}"""
+    out = {}
+    try:
+        conn = get_conn()
+        try:
+            for r in conn.execute(
+                "SELECT name, SUM(hits) s FROM stat_counts WHERE category='fb' "
+                "AND (name LIKE 'up|%' OR name LIKE 'down|%') GROUP BY name"
+            ):
+                kind, _, key = r["name"].partition("|")
+                kb = key.split("?", 1)[0].split("#", 1)[0]
+                if kb != base:
+                    continue
+                out.setdefault(key, {"up": 0, "down": 0})[kind] = int(r["s"])
+        finally:
+            conn.close()
+    except Exception:  # noqa: BLE001
+        pass
+    return out
+
+
+def record_feedback(raw_key, vote, reason, ip, ua):
+    """의견 1건 적립. 반환: (ok, 메시지코드). 사람 방문만, IP·페이지·하루 1번."""
+    key = fb_page_key(raw_key)
+    if not key:
+        return False, "bad-page"
+    cat, _bot = classify_ua(ua)
+    if cat != "human":
+        return False, "bot"
+    if vote not in ("up", "down", "why"):
+        return False, "bad-vote"
+    if vote == "why" and reason not in FB_REASONS:
+        return False, "bad-reason"
+    day = datetime.now(KST).strftime("%Y-%m-%d")
+    ihash = hashlib.sha256((STATS_SALT + "|fb|" + day + "|" + (ip or "")).encode("utf-8")).hexdigest()[:16]
+    vhash = hashlib.sha256((STATS_SALT + "|fb|" + day + "|" + (ip or "") + "|" + key).encode("utf-8")).hexdigest()[:16]
+    try:
+        conn = get_conn()
+        try:
+            def bump(name):
+                conn.execute(
+                    "INSERT INTO stat_counts (day, category, name, hits) VALUES (?,?,?,1) "
+                    "ON CONFLICT(day,category,name) DO UPDATE SET hits = hits + 1",
+                    (day, "fb", name[:120]),
+                )
+            row = conn.execute("SELECT vote, reason FROM feedback_seen WHERE day=? AND vhash=?",
+                               (day, vhash)).fetchone()
+            if vote == "why":
+                # 이유는 오늘 이 페이지에 👎 를 누른 사람만, 1번만
+                if not row or row["vote"] != "down" or row["reason"]:
+                    return False, "no-down"
+                conn.execute("UPDATE feedback_seen SET reason=? WHERE day=? AND vhash=?", (reason, day, vhash))
+                bump("why|" + reason + "|" + key)
+                conn.commit()
+                return True, "ok"
+            if row:
+                return False, "dup"
+            n = conn.execute("SELECT COUNT(*) c FROM feedback_seen WHERE day=? AND ihash=?",
+                             (day, ihash)).fetchone()["c"]
+            if n >= FB_DAILY_CAP:
+                return False, "cap"
+            conn.execute("INSERT INTO feedback_seen (day, vhash, ihash, vote) VALUES (?,?,?,?)",
+                         (day, vhash, ihash, vote))
+            bump(vote + "|" + key)
+            conn.commit()
+            return True, "ok"
+        finally:
+            conn.close()
+    except Exception:  # noqa: BLE001
+        return False, "error"
+
+
 def _seed_stats_from_snapshot(conn):
     """재배포로 DB가 초기화돼도 data/stats.json 집계로 방문 통계를 복원(값별 MAX)."""
     try:
@@ -674,6 +803,7 @@ def build_stats(days=None):
         "dwell_avg": 0, "dwell_samples": 0, "dwell_pages": [],
         "events": [], "event_detail": [],
         "ref_types": [], "ref_sites": [], "keywords": [],
+        "feedback": [], "fb_up": 0, "fb_down": 0,
     }
     try:
         conn = get_conn()
@@ -760,6 +890,29 @@ def build_stats(days=None):
         out["events"] = [(EV_LABEL.get(k, k), v) for k, v in
                          sorted(ev_tot.items(), key=lambda kv: kv[1], reverse=True)]
         out["event_detail"] = sorted(ev_sub, key=lambda t: t[2], reverse=True)[:20]
+
+        # 방문자 의견 — 'up|키' / 'down|키' / 'why|이유|키'
+        fb = {}
+        for r in q("SELECT name, SUM(hits) s FROM stat_counts WHERE category='fb' AND day>=? GROUP BY name", (since,)):
+            parts = r["name"].split("|", 2)
+            if parts[0] in ("up", "down") and len(parts) >= 2:
+                key = "|".join(parts[1:])
+                fb.setdefault(key, {"up": 0, "down": 0, "why": {}})[parts[0]] += int(r["s"])
+            elif parts[0] == "why" and len(parts) == 3:
+                w = fb.setdefault(parts[2], {"up": 0, "down": 0, "why": {}})["why"]
+                w[parts[1]] = w.get(parts[1], 0) + int(r["s"])
+        rows = []
+        for key, v in fb.items():
+            tot = v["up"] + v["down"]
+            if not tot:
+                continue
+            why = ", ".join("%s %d" % (FB_REASONS.get(k, k), n) for k, n in
+                            sorted(v["why"].items(), key=lambda kv: kv[1], reverse=True))
+            rows.append((fb_label(key, title_map), key, v["up"], v["down"],
+                         int(round(v["up"] * 100 / tot)), why))
+        out["feedback"] = sorted(rows, key=lambda t: (t[2] + t[3], t[2]), reverse=True)
+        out["fb_up"] = sum(t[2] for t in rows)
+        out["fb_down"] = sum(t[3] for t in rows)
 
         out["ref_types"] = [(r["name"], r["s"]) for r in q(
             "SELECT name, SUM(hits) s FROM stat_counts WHERE category='reftype' AND day>=? GROUP BY name ORDER BY s DESC", (since,))]
@@ -849,6 +1002,15 @@ def render_stats_html(s):
         for r in s["daily"]
     ) or '<tr><td colspan="5" class="empty">데이터 없음</td></tr>'
 
+    fb_rows = "".join(
+        "<tr><td>" + _esc_html(label) + "<span class=path>" + _esc_html(key) + "</span></td>"
+        + '<td class="num">' + format(int(up), ",d") + "</td>"
+        + '<td class="num">' + format(int(down), ",d") + "</td>"
+        + '<td class="num">' + str(int(pct)) + "%</td>"
+        + "<td>" + _esc_html(why or "-") + "</td></tr>"
+        for label, key, up, down, pct, why in s.get("feedback", [])
+    ) or '<tr><td colspan="5" class="empty">아직 남겨진 의견이 없습니다.</td></tr>'
+
     return (
         "<!doctype html><html lang=ko><head><meta charset=utf-8>"
         "<meta name=viewport content='width=device-width, initial-scale=1'>"
@@ -914,6 +1076,12 @@ def render_stats_html(s):
           "자가진단을 끝낸 횟수, 자료를 내려받은 횟수입니다. <b>이름·횟수만</b> 쌓이며 입력한 금액이나 "
           "답변, 방문자를 식별할 수 있는 값은 저장하지 않습니다. 같은 화면에서 같은 행동은 한 번만 셉니다. "
           "자료 내려받기는 실제 전송된 것만 서버가 직접 셉니다.</p></section>"
+        "<section><h2>방문자 의견 (👍 도움됐어요 · 👎 아쉬워요)</h2>"
+        "<table><thead><tr><th>페이지</th><th class=num>👍</th><th class=num>👎</th><th class=num>만족</th><th>아쉬운 이유</th></tr></thead><tbody>"
+        + fb_rows + "</tbody></table>"
+        "<p class=note style='margin-top:10px'>※ 모든 메뉴 끝의 의견 상자에서 받은 값입니다(2026-12-13부터). 창업가이드·계산기는 탭별로 따로 셉니다. "
+        "같은 사람(IP)이 같은 페이지에 하루 한 번만 남길 수 있고, 누가 눌렀는지는 저장하지 않습니다. "
+        "숫자는 방문자에게도 버튼 옆에 공개됩니다.</p></section>"
         "<section><h2>인기 페이지 (사람 방문)</h2>"
         "<table><thead><tr><th>페이지</th><th class=num>페이지뷰</th></tr></thead><tbody>" + rows_html(s["top_pages"]) + "</tbody></table></section>"
         "<section><h2>유입 경로 (사람 방문)</h2>"
@@ -2381,6 +2549,26 @@ class Handler(SimpleHTTPRequestHandler):
                 self._send_redirect("/admin?e=1")
             return
 
+        # ---- 방문자 의견(도움됐어요/아쉬워요) ----
+        if parsed.path == "/api/feedback":
+            data = {}
+            try:
+                length = int(self.headers.get("Content-Length") or 0)
+                if 0 < length <= 512:
+                    data = json.loads(self.rfile.read(length).decode("utf-8", "replace"))
+            except Exception:  # noqa: BLE001
+                data = {}
+            if not isinstance(data, dict):
+                data = {}
+            ok, code = record_feedback(data.get("page"), str(data.get("vote") or ""),
+                                       str(data.get("reason") or ""), self._client_ip(),
+                                       self.headers.get("User-Agent", ""))
+            key = fb_page_key(data.get("page")) or ""
+            base = key.split("?", 1)[0].split("#", 1)[0]
+            cnt = fb_counts(base).get(key, {"up": 0, "down": 0}) if key else {"up": 0, "down": 0}
+            self._send_json(200, {"ok": ok, "code": code, "counts": cnt})
+            return
+
         # ---- 체류시간 수집(공개, 브라우저 sendBeacon) ----
         if parsed.path == "/api/event":
             try:
@@ -2599,6 +2787,12 @@ class Handler(SimpleHTTPRequestHandler):
             except ValueError:
                 days = 0
             self._send_html(render_stats_html(build_stats(days if days > 0 else None)))
+            return
+
+        # ---- 방문자 의견 공개 숫자 (한 페이지의 모든 탭) ----
+        if parsed.path == "/api/feedback":
+            base = canon_page_path((query.get("base") or [""])[0][:100])
+            self._send_json(200, {"ok": True, "counts": fb_counts(base)})
             return
 
         # ---- 홈 화면용 공개 요약 (토큰 없음, 사람 기준 누적만) ----

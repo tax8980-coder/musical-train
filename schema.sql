@@ -60,3 +60,19 @@ CREATE TABLE IF NOT EXISTS visitor_seen (
   vhash  TEXT NOT NULL,
   PRIMARY KEY (day, vhash)
 );
+
+-- =========================================================
+-- 방문자 의견(도움됐어요/아쉬워요) 중복 방지용 (2026-12-13)
+-- 집계 숫자는 stat_counts(category='fb')에 쌓여 스냅샷으로 보존된다.
+-- 이 표는 같은 IP가 같은 페이지에 하루 여러 번 누르는 것만 막는다(재배포 시 초기화 허용).
+-- vhash = sha256(salt|day|ip|page) 앞 16자, ihash = sha256(salt|day|ip) 앞 16자 (IP 원문은 저장하지 않음)
+-- =========================================================
+CREATE TABLE IF NOT EXISTS feedback_seen (
+  day     TEXT NOT NULL,
+  vhash   TEXT NOT NULL,
+  ihash   TEXT NOT NULL,
+  vote    TEXT NOT NULL,
+  reason  TEXT,
+  PRIMARY KEY (day, vhash)
+);
+CREATE INDEX IF NOT EXISTS idx_feedback_seen_ip ON feedback_seen (day, ihash);

@@ -9,6 +9,16 @@
 (function () {
   'use strict';
 
+  /* 방문자 의견 상자(👍/👎)도 여기서 함께 불러온다 — 모든 페이지에 이 파일이 붙어 있으므로 (2026-12-13) */
+  (function () {
+    if (document.querySelector('script[data-jy-fb]')) return;
+    var fs = document.createElement('script');
+    fs.src = '/assets/feedback.js?v=1';
+    fs.defer = true;
+    fs.setAttribute('data-jy-fb', '');
+    document.head.appendChild(fs);
+  })();
+
   var CSS = ''
     + '.site-header.is-static{position:relative}'
     + '.jy-stat{font-size:.7rem;color:#3A4A5E;line-height:1.3}'
