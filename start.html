@@ -4,7 +4,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <title>창업 세무 가이드 | 세무법인 지율 - 손창용 세무사</title>
-<meta name="description" content="사업자등록부터 첫 종합소득세까지, 처음 사업을 시작한 대표자가 1년 동안 해야 할 세무 일정과 꼭 챙길 다섯 가지, 일반과세자·간이과세자 비교와 부가가치세 신고·납부 기한, 종합소득세 장부·경비율·결손금 이월공제, 직원 원천세·4대보험 신고를 정리했습니다. 세무사가 필요한 시점인지 7개 질문으로 확인해 보세요." />
+<meta name="description" content="사업자등록부터 첫 종합소득세까지, 처음 사업을 시작한 대표자가 1년 동안 해야 할 세무 일정과 꼭 챙길 다섯 가지, 일반과세자·간이과세자 비교와 부가가치세 신고·납부 기한, 종합소득세 장부·경비율·결손금 이월공제, 직원 원천세·4대보험 신고, 법인세 세율·기한·가지급금을 정리했습니다. 세무사가 필요한 시점인지 7개 질문으로 확인해 보세요." />
 <link rel="canonical" href="https://taxin4u.com/start.html" />
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="세무법인 지율" />
@@ -125,7 +125,21 @@
 
   /* 탭 (2026-12-13) — 모양은 styles.css 의 .col-tabs/.col-tab(홈 세무칼럼 탭) 그대로 */
   .st-tabs { margin-bottom: 0; }
-  .st-panel > .st-block:first-of-type { margin-top: 22px; }
+  .st-panel > :first-child { margin-top: 22px; }
+
+  /* 세무법인 지율 안내 — 각 탭 처음·끝 (2026-12-13) */
+  .st-help { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; padding: 13px 16px; border-radius: 12px;
+    background: #F3F7FC; border: 1px solid #DCE6F2; font-size: .88rem; color: #334155; line-height: 1.65; }
+  .st-help b { color: #1E3A5F; }
+  .st-help p { margin: 0; flex: 1 1 260px; }
+  .st-help a { flex: 0 0 auto; font-weight: 700; color: #2563EB; text-decoration: none; white-space: nowrap; }
+  .st-help a:hover { text-decoration: underline; }
+  .st-help-end { margin-top: 26px; padding: 22px 22px 20px; border-radius: 14px; background: #1E3A5F; color: #D6E2F0; }
+  .st-help-end h3 { margin: 0 0 8px; font-size: 1.05rem; color: #fff; }
+  .st-help-end p { margin: 0; font-size: .9rem; line-height: 1.75; }
+  .st-help-end b { color: #fff; }
+  .st-help-end .st-cta .a1 { background: #fff; color: #1E3A5F; }
+  .st-help-end .st-cta .a2 { background: transparent; color: #fff; border-color: rgba(255,255,255,.45); }
   .js-tabs .st-panel[hidden] { display: none; }
   .st-more { display: inline-block; margin-top: 9px; font-size: .86rem; font-weight: 700; color: #2563EB; text-decoration: none; }
   .st-more:hover { text-decoration: underline; }
@@ -220,9 +234,14 @@
         <a class="col-tab" href="/start.html?tab=vat" data-tab="vat">부가가치세 가이드</a>
         <a class="col-tab" href="/start.html?tab=income" data-tab="income">소득세 가이드</a>
         <a class="col-tab" href="/start.html?tab=payroll" data-tab="payroll">원천세·4대보험 가이드</a>
+        <a class="col-tab" href="/start.html?tab=corp" data-tab="corp">법인세 가이드</a>
       </nav>
 
       <div class="st-panel" data-panel="start" id="panel-start">
+      <div class="st-help">
+        <p>사업자등록 전 점검부터 첫 신고까지, <b>세무법인 지율</b>이 처음 사업하는 분의 세무를 함께 챙깁니다. 혼자 판단하기 어려우면 언제든 물어보세요.</p>
+        <a href="/contact.html">상담 신청 →</a>
+      </div>
       <!-- ───────── 자가진단 ───────── -->
       <div class="st-block" id="check">
         <h2>세무사가 필요한 시점인가요</h2>
@@ -436,7 +455,8 @@
               </tr>
               <tr>
                 <th>3월 31일</th>
-                <td>법인세 신고·납부 (12월 결산법인)</td>
+                <td>법인세 신고·납부 (12월 결산법인)
+                  <a class="st-more" style="margin-top:2px" href="/start.html?tab=corp" data-tab-link="corp">자세히 →</a></td>
                 <td class="who">법인</td>
               </tr>
               <tr>
@@ -478,9 +498,21 @@
           신고를 아예 하지 않으면 무신고가산세가 따로 붙습니다.</p>
       </div>
 
+      <div class="st-help-end">
+        <h3>이 부분, 세무법인 지율에 맡기셔도 됩니다</h3>
+        <p>자가진단 결과가 애매하거나 등록 전에 정할 것이 많다면 <b>세무법인 지율</b>과 한 번 상담해 보세요. 업종과 규모에 맞춰 과세유형, 장부, 1년 신고 일정을 정리해 드립니다.</p>
+        <div class="st-cta">
+          <a class="a1" href="/contact.html">상담 신청하기</a>
+          <a class="a2" href="tel:02-552-6436">전화 02-552-6436</a>
+        </div>
+      </div>
       </div><!-- /창업 가이드 탭 -->
 
       <div class="st-panel" data-panel="vat" id="panel-vat">
+      <div class="st-help">
+        <p>과세유형 선택부터 매번의 부가세 신고까지 <b>세무법인 지율</b>이 도와드립니다. 혼자 판단하기 어려우면 언제든 물어보세요.</p>
+        <a href="/contact.html">상담 신청 →</a>
+      </div>
       <!-- ───────── 부가가치세 기본 (2026-12-13) ───────── -->
       <div class="st-block" id="vat">
         <h2>부가가치세, 처음이라면 이것만 아시면 됩니다</h2>
@@ -586,14 +618,26 @@
           </div>
         </div>
       </div>
+      <div class="st-help-end">
+        <h3>이 부분, 세무법인 지율에 맡기셔도 됩니다</h3>
+        <p>일반과세와 간이과세 중 어느 쪽이 유리한지, 이번 신고에서 공제받을 매입세액이 빠지지 않았는지 <b>세무법인 지율</b>이 검토해 드립니다.</p>
+        <div class="st-cta">
+          <a class="a1" href="/contact.html">상담 신청하기</a>
+          <a class="a2" href="tel:02-552-6436">전화 02-552-6436</a>
+        </div>
+      </div>
       </div><!-- /부가가치세 가이드 탭 -->
 
       <div class="st-panel" data-panel="income" id="panel-income">
+      <div class="st-help">
+        <p>장부 작성부터 5월 종합소득세 신고까지 <b>세무법인 지율</b>이 함께합니다. 혼자 판단하기 어려우면 언제든 물어보세요.</p>
+        <a href="/contact.html">상담 신청 →</a>
+      </div>
       <!-- ───────── 소득세 기본 (2026-12-13) ───────── -->
       <div class="st-block" id="income">
         <h2>종합소득세, 처음이라면 이것만 아시면 됩니다</h2>
         <p class="st-lead">개인사업자는 1년 동안 번 돈을 <b>다음 해 5월</b>에 한 번 정리해 신고합니다.
-          (법인은 종합소득세가 아니라 법인세를 냅니다.)</p>
+          (법인은 종합소득세가 아니라 법인세를 냅니다 — <a class="st-more" style="margin-top:0" href="/start.html?tab=corp" data-tab-link="corp">「법인세 가이드」 →</a>)</p>
 
         <div class="st-sub">
           <h3><em>1</em>종합소득세는 '1년 동안 남긴 돈'에 붙는 세금입니다</h3>
@@ -728,9 +772,21 @@
           </div>
         </div>
       </div>
+      <div class="st-help-end">
+        <h3>이 부분, 세무법인 지율에 맡기셔도 됩니다</h3>
+        <p>적자가 난 해의 장부 신고, 성실신고 대상 여부, 받을 수 있는 공제·감면 점검까지 <b>세무법인 지율</b>이 맡아 드립니다.</p>
+        <div class="st-cta">
+          <a class="a1" href="/contact.html">상담 신청하기</a>
+          <a class="a2" href="tel:02-552-6436">전화 02-552-6436</a>
+        </div>
+      </div>
       </div><!-- /소득세 가이드 탭 -->
 
       <div class="st-panel" data-panel="payroll" id="panel-payroll">
+      <div class="st-help">
+        <p>급여 계산, 원천세 신고, 4대보험 취득·상실 신고를 <b>세무법인 지율</b>이 대신 챙겨 드립니다. 혼자 판단하기 어려우면 언제든 물어보세요.</p>
+        <a href="/contact.html">상담 신청 →</a>
+      </div>
       <!-- ───────── 원천세·4대보험 (2026-12-13) ───────── -->
       <div class="st-block" id="payroll">
         <h2>직원을 쓰기 시작했다면 — 원천세와 4대보험</h2>
@@ -855,7 +911,154 @@
           </div>
         </div>
       </div>
+      <div class="st-help-end">
+        <h3>이 부분, 세무법인 지율에 맡기셔도 됩니다</h3>
+        <p>직원이 생기면 매달 할 일이 늘어납니다. 급여대장부터 원천세·지급명세서·연말정산까지 <b>세무법인 지율</b>에 맡기시면 사장님은 사업에 집중하실 수 있습니다.</p>
+        <div class="st-cta">
+          <a class="a1" href="/contact.html">상담 신청하기</a>
+          <a class="a2" href="tel:02-552-6436">전화 02-552-6436</a>
+        </div>
+      </div>
       </div><!-- /원천세·4대보험 가이드 탭 -->
+
+      <div class="st-panel" data-panel="corp" id="panel-corp">
+      <div class="st-help">
+        <p>법인 설립 전 점검부터 결산·법인세 신고까지 <b>세무법인 지율</b>이 함께합니다. 혼자 판단하기 어려우면 언제든 물어보세요.</p>
+        <a href="/contact.html">상담 신청 →</a>
+      </div>
+      <!-- ───────── 법인세 (2026-12-13) ───────── -->
+      <div class="st-block" id="corp">
+        <h2>법인을 세웠다면 — 법인세, 이것만 아시면 됩니다</h2>
+        <p class="st-lead">법인은 대표님과 별개의 '사람'으로 세금을 냅니다.
+          세율과 신고 기한, 그리고 처음 법인을 운영하는 대표님이 가장 많이 놓치는 것을 정리했습니다.</p>
+
+        <div class="st-sub">
+          <h3><em>1</em>법인 돈은 대표님 돈이 아닙니다</h3>
+          <table class="st-cmp">
+            <colgroup><col style="width:24%" /><col /><col /></colgroup>
+            <thead><tr><th></th><th>개인사업자</th><th>법인</th></tr></thead>
+            <tbody>
+              <tr><th>세금</th><td>종합소득세 6~45%</td><td><b>법인세 10~25%</b></td></tr>
+              <tr><th>번 돈을 가져갈 때</th><td>자유롭게 인출</td><td><b>급여·상여·배당</b>으로만 가져감 → 이때 소득세가 다시 붙음</td></tr>
+              <tr><th>장부</th><td>규모에 따라 간편장부 가능</td><td><b>처음부터 복식부기 의무</b></td></tr>
+            </tbody>
+          </table>
+          <p style="margin-top:12px">법인세율이 낮다고 세금이 무조건 줄어드는 것은 아닙니다.
+            대표님이 법인에서 돈을 <b>가져가는 방식까지 함께 설계</b>해야 실제 부담이 줄어듭니다.</p>
+        </div>
+
+        <div class="st-sub">
+          <h3><em>2</em>법인세율 — 2026년부터 1%p 올랐습니다</h3>
+          <table class="st-cmp">
+            <colgroup><col style="width:36%" /><col /><col /></colgroup>
+            <thead><tr><th>과세표준</th><th>2025년 사업연도</th><th>2026년 사업연도부터</th></tr></thead>
+            <tbody>
+              <tr><th>2억원 이하</th><td>9%</td><td><b>10%</b></td></tr>
+              <tr><th>2억 ~ 200억원</th><td>19%</td><td><b>20%</b></td></tr>
+              <tr><th>200억 ~ 3,000억원</th><td>21%</td><td><b>22%</b></td></tr>
+              <tr><th>3,000억원 초과</th><td>24%</td><td><b>25%</b></td></tr>
+            </tbody>
+          </table>
+          <ul class="st-list" style="margin-top:12px">
+            <li>여기에 <b>지방소득세 10%</b>가 따로 붙습니다 (법인세 1,000만원이면 지방소득세 100만원).</li>
+            <li><b>부동산임대업이 주된 사업인 소규모 법인</b> 등 성실신고확인 대상 법인은 2억원 이하 구간 없이 <b>처음부터 20%</b>입니다.</li>
+          </ul>
+          <span class="st-law">근거: 법인세법 제55조, 부칙(2025.12.23.) 제5조 — 2026년 1월 1일 이후 시작하는 사업연도부터 적용</span>
+        </div>
+
+        <div class="st-sub">
+          <h3><em>3</em>신고·납부 기한 (12월 결산 법인 기준)</h3>
+          <table class="st-cmp">
+            <colgroup><col style="width:30%" /><col /></colgroup>
+            <tbody>
+              <tr><th>3월 31일</th><td><b>법인세 신고·납부</b> (사업연도가 끝난 달의 말일부터 3개월)</td></tr>
+              <tr><th>4월 30일</th><td>성실신고확인 대상 법인은 한 달 늦춰 신고 · 법인지방소득세 신고·납부 (위택스)</td></tr>
+              <tr><th>8월 31일</th><td><b>중간예납</b> — 상반기분을 미리 냄</td></tr>
+            </tbody>
+          </table>
+          <ul class="st-list" style="margin-top:12px">
+            <li><b>설립 첫해에는 중간예납이 없습니다.</b> 직전 연도 세액 기준으로 중간예납액이 50만원 미만인 중소기업도 내지 않습니다.</li>
+            <li>낼 세액이 <b>1,000만원을 넘으면 나눠 낼 수 있습니다.</b> 중소기업은 기한 뒤 <b>2개월 안에</b> 나머지를 내면 됩니다.</li>
+            <li><b>적자가 나도 신고는 해야 합니다.</b> 신고해야 그 적자(결손금)를 나중에 쓸 수 있습니다.</li>
+          </ul>
+          <span class="st-law">근거: 법인세법 제60조, 제63조, 제64조</span>
+        </div>
+
+        <div class="st-sub">
+          <h3><em>4</em>적자가 났다면 — 결손금은 버리는 게 아닙니다</h3>
+          <ul class="st-list">
+            <li>신고한 결손금은 <b>15년 동안</b> 이후 이익에서 빼 줍니다. 중소기업은 이익 전부를 상계할 수 있고, 일반 법인은 이익의 80%까지만 뺄 수 있습니다.</li>
+            <li><b>중소기업은 결손금 소급공제</b>를 받을 수 있습니다. 올해 적자가 나면 <b>작년에 낸 법인세를 돌려받는</b> 제도입니다.
+              다만 작년과 올해 <b>모두 기한 안에 신고</b>해야 합니다.</li>
+          </ul>
+          <span class="st-law">근거: 법인세법 제13조, 제72조</span>
+        </div>
+
+        <div class="st-sub">
+          <h3><em>5</em>처음 법인을 운영하는 대표님이 가장 많이 걸리는 것</h3>
+          <div class="st-pick">
+            <div>
+              <b>가지급금 — 법인 통장에서 대표님이 쓴 돈</b>
+              <ul>
+                <li>증빙 없이 빼 쓴 돈은 「대표에게 빌려준 돈」으로 봅니다.</li>
+                <li>법인은 그 이자를 받은 것으로 계산되어 법인세가 늘고(인정이자), 실제로 안 받으면 대표님 상여로 소득세가 붙습니다.</li>
+                <li>법인이 은행 이자를 내고 있으면 그중 일부가 경비에서 빠집니다.</li>
+                <li>처음부터 <b>급여를 정해 받고, 개인 지출은 개인 카드로</b>.</li>
+              </ul>
+            </div>
+            <div>
+              <b>업무추진비(옛 접대비)</b>
+              <ul>
+                <li>한 번에 <b>3만원</b>(경조금은 20만원)을 넘으면 법인카드·세금계산서 같은 적격증빙이 있어야 경비로 인정됩니다.</li>
+                <li>1년 한도는 기본 <b>1,200만원(중소기업 3,600만원)</b> + 매출의 0.3%(100억원 이하분).
+                  부동산임대가 주업인 법인은 그 절반입니다.</li>
+              </ul>
+            </div>
+            <div>
+              <b>업무용 승용차</b>
+              <ul>
+                <li><b>법인 업무전용 자동차보험</b>에 들어야 경비로 인정됩니다.</li>
+                <li>감가상각비는 1년에 <b>800만원까지</b>만 경비, 남는 금액은 다음 해로 넘어갑니다.</li>
+                <li><b>운행기록부</b>가 없으면 차량 관련비용 1,500만원까지만 인정됩니다.</li>
+                <li>취득가 8,000만원 이상 법인 차는 <b>연두색 번호판</b>을 달아야 경비가 됩니다.</li>
+              </ul>
+            </div>
+            <div>
+              <b>대표님 급여·퇴직금</b>
+              <ul>
+                <li>대표 급여는 <b>주주총회나 이사회 결의</b>로 정해 두어야 경비로 인정받기 쉽습니다.</li>
+                <li>임원 상여·퇴직금은 <b>정관이나 규정에 정한 범위 안에서만</b> 경비가 됩니다.</li>
+                <li>급여·배당 비율을 <b>1년에 한 번</b> 점검하세요.</li>
+              </ul>
+            </div>
+          </div>
+          <span class="st-law">근거: 법인세법 제25조, 제27조의2, 제28조, 제52조, 같은 법 시행령 제41조, 제50조의2, 제89조</span>
+        </div>
+
+        <div class="st-sub">
+          <h3><em>6</em>처음 법인을 세운 분들이 자주 하는 실수</h3>
+          <ol class="st-list">
+            <li>법인 통장을 <b>개인 통장처럼</b> 사용 → 가지급금이 쌓임</li>
+            <li>적자라서 <b>신고를 건너뜀</b> → 결손금·소급공제를 쓸 수 없음</li>
+            <li><b>중간예납(8월)</b>을 몰라 가산세를 냄</li>
+            <li>대표 급여·퇴직금 <b>규정 없이</b> 지급 → 경비에서 빠짐</li>
+            <li>개인 차를 법인 차로 처리하면서 <b>보험·운행기록부를 챙기지 않음</b></li>
+            <li>3만원 넘는 접대 비용을 <b>간이영수증</b>으로 처리</li>
+          </ol>
+          <div class="st-cta">
+            <a class="a2" href="/calculator.html#exec">임원 퇴직금 한도, 계산기로 확인해 보기</a>
+          </div>
+        </div>
+      </div>
+      <div class="st-help-end">
+        <h3>이 부분, 세무법인 지율에 맡기셔도 됩니다</h3>
+        <p>대표 급여·배당 설계, 가지급금 정리, 임원 보수·퇴직금 규정 마련까지 <b>세무법인 지율</b>이 법인 운영 전반을 도와드립니다.</p>
+        <div class="st-cta">
+          <a class="a1" href="/contact.html">상담 신청하기</a>
+          <a class="a2" href="tel:02-552-6436">전화 02-552-6436</a>
+        </div>
+      </div>
+      </div><!-- /법인세 가이드 탭 -->
 
       <!-- ───────── 다음 단계 ───────── -->
       <div class="st-block">
@@ -905,7 +1108,7 @@
   var $ = function (id) { return document.getElementById(id); };
 
   /* ── 탭: 창업 가이드 / 부가가치세 가이드 (2026-12-13) ──
-     - 주소: /start.html (기본) · ?tab=vat (부가세) · ?tab=income (소득세) · ?tab=payroll (원천세·4대보험). 예전 공유 주소 #vat 등 앵커는 그 앵커가 든 탭을 연다.
+     - 주소: /start.html (기본) · ?tab=vat (부가세) · ?tab=income (소득세) · ?tab=payroll (원천세·4대보험) · ?tab=corp (법인세). 예전 공유 주소 #vat 등 앵커는 그 앵커가 든 탭을 연다.
      - 열 패널을 먼저 보이고 나머지를 숨긴다(반대 순서면 문서가 잠깐 짧아져 스크롤이 튄다 — 홈 탭에서 겪은 문제). */
   var panels = document.querySelectorAll('.st-panel');
   var tabs = document.querySelectorAll('.st-tabs .col-tab');
@@ -921,7 +1124,7 @@
     });
   }
   function tabFromUrl() {
-    var m = /[?&]tab=(vat|income|payroll)(&|$)/.exec(location.search);
+    var m = /[?&]tab=(vat|income|payroll|corp)(&|$)/.exec(location.search);
     if (m) return m[1];
     var h = location.hash.slice(1);
     if (h) {
