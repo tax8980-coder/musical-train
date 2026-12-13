@@ -13,7 +13,7 @@
   (function () {
     if (document.querySelector('script[data-jy-fb]')) return;
     var fs = document.createElement('script');
-    fs.src = '/assets/feedback.js?v=6';
+    fs.src = '/assets/feedback.js?v=7';
     fs.defer = true;
     fs.setAttribute('data-jy-fb', '');
     document.head.appendChild(fs);

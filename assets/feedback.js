@@ -35,7 +35,13 @@
     + '.jy-fb__why .jy-fb__b{min-height:38px;padding:6px 14px;font-size:15px;font-weight:600}'
     + '.jy-fb__thx{margin:10px 0 0;font-size:15px;color:#2563EB;font-weight:600}'
     + '.jy-fb__thx:empty{display:none}'
-    + '@media (max-width:560px){.jy-fb{padding:16px 14px}.jy-fb__q{font-size:16px}.jy-fb__b{font-size:15px;padding:8px 14px}}';
+    /* 휴대폰도 한 줄 (2026-12-13): 질문을 「도움이 되었나요?」로 줄이고 글자·여백을 줄인다 */
+    + '@media (max-width:560px){.jy-fb{padding:12px 8px}'
+    + '.jy-fb__top{flex-wrap:nowrap;gap:5px}.jy-fb__btns{flex-wrap:nowrap;gap:4px}'
+    + '.jy-fb__q{font-size:13px;flex:0 1 auto;min-width:0;word-break:keep-all;line-height:1.3;letter-spacing:-.02em}.jy-fb__q .jy-fb__lg{display:none}'
+    + '.jy-fb__top .jy-fb__b{min-height:38px;padding:6px 6px;font-size:13px;gap:2px;white-space:nowrap;flex:0 0 auto;letter-spacing:-.02em}'
+    + '.jy-fb__thx{font-size:14px}}'
+    + '@media (max-width:359px){.jy-fb{padding:12px 6px}.jy-fb__top{gap:4px}.jy-fb__btns{gap:3px}.jy-fb__q{font-size:12px}.jy-fb__top .jy-fb__b{padding:5px 5px;font-size:12px}}';
 
   function n(x) { return Number(x || 0).toLocaleString('ko-KR'); }
 
@@ -115,7 +121,7 @@
     }).join(' ');
     box.innerHTML = ''
       + '<div class="jy-fb__top">'
-      + '<p class="jy-fb__q">이 내용이 도움이 되었나요?</p>'
+      + '<p class="jy-fb__q"><span class="jy-fb__lg">이 내용이 </span>도움이 되었나요?</p>'
       + '<div class="jy-fb__btns">'
       + '<button type="button" class="jy-fb__b" data-v="up">👍 도움됐어요 <span class="jy-fb__n" data-n="up"></span></button>'
       + '<button type="button" class="jy-fb__b" data-v="down">👎 아쉬워요 <span class="jy-fb__n" data-n="down"></span></button>'
