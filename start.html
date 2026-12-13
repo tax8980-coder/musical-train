@@ -123,6 +123,13 @@
     table.st-cmp thead th { font-size: .78rem; }
   }
 
+  /* 탭 (2026-12-13) — 모양은 styles.css 의 .col-tabs/.col-tab(홈 세무칼럼 탭) 그대로 */
+  .st-tabs { margin-bottom: 0; }
+  .st-panel > .st-block:first-of-type { margin-top: 22px; }
+  .js-tabs .st-panel[hidden] { display: none; }
+  .st-more { display: inline-block; margin-top: 9px; font-size: .86rem; font-weight: 700; color: #2563EB; text-decoration: none; }
+  .st-more:hover { text-decoration: underline; }
+
   /* 다음 단계 */
   .st-next { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 4px; }
   @media (max-width: 767px) { .st-next { grid-template-columns: 1fr; } }
@@ -207,6 +214,13 @@
   <section class="section">
     <div class="container">
 
+      <!-- 홈 세무칼럼 탭과 같은 모양. 링크라 크롤러가 따라가고, 자바스크립트가 꺼져 있으면 두 탭 내용이 모두 보인다. -->
+      <nav class="col-tabs st-tabs" aria-label="창업가이드 보기">
+        <a class="col-tab is-on" href="/start.html" data-tab="start" aria-current="page">창업 가이드</a>
+        <a class="col-tab" href="/start.html?tab=vat" data-tab="vat">부가가치세 가이드</a>
+      </nav>
+
+      <div class="st-panel" data-panel="start" id="panel-start">
       <!-- ───────── 자가진단 ───────── -->
       <div class="st-block" id="check">
         <h2>세무사가 필요한 시점인가요</h2>
@@ -296,6 +310,7 @@
               개업 초기에 인테리어·설비 투자가 크다면 <b>환급을 받을 수 있는 일반과세</b>가 나은 경우가 많습니다.</p>
             <span class="st-warn">늦으면 사업 시작일부터 등록 전날까지 <b>공급가액의 1%</b>가 가산세로 붙고,
               그 기간에 받은 매입세액도 원칙적으로 공제받지 못합니다 (부가가치세법 제8조·제60조)</span>
+            <br /><a class="st-more" href="/start.html?tab=vat" data-tab-link="vat">일반 vs 간이, 신고 기한은 「부가가치세 가이드」에서 →</a>
           </div>
 
           <div class="st-item">
@@ -331,112 +346,6 @@
             <p>간편장부 대상자가 복식부기로 신고하면 <b>기장세액공제 20%</b>(100만원 한도)를 받습니다.</p>
             <span class="st-warn">복식부기의무자가 장부 없이 신고하면 <b>무기장가산세 20%</b>가 붙고,
               이월결손금 공제와 세액감면도 받지 못합니다 (소득세법 제81조의5)</span>
-          </div>
-        </div>
-      </div>
-
-      <!-- ───────── 부가가치세 기본 (2026-12-13) ───────── -->
-      <div class="st-block" id="vat">
-        <h2>부가가치세, 처음이라면 이것만 아시면 됩니다</h2>
-        <p class="st-lead">사업을 시작하면 가장 먼저, 가장 자주 만나는 세금이 부가가치세입니다.
-          사업자등록부터 과세유형 선택, 신고·납부 기한까지 처음 하는 분이 꼭 알아야 할 것만 정리했습니다.</p>
-
-        <div class="st-sub">
-          <h3><em>1</em>부가가치세는 '손님에게 받아 대신 내는 세금'입니다</h3>
-          <p>물건값이나 서비스 요금에 붙은 10%는 사장님 돈이 아니라 <b>손님이 낸 세금을 잠시 맡아 두는 것</b>입니다.
-            이 돈을 매출로 생각하고 쓰면 신고 때 낼 돈이 없습니다. <b>매출이 들어올 때마다 따로 떼어 두는 습관</b>이 가장 중요합니다.</p>
-          <span class="st-formula">낼 세금 = 매출 때 받은 부가세 − 매입 때 낸 부가세</span>
-        </div>
-
-        <div class="st-sub">
-          <h3><em>2</em>사업자등록 — 사업을 시작한 날부터 20일 안에</h3>
-          <table class="st-cmp">
-            <colgroup><col style="width:24%" /><col /></colgroup>
-            <tbody>
-              <tr><th>기한</th><td>사업 개시일부터 <b>20일 이내</b>. 개업 전에도 신청할 수 있습니다</td></tr>
-              <tr><th>방법</th><td>홈택스(온라인) 또는 가까운 세무서</td></tr>
-              <tr><th>준비물</th><td>신분증, 사업장 임대차계약서, 허가·신고 업종이면 인허가증</td></tr>
-              <tr><th>늦으면</th><td>등록 전 매출에 <b>공급가액의 1% 가산세</b></td></tr>
-              <tr><th>등록 전 매입</th><td>인테리어·집기 비용은 그 과세기간(1~6월 또는 7~12월)이 <b>끝나고 20일 안에</b> 등록하면 공제받을 수 있습니다.
-                이 기한을 넘기면 공제받지 못합니다</td></tr>
-            </tbody>
-          </table>
-          <span class="st-law">근거: 부가가치세법 제8조 제1항, 제39조 제1항 제8호, 제60조 제1항</span>
-        </div>
-
-        <div class="st-sub">
-          <h3><em>3</em>일반과세자와 간이과세자, 무엇이 다른가요</h3>
-          <p>신규 개인사업자는 연 매출(부가세 포함) 예상액이 <b>1억 400만원 미만</b>이면 간이과세자를 고를 수 있습니다.
-            다만 일부 업종은 간이과세자가 될 수 없고, 법인은 항상 일반과세자입니다.</p>
-          <table class="st-cmp">
-            <colgroup><col style="width:24%" /><col style="width:38%" /><col /></colgroup>
-            <thead><tr><th></th><th>일반과세자</th><th>간이과세자</th></tr></thead>
-            <tbody>
-              <tr><th>세금 계산</th><td>매출세액 − 매입세액</td><td>매출 × 업종별 부가가치율(15~40%) × 10%</td></tr>
-              <tr><th>세금 부담</th><td>기본</td><td><b>훨씬 적음</b> (예: 음식점은 매출의 약 1.5%)</td></tr>
-              <tr><th>연 매출 4,800만원 미만</th><td>해당 없음</td><td><b>납부 면제</b></td></tr>
-              <tr><th>세금계산서 발급</th><td>가능</td><td>연 매출 4,800만원 미만이거나 첫 과세기간이면 <b>발급 불가</b>(영수증만)</td></tr>
-              <tr><th>매입 공제</th><td>매입세액 <b>전액</b></td><td>매입액의 <b>0.5%</b>만</td></tr>
-              <tr><th>환급</th><td><b>받을 수 있음</b> (인테리어·설비 등 초기 투자분)</td><td><b>받을 수 없음</b></td></tr>
-              <tr><th>신고 횟수</th><td>1년에 2번 (1월·7월)</td><td>1년에 1번 (1월)</td></tr>
-            </tbody>
-          </table>
-          <div class="st-pick">
-            <div>
-              <b>일반과세자가 나을 수 있는 분</b>
-              <ul>
-                <li>거래처가 사업자라서 <b>세금계산서를 요구하는</b> 경우 (도매, 기업 대상 납품·용역)</li>
-                <li>개업 때 <b>인테리어·설비에 큰돈</b>이 들어가 환급을 받을 수 있는 경우</li>
-              </ul>
-            </div>
-            <div>
-              <b>간이과세자가 유리한 분</b>
-              <ul>
-                <li>손님이 대부분 일반 소비자 (소매, 음식점, 미용 등)</li>
-                <li>초기 투자가 적은 경우</li>
-              </ul>
-            </div>
-          </div>
-          <span class="st-warn">간이과세를 포기하고 일반과세자로 등록하면 <b>3년 동안 간이과세로 돌아갈 수 없습니다.</b>
-            다만 연 매출이 4,800만원 이상 1억 400만원 미만이면 예외로 다시 신청할 수 있습니다.</span>
-          <span class="st-law">근거: 부가가치세법 제36조 제1항 제2호, 제61조, 제63조, 제69조, 제70조, 같은 법 시행령 제109조</span>
-        </div>
-
-        <div class="st-sub">
-          <h3><em>4</em>신고·납부 기한 — 신고하는 날이 곧 내는 날입니다</h3>
-          <table class="st-cmp">
-            <colgroup><col style="width:24%" /><col style="width:38%" /><col /></colgroup>
-            <thead><tr><th>구분</th><th>대상 기간</th><th>신고·납부 기한</th></tr></thead>
-            <tbody>
-              <tr><th rowspan="2">개인 일반과세자</th><td>1~6월 (1기)</td><td><b>7월 25일</b></td></tr>
-              <tr><td>7~12월 (2기)</td><td><b>다음 해 1월 25일</b></td></tr>
-              <tr><th>간이과세자</th><td>1~12월 (1년)</td><td><b>다음 해 1월 25일</b></td></tr>
-              <tr><th rowspan="2">법인</th><td>1~3월 / 4~6월</td><td><b>4월 25일 / 7월 25일</b></td></tr>
-              <tr><td>7~9월 / 10~12월</td><td><b>10월 25일 / 다음 해 1월 25일</b></td></tr>
-            </tbody>
-          </table>
-          <ul class="st-list" style="margin-top:12px">
-            <li><b>개인 일반과세자</b>는 4월·10월에 세무서가 보낸 <b>예정고지서</b>(직전 6개월 세액의 절반)로 냅니다. 50만원 미만이면 고지하지 않습니다.</li>
-            <li><b>간이과세자</b>는 7월에 직전 세액의 절반이 예정부과로 고지됩니다. 역시 50만원 미만이면 없습니다.</li>
-            <li>직전 과세기간 매출이 1억 5천만원 미만인 <b>소규모 법인</b>도 예정신고 대신 예정고지를 받습니다.</li>
-            <li><b>첫 신고 기간은 사업을 시작한 날부터</b> 시작합니다. 개업 전에 등록했다면 등록 신청일부터입니다.</li>
-            <li>신고를 안 하면 <b>무신고가산세 20%</b>, 덜 신고하면 <b>과소신고가산세 10%</b>에 하루 단위 납부지연가산세까지 붙습니다.
-              돈이 없어도 <b>신고는 반드시 기한 안에</b> 하세요. 신고와 납부는 별개입니다.</li>
-          </ul>
-          <span class="st-law">근거: 부가가치세법 제48조, 제49조, 제66조, 제67조, 국세기본법 제47조의2·제47조의3</span>
-        </div>
-
-        <div class="st-sub">
-          <h3><em>5</em>처음 하는 분들이 자주 하는 실수</h3>
-          <ol class="st-list">
-            <li>손님에게 받은 부가세까지 <b>매출로 생각하고 써 버림</b></li>
-            <li>개업 전 인테리어 비용의 <b>세금계산서를 안 받거나</b>, 등록이 늦어 공제를 놓침</li>
-            <li>간이과세자로 등록했는데 거래처가 <b>세금계산서를 요구해</b> 거래가 끊김</li>
-            <li>매출이 늘어 <b>1억 400만원을 넘었는데</b> 다음 해 7월부터 일반과세자로 바뀐다는 사실을 모름</li>
-            <li>카드 매출만 신고하고 <b>현금·계좌이체 매출을 빠뜨림</b></li>
-          </ol>
-          <div class="st-cta">
-            <a class="a2" href="/calculator.html#vat">간이 vs 일반, 계산기로 비교해 보기</a>
           </div>
         </div>
       </div>
@@ -564,6 +473,116 @@
           신고를 아예 하지 않으면 무신고가산세가 따로 붙습니다.</p>
       </div>
 
+      </div><!-- /창업 가이드 탭 -->
+
+      <div class="st-panel" data-panel="vat" id="panel-vat">
+      <!-- ───────── 부가가치세 기본 (2026-12-13) ───────── -->
+      <div class="st-block" id="vat">
+        <h2>부가가치세, 처음이라면 이것만 아시면 됩니다</h2>
+        <p class="st-lead">사업을 시작하면 가장 먼저, 가장 자주 만나는 세금이 부가가치세입니다.
+          사업자등록부터 과세유형 선택, 신고·납부 기한까지 처음 하는 분이 꼭 알아야 할 것만 정리했습니다.</p>
+
+        <div class="st-sub">
+          <h3><em>1</em>부가가치세는 '손님에게 받아 대신 내는 세금'입니다</h3>
+          <p>물건값이나 서비스 요금에 붙은 10%는 사장님 돈이 아니라 <b>손님이 낸 세금을 잠시 맡아 두는 것</b>입니다.
+            이 돈을 매출로 생각하고 쓰면 신고 때 낼 돈이 없습니다. <b>매출이 들어올 때마다 따로 떼어 두는 습관</b>이 가장 중요합니다.</p>
+          <span class="st-formula">낼 세금 = 매출 때 받은 부가세 − 매입 때 낸 부가세</span>
+        </div>
+
+        <div class="st-sub">
+          <h3><em>2</em>사업자등록 — 사업을 시작한 날부터 20일 안에</h3>
+          <table class="st-cmp">
+            <colgroup><col style="width:24%" /><col /></colgroup>
+            <tbody>
+              <tr><th>기한</th><td>사업 개시일부터 <b>20일 이내</b>. 개업 전에도 신청할 수 있습니다</td></tr>
+              <tr><th>방법</th><td>홈택스(온라인) 또는 가까운 세무서</td></tr>
+              <tr><th>준비물</th><td>신분증, 사업장 임대차계약서, 허가·신고 업종이면 인허가증</td></tr>
+              <tr><th>늦으면</th><td>등록 전 매출에 <b>공급가액의 1% 가산세</b></td></tr>
+              <tr><th>등록 전 매입</th><td>인테리어·집기 비용은 그 과세기간(1~6월 또는 7~12월)이 <b>끝나고 20일 안에</b> 등록하면 공제받을 수 있습니다.
+                이 기한을 넘기면 공제받지 못합니다</td></tr>
+            </tbody>
+          </table>
+          <span class="st-law">근거: 부가가치세법 제8조 제1항, 제39조 제1항 제8호, 제60조 제1항</span>
+        </div>
+
+        <div class="st-sub">
+          <h3><em>3</em>일반과세자와 간이과세자, 무엇이 다른가요</h3>
+          <p>신규 개인사업자는 연 매출(부가세 포함) 예상액이 <b>1억 400만원 미만</b>이면 간이과세자를 고를 수 있습니다.
+            다만 일부 업종은 간이과세자가 될 수 없고, 법인은 항상 일반과세자입니다.</p>
+          <table class="st-cmp">
+            <colgroup><col style="width:24%" /><col style="width:38%" /><col /></colgroup>
+            <thead><tr><th></th><th>일반과세자</th><th>간이과세자</th></tr></thead>
+            <tbody>
+              <tr><th>세금 계산</th><td>매출세액 − 매입세액</td><td>매출 × 업종별 부가가치율(15~40%) × 10%</td></tr>
+              <tr><th>세금 부담</th><td>기본</td><td><b>훨씬 적음</b> (예: 음식점은 매출의 약 1.5%)</td></tr>
+              <tr><th>연 매출 4,800만원 미만</th><td>해당 없음</td><td><b>납부 면제</b></td></tr>
+              <tr><th>세금계산서 발급</th><td>가능</td><td>연 매출 4,800만원 미만이거나 첫 과세기간이면 <b>발급 불가</b>(영수증만)</td></tr>
+              <tr><th>매입 공제</th><td>매입세액 <b>전액</b></td><td>매입액의 <b>0.5%</b>만</td></tr>
+              <tr><th>환급</th><td><b>받을 수 있음</b> (인테리어·설비 등 초기 투자분)</td><td><b>받을 수 없음</b></td></tr>
+              <tr><th>신고 횟수</th><td>1년에 2번 (1월·7월)</td><td>1년에 1번 (1월)</td></tr>
+            </tbody>
+          </table>
+          <div class="st-pick">
+            <div>
+              <b>일반과세자가 나을 수 있는 분</b>
+              <ul>
+                <li>거래처가 사업자라서 <b>세금계산서를 요구하는</b> 경우 (도매, 기업 대상 납품·용역)</li>
+                <li>개업 때 <b>인테리어·설비에 큰돈</b>이 들어가 환급을 받을 수 있는 경우</li>
+              </ul>
+            </div>
+            <div>
+              <b>간이과세자가 유리한 분</b>
+              <ul>
+                <li>손님이 대부분 일반 소비자 (소매, 음식점, 미용 등)</li>
+                <li>초기 투자가 적은 경우</li>
+              </ul>
+            </div>
+          </div>
+          <span class="st-warn">간이과세를 포기하고 일반과세자로 등록하면 <b>3년 동안 간이과세로 돌아갈 수 없습니다.</b>
+            다만 연 매출이 4,800만원 이상 1억 400만원 미만이면 예외로 다시 신청할 수 있습니다.</span>
+          <span class="st-law">근거: 부가가치세법 제36조 제1항 제2호, 제61조, 제63조, 제69조, 제70조, 같은 법 시행령 제109조</span>
+        </div>
+
+        <div class="st-sub">
+          <h3><em>4</em>신고·납부 기한 — 신고하는 날이 곧 내는 날입니다</h3>
+          <table class="st-cmp">
+            <colgroup><col style="width:24%" /><col style="width:38%" /><col /></colgroup>
+            <thead><tr><th>구분</th><th>대상 기간</th><th>신고·납부 기한</th></tr></thead>
+            <tbody>
+              <tr><th rowspan="2">개인 일반과세자</th><td>1~6월 (1기)</td><td><b>7월 25일</b></td></tr>
+              <tr><td>7~12월 (2기)</td><td><b>다음 해 1월 25일</b></td></tr>
+              <tr><th>간이과세자</th><td>1~12월 (1년)</td><td><b>다음 해 1월 25일</b></td></tr>
+              <tr><th rowspan="2">법인</th><td>1~3월 / 4~6월</td><td><b>4월 25일 / 7월 25일</b></td></tr>
+              <tr><td>7~9월 / 10~12월</td><td><b>10월 25일 / 다음 해 1월 25일</b></td></tr>
+            </tbody>
+          </table>
+          <ul class="st-list" style="margin-top:12px">
+            <li><b>개인 일반과세자</b>는 4월·10월에 세무서가 보낸 <b>예정고지서</b>(직전 6개월 세액의 절반)로 냅니다. 50만원 미만이면 고지하지 않습니다.</li>
+            <li><b>간이과세자</b>는 7월에 직전 세액의 절반이 예정부과로 고지됩니다. 역시 50만원 미만이면 없습니다.</li>
+            <li>직전 과세기간 매출이 1억 5천만원 미만인 <b>소규모 법인</b>도 예정신고 대신 예정고지를 받습니다.</li>
+            <li><b>첫 신고 기간은 사업을 시작한 날부터</b> 시작합니다. 개업 전에 등록했다면 등록 신청일부터입니다.</li>
+            <li>신고를 안 하면 <b>무신고가산세 20%</b>, 덜 신고하면 <b>과소신고가산세 10%</b>에 하루 단위 납부지연가산세까지 붙습니다.
+              돈이 없어도 <b>신고는 반드시 기한 안에</b> 하세요. 신고와 납부는 별개입니다.</li>
+          </ul>
+          <span class="st-law">근거: 부가가치세법 제48조, 제49조, 제66조, 제67조, 국세기본법 제47조의2·제47조의3</span>
+        </div>
+
+        <div class="st-sub">
+          <h3><em>5</em>처음 하는 분들이 자주 하는 실수</h3>
+          <ol class="st-list">
+            <li>손님에게 받은 부가세까지 <b>매출로 생각하고 써 버림</b></li>
+            <li>개업 전 인테리어 비용의 <b>세금계산서를 안 받거나</b>, 등록이 늦어 공제를 놓침</li>
+            <li>간이과세자로 등록했는데 거래처가 <b>세금계산서를 요구해</b> 거래가 끊김</li>
+            <li>매출이 늘어 <b>1억 400만원을 넘었는데</b> 다음 해 7월부터 일반과세자로 바뀐다는 사실을 모름</li>
+            <li>카드 매출만 신고하고 <b>현금·계좌이체 매출을 빠뜨림</b></li>
+          </ol>
+          <div class="st-cta">
+            <a class="a2" href="/calculator.html#vat">간이 vs 일반, 계산기로 비교해 보기</a>
+          </div>
+        </div>
+      </div>
+      </div><!-- /부가가치세 가이드 탭 -->
+
       <!-- ───────── 다음 단계 ───────── -->
       <div class="st-block">
         <h2>직접 계산해 보기</h2>
@@ -610,6 +629,52 @@
 (function () {
   'use strict';
   var $ = function (id) { return document.getElementById(id); };
+
+  /* ── 탭: 창업 가이드 / 부가가치세 가이드 (2026-12-13) ──
+     - 주소: /start.html (기본) · /start.html?tab=vat. 예전 공유 주소 #vat 도 부가세 탭으로 연다.
+     - 열 패널을 먼저 보이고 나머지를 숨긴다(반대 순서면 문서가 잠깐 짧아져 스크롤이 튄다 — 홈 탭에서 겪은 문제). */
+  var panels = document.querySelectorAll('.st-panel');
+  var tabs = document.querySelectorAll('.st-tabs .col-tab');
+  function showTab(name) {
+    var open = document.querySelector('.st-panel[data-panel="' + name + '"]');
+    if (!open) return;
+    open.hidden = false;
+    panels.forEach(function (p) { if (p !== open) p.hidden = true; });
+    tabs.forEach(function (t) {
+      var on = t.getAttribute('data-tab') === name;
+      t.classList.toggle('is-on', on);
+      if (on) t.setAttribute('aria-current', 'page'); else t.removeAttribute('aria-current');
+    });
+  }
+  function tabFromUrl() {
+    if (/[?&]tab=vat(&|$)/.test(location.search)) return 'vat';
+    var h = location.hash.slice(1);
+    if (h) {
+      var el = document.getElementById(h);
+      var p = el && el.closest('.st-panel');
+      if (p) return p.getAttribute('data-panel');
+    }
+    return 'start';
+  }
+  document.documentElement.classList.add('js-tabs');
+  showTab(tabFromUrl());
+  if (location.hash) {
+    var target = document.getElementById(location.hash.slice(1));
+    if (target) setTimeout(function () { target.scrollIntoView(); }, 0);
+  }
+  function go(name, e, toTop) {
+    if (e.button || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return; // 새 탭 열기는 그대로
+    e.preventDefault();
+    showTab(name);
+    history.replaceState(null, '', name === 'vat' ? '/start.html?tab=vat' : '/start.html');
+    if (toTop) document.querySelector('.st-tabs').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+  tabs.forEach(function (t) {
+    t.addEventListener('click', function (e) { go(t.getAttribute('data-tab'), e, false); });
+  });
+  document.querySelectorAll('[data-tab-link]').forEach(function (a) {
+    a.addEventListener('click', function (e) { go(a.getAttribute('data-tab-link'), e, true); });
+  });
 
   // 선택한 보기에 테두리 강조
   document.querySelectorAll('.sc-opts').forEach(function (g) {
