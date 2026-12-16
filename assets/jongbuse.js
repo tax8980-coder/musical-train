@@ -146,8 +146,8 @@
   var FIELDS = {
     price:    ['공시가격 합계액 (원)', [3000000000, 3000000000, 3000000000], 0, 1e13, 1, true],
     resprice: ['거주주택 공시가격 (원)', [1500000000, 1500000000, 1500000000], 0, 1e13, 1, true],
-    age:      ['만 나이 (세)', [65, 65, 65], 0, 120, 1],
-    hold:     ['보유기간 (년)', [15, 15, 15], 0, 120, .1],
+    age:      ['만 나이 (세)', [65, 66, 67], 0, 120, 1],
+    hold:     ['보유기간 (년)', [15, 16, 17], 0, 120, .1],
     stay:     ['거주기간 (년)', [0, 0, 0], 0, 120, .1],
     ratio:    ['공정시장가액비율 (%)', [60, 70, 70], 0, 100, 1]
   };
@@ -186,6 +186,25 @@
   }
   buildRows('jbInputs', FIELDS, false);
   buildRows('jbAdjust', ADJ, true);
+
+  /* 해가 지나면 나이·보유기간·거주기간은 그만큼 늘어난다.
+     2026년 값에서 2027년 +1, 2028년 +2 를 만든다.
+     거주기간만 예외: 0 이면 "거주하지 않는다"는 뜻이므로 계속 0 으로 둔다
+     (자동으로 1년이 붙으면 넣지도 않은 거주 세액공제가 생긴다). */
+  function stepYears(k, v0) {
+    var v = Number(v0) || 0;
+    if (k === 'stay' && v <= 0) return [0, 0, 0];
+    return [v, v + 1, v + 2];
+  }
+  var AGING = ['age', 'hold', 'stay'];
+
+  /* 2026년 칸에서 2027·2028년 칸을 다시 채운다. 사용자가 뒤 칸을 직접 고쳤더라도
+     2026년을 다시 건드리면 이 규칙으로 돌아온다(공시가격 동기화와 같은 방식). */
+  function spreadAging(k) {
+    var vs = stepYears(k, $(k + '0').value);
+    $(k + '1').value = vs[1];
+    $(k + '2').value = vs[2];
+  }
 
   function setRow(k, vs) {
     var money = FIELDS[k] && FIELDS[k][5];
@@ -402,9 +421,9 @@
     $('jbSync').checked = true;
     setRow('price', [c.price, c.price, c.price]);
     setRow('resprice', [c.resprice, c.resprice, c.resprice]);
-    setRow('age', [c.age, c.age, c.age]);
-    setRow('hold', [c.hold, c.hold, c.hold]);
-    setRow('stay', [c.stay, c.stay, c.stay]);
+    setRow('age', stepYears('age', c.age));
+    setRow('hold', stepYears('hold', c.hold));
+    setRow('stay', stepYears('stay', c.stay));
     Object.keys(ADJ).forEach(function (k) { setRow(k, [0, 0, 0]); });
     resetRatio();
     Array.prototype.forEach.call(document.querySelectorAll('.jb-case'), function (b) {
@@ -421,6 +440,9 @@
   document.addEventListener('input', function (e) {
     if (!e.target || !e.target.id) return;
     if (MONEY.indexOf(e.target.id) >= 0) reformat(e.target);
+    for (var ai = 0; ai < AGING.length; ai++) {
+      if (e.target.id === AGING[ai] + '0') { spreadAging(AGING[ai]); break; }
+    }
     if (e.target.id === 'price0' && $('jbSync').checked) {
       // 입력 중인 칸은 그대로 두고 2027·2028년에만 같은 값을 복사한다
       $('price1').value = $('price0').value;
