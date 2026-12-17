@@ -116571,14 +116571,20 @@
     {
       "day": "2026-12-18",
       "category": "ai",
+      "name": "OAI-SearchBot",
+      "hits": 2
+    },
+    {
+      "day": "2026-12-18",
+      "category": "ai",
       "name": "PerplexityBot",
-      "hits": 1
+      "hits": 4
     },
     {
       "day": "2026-12-18",
       "category": "ai",
       "name": "__total__",
-      "hits": 2
+      "hits": 7
     },
     {
       "day": "2026-12-18",
@@ -116589,25 +116595,61 @@
     {
       "day": "2026-12-18",
       "category": "aipage",
+      "name": "OAI-SearchBot|/column/jagaunjeonbojogeum-wol-20manwon-bigwase",
+      "hits": 1
+    },
+    {
+      "day": "2026-12-18",
+      "category": "aipage",
+      "name": "OAI-SearchBot|/column/seomyeonbeopgyusodeuk2025-4683-2026-6-17",
+      "hits": 1
+    },
+    {
+      "day": "2026-12-18",
+      "category": "aipage",
+      "name": "PerplexityBot|/column/2026-sejegaepyeonan-jungsimeuro-goga-1jutaek",
+      "hits": 1
+    },
+    {
+      "day": "2026-12-18",
+      "category": "aipage",
       "name": "PerplexityBot|/column/ai-chatgpt-claude-perplexity-gemini-gemi-3b6868d0",
+      "hits": 1
+    },
+    {
+      "day": "2026-12-18",
+      "category": "aipage",
+      "name": "PerplexityBot|/column/bumoga-ihonhaetdamyeon-jeungyeojaesangongje",
+      "hits": 1
+    },
+    {
+      "day": "2026-12-18",
+      "category": "aipage",
+      "name": "PerplexityBot|/column/gyeolhon-chulsan-jageum-1eok-woneul-jeungyeose",
       "hits": 1
     },
     {
       "day": "2026-12-18",
       "category": "bot",
       "name": "generic",
-      "hits": 73
+      "hits": 267
     },
     {
       "day": "2026-12-18",
       "category": "dwell",
       "name": "cnt|/",
-      "hits": 3
+      "hits": 4
     },
     {
       "day": "2026-12-18",
       "category": "dwell",
       "name": "cnt|/column/ai-chatgpt-claude-perplexity-gemini-gemi-3b6868d0",
+      "hits": 1
+    },
+    {
+      "day": "2026-12-18",
+      "category": "dwell",
+      "name": "cnt|/column/oegukingeunroja-19-danilseyul-2026du30395",
       "hits": 1
     },
     {
@@ -116620,19 +116662,25 @@
       "day": "2026-12-18",
       "category": "dwell",
       "name": "cnt|__all__",
-      "hits": 5
+      "hits": 7
     },
     {
       "day": "2026-12-18",
       "category": "dwell",
       "name": "sum|/",
-      "hits": 4
+      "hits": 5
     },
     {
       "day": "2026-12-18",
       "category": "dwell",
       "name": "sum|/column/ai-chatgpt-claude-perplexity-gemini-gemi-3b6868d0",
       "hits": 48
+    },
+    {
+      "day": "2026-12-18",
+      "category": "dwell",
+      "name": "sum|/column/oegukingeunroja-19-danilseyul-2026du30395",
+      "hits": 6
     },
     {
       "day": "2026-12-18",
@@ -116644,13 +116692,19 @@
       "day": "2026-12-18",
       "category": "dwell",
       "name": "sum|__all__",
-      "hits": 138
+      "hits": 145
     },
     {
       "day": "2026-12-18",
       "category": "event",
       "name": "download",
-      "hits": 2
+      "hits": 4
+    },
+    {
+      "day": "2026-12-18",
+      "category": "event",
+      "name": "download|다세대다가구주택 면적층수 제한 완화 국토교통부 보도자료 2026.11.3..pdf",
+      "hits": 1
     },
     {
       "day": "2026-12-18",
@@ -116666,9 +116720,15 @@
     },
     {
       "day": "2026-12-18",
+      "category": "event",
+      "name": "download|표준계약서_세무대리기장대행.hwp",
+      "hits": 1
+    },
+    {
+      "day": "2026-12-18",
       "category": "page",
       "name": "/",
-      "hits": 17
+      "hits": 31
     },
     {
       "day": "2026-12-18",
@@ -116685,8 +116745,14 @@
     {
       "day": "2026-12-18",
       "category": "page",
+      "name": "/column/2026nyeon-janyeoseaekgongje-yeonryeonggijun",
+      "hits": 2
+    },
+    {
+      "day": "2026-12-18",
+      "category": "page",
       "name": "/column/2026nyeon-sebeopgaejeong-2027nyeonbuteo",
-      "hits": 6
+      "hits": 12
     },
     {
       "day": "2026-12-18",
@@ -116698,7 +116764,7 @@
       "day": "2026-12-18",
       "category": "page",
       "name": "/column/2027nyeonbuteo-sangyonggeunrosodeuk",
-      "hits": 1
+      "hits": 2
     },
     {
       "day": "2026-12-18",
@@ -116721,6 +116787,18 @@
     {
       "day": "2026-12-18",
       "category": "page",
+      "name": "/column/company-house-ceo-expenses",
+      "hits": 2
+    },
+    {
+      "day": "2026-12-18",
+      "category": "page",
+      "name": "/column/daebeopwon-pangyeolgwa-heonjae-2024du37879",
+      "hits": 2
+    },
+    {
+      "day": "2026-12-18",
+      "category": "page",
       "name": "/column/employment-credit-fulltime-worker-2026",
       "hits": 2
     },
@@ -116728,6 +116806,12 @@
       "day": "2026-12-18",
       "category": "page",
       "name": "/column/financial-income-comprehensive-tax-refund",
+      "hits": 4
+    },
+    {
+      "day": "2026-12-18",
+      "category": "page",
+      "name": "/column/gaeinsaeopjaga-saeopyong-yuhyeongjasaneul",
       "hits": 2
     },
     {
@@ -116745,19 +116829,31 @@
     {
       "day": "2026-12-18",
       "category": "page",
+      "name": "/column/naeilchaeumgongje-gieopbudamgeum-yeongu",
+      "hits": 4
+    },
+    {
+      "day": "2026-12-18",
+      "category": "page",
       "name": "/column/nurakhan-seaekgongje-gyeongjeongcheongguro",
-      "hits": 2
+      "hits": 4
     },
     {
       "day": "2026-12-18",
       "category": "page",
       "name": "/column/oegukingeunroja-19-danilseyul-2026du30395",
-      "hits": 2
+      "hits": 3
     },
     {
       "day": "2026-12-18",
       "category": "page",
       "name": "/column/sangsokjutaek-chwideukse-0-8-nya-2-8-nya-29se",
+      "hits": 3
+    },
+    {
+      "day": "2026-12-18",
+      "category": "page",
+      "name": "/column/seongsilsingohwakinbiyong-seaekgongje",
       "hits": 1
     },
     {
@@ -116769,8 +116865,14 @@
     {
       "day": "2026-12-18",
       "category": "page",
+      "name": "/column/tonghapgoyongseaekgongje-sangsigeunroja",
+      "hits": 2
+    },
+    {
+      "day": "2026-12-18",
+      "category": "page",
       "name": "/column/tongsangimgeumi-pyeonggyunimgeumboda-nopeumyeon",
-      "hits": 1
+      "hits": 2
     },
     {
       "day": "2026-12-18",
@@ -116794,13 +116896,19 @@
       "day": "2026-12-18",
       "category": "page",
       "name": "/start.html",
-      "hits": 3
+      "hits": 5
+    },
+    {
+      "day": "2026-12-18",
+      "category": "page",
+      "name": "/tax-credit",
+      "hits": 1
     },
     {
       "day": "2026-12-18",
       "category": "pv",
       "name": "total",
-      "hits": 56
+      "hits": 103
     },
     {
       "day": "2026-12-18",
@@ -116818,7 +116926,7 @@
       "day": "2026-12-18",
       "category": "refsite",
       "name": "직접 · 직접 유입/앱/북마크",
-      "hits": 40
+      "hits": 75
     },
     {
       "day": "2026-12-18",
@@ -116830,13 +116938,13 @@
       "day": "2026-12-18",
       "category": "reftype",
       "name": "직접",
-      "hits": 40
+      "hits": 75
     },
     {
       "day": "2026-12-18",
       "category": "search",
       "name": "Bingbot",
-      "hits": 6
+      "hits": 11
     },
     {
       "day": "2026-12-18",
@@ -116848,13 +116956,13 @@
       "day": "2026-12-18",
       "category": "search",
       "name": "Naver-Yeti",
-      "hits": 18
+      "hits": 37
     },
     {
       "day": "2026-12-18",
       "category": "search",
       "name": "__total__",
-      "hits": 29
+      "hits": 53
     },
     {
       "day": "2026-12-18",
@@ -116866,7 +116974,7 @@
       "day": "2026-12-18",
       "category": "visitor",
       "name": "unique",
-      "hits": 37
+      "hits": 76
     }
   ]
 }
