@@ -116578,7 +116578,7 @@
       "day": "2026-12-18",
       "category": "ai",
       "name": "OAI-SearchBot",
-      "hits": 7
+      "hits": 8
     },
     {
       "day": "2026-12-18",
@@ -116590,7 +116590,7 @@
       "day": "2026-12-18",
       "category": "ai",
       "name": "__total__",
-      "hits": 37
+      "hits": 38
     },
     {
       "day": "2026-12-18",
@@ -116620,6 +116620,12 @@
       "day": "2026-12-18",
       "category": "aipage",
       "name": "ChatGPT-User|/column/2026nyeon-sebeopgaejeong-2027nyeonbuteo",
+      "hits": 1
+    },
+    {
+      "day": "2026-12-18",
+      "category": "aipage",
+      "name": "OAI-SearchBot|/",
       "hits": 1
     },
     {
@@ -116788,19 +116794,19 @@
       "day": "2026-12-18",
       "category": "bot",
       "name": "generic",
-      "hits": 639
+      "hits": 658
     },
     {
       "day": "2026-12-18",
       "category": "dwell",
       "name": "cnt|/",
-      "hits": 58
+      "hits": 70
     },
     {
       "day": "2026-12-18",
       "category": "dwell",
       "name": "cnt|/calculator.html",
-      "hits": 42
+      "hits": 56
     },
     {
       "day": "2026-12-18",
@@ -116914,19 +116920,19 @@
       "day": "2026-12-18",
       "category": "dwell",
       "name": "cnt|/contact.html",
-      "hits": 1
+      "hits": 2
     },
     {
       "day": "2026-12-18",
       "category": "dwell",
       "name": "cnt|/faq.html",
-      "hits": 3
+      "hits": 5
     },
     {
       "day": "2026-12-18",
       "category": "dwell",
       "name": "cnt|/intro.html",
-      "hits": 16
+      "hits": 21
     },
     {
       "day": "2026-12-18",
@@ -116938,19 +116944,19 @@
       "day": "2026-12-18",
       "category": "dwell",
       "name": "cnt|/media.html",
-      "hits": 11
+      "hits": 14
     },
     {
       "day": "2026-12-18",
       "category": "dwell",
       "name": "cnt|/resources.html",
-      "hits": 12
+      "hits": 14
     },
     {
       "day": "2026-12-18",
       "category": "dwell",
       "name": "cnt|/start.html",
-      "hits": 12
+      "hits": 20
     },
     {
       "day": "2026-12-18",
@@ -116962,19 +116968,19 @@
       "day": "2026-12-18",
       "category": "dwell",
       "name": "cnt|__all__",
-      "hits": 199
+      "hits": 246
     },
     {
       "day": "2026-12-18",
       "category": "dwell",
       "name": "sum|/",
-      "hits": 643
+      "hits": 834
     },
     {
       "day": "2026-12-18",
       "category": "dwell",
       "name": "sum|/calculator.html",
-      "hits": 3865
+      "hits": 6193
     },
     {
       "day": "2026-12-18",
@@ -117088,19 +117094,19 @@
       "day": "2026-12-18",
       "category": "dwell",
       "name": "sum|/contact.html",
-      "hits": 10
+      "hits": 21
     },
     {
       "day": "2026-12-18",
       "category": "dwell",
       "name": "sum|/faq.html",
-      "hits": 12
+      "hits": 16
     },
     {
       "day": "2026-12-18",
       "category": "dwell",
       "name": "sum|/intro.html",
-      "hits": 224
+      "hits": 230
     },
     {
       "day": "2026-12-18",
@@ -117112,19 +117118,19 @@
       "day": "2026-12-18",
       "category": "dwell",
       "name": "sum|/media.html",
-      "hits": 57
+      "hits": 66
     },
     {
       "day": "2026-12-18",
       "category": "dwell",
       "name": "sum|/resources.html",
-      "hits": 242
+      "hits": 244
     },
     {
       "day": "2026-12-18",
       "category": "dwell",
       "name": "sum|/start.html",
-      "hits": 299
+      "hits": 324
     },
     {
       "day": "2026-12-18",
@@ -117136,7 +117142,7 @@
       "day": "2026-12-18",
       "category": "dwell",
       "name": "sum|__all__",
-      "hits": 11080
+      "hits": 13656
     },
     {
       "day": "2026-12-18",
@@ -117154,13 +117160,13 @@
       "day": "2026-12-18",
       "category": "event",
       "name": "consult",
-      "hits": 1
+      "hits": 2
     },
     {
       "day": "2026-12-18",
       "category": "event",
       "name": "consult|contact",
-      "hits": 1
+      "hits": 2
     },
     {
       "day": "2026-12-18",
@@ -117232,13 +117238,13 @@
       "day": "2026-12-18",
       "category": "page",
       "name": "/",
-      "hits": 112
+      "hits": 129
     },
     {
       "day": "2026-12-18",
       "category": "page",
       "name": "/calculator.html",
-      "hits": 47
+      "hits": 58
     },
     {
       "day": "2026-12-18",
@@ -117424,7 +117430,7 @@
       "day": "2026-12-18",
       "category": "page",
       "name": "/column/saeopyong-sinyongkadeuro-gyeoljehamyeon",
-      "hits": 2
+      "hits": 3
     },
     {
       "day": "2026-12-18",
@@ -117478,7 +117484,7 @@
       "day": "2026-12-18",
       "category": "page",
       "name": "/contact.html",
-      "hits": 1
+      "hits": 2
     },
     {
       "day": "2026-12-18",
@@ -117490,7 +117496,7 @@
       "day": "2026-12-18",
       "category": "page",
       "name": "/faq.html",
-      "hits": 3
+      "hits": 5
     },
     {
       "day": "2026-12-18",
@@ -117502,7 +117508,7 @@
       "day": "2026-12-18",
       "category": "page",
       "name": "/intro.html",
-      "hits": 16
+      "hits": 21
     },
     {
       "day": "2026-12-18",
@@ -117514,19 +117520,19 @@
       "day": "2026-12-18",
       "category": "page",
       "name": "/media.html",
-      "hits": 11
+      "hits": 14
     },
     {
       "day": "2026-12-18",
       "category": "page",
       "name": "/resources.html",
-      "hits": 16
+      "hits": 18
     },
     {
       "day": "2026-12-18",
       "category": "page",
       "name": "/start.html",
-      "hits": 20
+      "hits": 28
     },
     {
       "day": "2026-12-18",
@@ -117550,7 +117556,7 @@
       "day": "2026-12-18",
       "category": "pv",
       "name": "total",
-      "hits": 378
+      "hits": 428
     },
     {
       "day": "2026-12-18",
@@ -117586,7 +117592,7 @@
       "day": "2026-12-18",
       "category": "refsite",
       "name": "직접 · 직접 유입/앱/북마크",
-      "hits": 169
+      "hits": 173
     },
     {
       "day": "2026-12-18",
@@ -117604,7 +117610,7 @@
       "day": "2026-12-18",
       "category": "reftype",
       "name": "직접",
-      "hits": 169
+      "hits": 173
     },
     {
       "day": "2026-12-18",
@@ -117616,7 +117622,7 @@
       "day": "2026-12-18",
       "category": "search",
       "name": "Bingbot",
-      "hits": 19
+      "hits": 21
     },
     {
       "day": "2026-12-18",
@@ -117634,13 +117640,13 @@
       "day": "2026-12-18",
       "category": "search",
       "name": "Naver-Yeti",
-      "hits": 50
+      "hits": 54
     },
     {
       "day": "2026-12-18",
       "category": "search",
       "name": "__total__",
-      "hits": 139
+      "hits": 145
     },
     {
       "day": "2026-12-18",
@@ -117652,7 +117658,7 @@
       "day": "2026-12-18",
       "category": "visitor",
       "name": "unique",
-      "hits": 178
+      "hits": 183
     }
   ]
 }
