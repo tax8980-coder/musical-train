@@ -75,7 +75,7 @@
   .dy .dy-head { padding: 16px 14px; }
   .dy .card .v { font-size: 19px; }
   .dy .printbar { justify-content: flex-start; }
-  /* 부부 정보 표는 3열(항목·남편·배우자)이라 가로 스크롤 없이 화면 폭에 맞춘다 */
+  /* 부부 정보 표는 3열(항목·본인·배우자)이라 가로 스크롤 없이 화면 폭에 맞춘다 */
   .dy .scroll > table.sp-table { min-width: 0; }
   .dy .sp-table td { padding: 5px; font-size: 13px; }
   .dy .sp-table td:first-child { width: 44%; }

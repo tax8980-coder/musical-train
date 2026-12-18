@@ -27,7 +27,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nanum+Brush+Script&display=swap" />
 <link rel="stylesheet" href="assets/styles.css?v=63" />
-<link rel="stylesheet" href="assets/couple-yearend.css?v=1" />
+<link rel="stylesheet" href="assets/couple-yearend.css?v=2" />
 <style>
   .sub-hero + .section { padding-top: 40px; }
   @media (max-width: 767px) { .sub-hero + .section { padding-top: 26px; } }
@@ -926,16 +926,16 @@
           <table style="margin-top:6px">
             <tr><th style="width:12%">순서</th><th>할 일</th><th style="width:34%">알아 둘 점</th></tr>
             <tr><td style="text-align:center">1</td><td>④ 부부 정보의 <b>성명</b>을 먼저 적어 두면 좋습니다(PDF의 이름과 맞춰 본인·배우자를 구분합니다).</td><td>부양가족은 미리 적지 않아도 됩니다. PDF에 나온 이름으로 ② 부양가족 입력란에 자동으로 추가됩니다.</td></tr>
-            <tr><td style="text-align:center">2</td><td>'누구의 PDF인가요?'에서 <b>남편</b>을 고르고 남편 PDF를 선택합니다. 비밀번호를 걸었다면 먼저 비밀번호를 넣습니다.</td><td>부부 PDF를 한 번에 올릴 수는 없습니다.</td></tr>
+            <tr><td style="text-align:center">2</td><td>'누구의 PDF인가요?'에서 <b>본인</b>을 고르고 본인 PDF를 선택합니다. 비밀번호를 걸었다면 먼저 비밀번호를 넣습니다.</td><td>부부 PDF를 한 번에 올릴 수는 없습니다.</td></tr>
             <tr><td style="text-align:center">3</td><td>확인표에서 항목마다 <b>입력 항목·대상자·금액</b>을 확인합니다. 대상자는 PDF의 이름으로 본인·배우자·부양가족이 자동 지정됩니다. 반영하지 않을 줄은 체크를 끕니다.</td><td>본인 자료는 ④ 부부 정보에, 부양가족 자료는 ② 부양가족 입력란에 들어갑니다. 확인표를 거쳐야 반영됩니다.</td></tr>
             <tr><td style="text-align:center">4</td><td>[입력란에 반영]을 누릅니다.</td><td>기존 금액에 <b>더하는</b> 방식입니다. 같은 PDF를 두 번 반영하면 금액이 두 배가 되니 주의하세요.</td></tr>
-            <tr><td style="text-align:center">5</td><td>'누구의 PDF인가요?'를 <b>배우자</b>로 바꾸고 배우자 PDF로 2~4를 반복합니다.</td><td>앞서 반영한 남편 자료는 그대로 남습니다.</td></tr>
+            <tr><td style="text-align:center">5</td><td>'누구의 PDF인가요?'를 <b>배우자</b>로 바꾸고 배우자 PDF로 2~4를 반복합니다.</td><td>앞서 반영한 본인 자료는 그대로 남습니다.</td></tr>
             <tr><td style="text-align:center">6</td><td>새로 추가된 부양가족의 <b>관계·소득요건</b>을 선택하고, 반영된 금액과 실제 지출자(처음에는 PDF 주인으로 지정)를 ②·④ 입력란에서 확인합니다.</td><td>PDF 양식이 해마다 바뀔 수 있어 인식이 틀릴 수 있습니다(시험 기능, 실제 홈택스 PDF로 아직 검증 전).</td></tr>
           </table>
           </details>
 
           <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px;max-width:760px">
-            <label>누구의 PDF인가요?<select id="dy-pdfOwner"><option value="H">남편</option><option value="W">배우자</option></select></label>
+            <label>누구의 PDF인가요?<select id="dy-pdfOwner"><option value="H">본인</option><option value="W">배우자</option></select></label>
             <label>PDF 비밀번호(설정한 경우)<input id="dy-pdfPw" type="password" autocomplete="off" style="background:#fff"></label>
             <label>PDF 파일<input id="dy-pdfFile" type="file" accept="application/pdf" style="background:#fff"></label>
           </div>
@@ -971,7 +971,7 @@
             <label>12월 31일 현재 세대의 주택 보유
               <select id="dy-owner"><option>무주택</option><option>1주택</option><option>2주택 이상</option></select></label>
             <label>세대주
-              <select id="dy-head"><option>남편</option><option>배우자</option><option>부부 모두 세대원</option></select></label>
+              <select id="dy-head"><option>본인</option><option>배우자</option><option>부부 모두 세대원</option></select></label>
           </div>
           <table style="margin-top:10px">
             <tr><th style="width:22%">계산 방식</th><th>의료비·교육비·보험료 지출자</th><th style="width:30%">결과의 의미</th></tr>
@@ -986,7 +986,7 @@
             <button id="dy-btnSave">입력값 파일로 저장</button><label class="note" style="align-self:center">입력값 불러오기 <input id="dy-loadFile" type="file" accept=".json" style="width:auto;background:#fff"></label>
           </div>
           <p class="note">금액은 원 단위로 입력합니다. 금액 외 항목은 목록에서 선택합니다. 항목 이름 아래 작은 글씨는 근거 조문입니다.</p>
-          <div class="scroll"><table class="sp-table" id="dy-spTable"><thead><tr><th>항목</th><th>남편</th><th>배우자</th></tr></thead><tbody></tbody></table></div>
+          <div class="scroll"><table class="sp-table" id="dy-spTable"><thead><tr><th>항목</th><th>본인</th><th>배우자</th></tr></thead><tbody></tbody></table></div>
 
           <div id="dy-valBox"></div>
           <div class="btns" style="justify-content:center"><button class="primary" id="dy-btnCalc">최적 배분 계산하기</button></div>
@@ -1021,7 +1021,7 @@
           <h2>계산 방식과 가정</h2>
           <table>
             <tr><th style="width:28%">구분</th><th>내용</th></tr>
-            <tr><td>조합 계산</td><td>부양가족 각자의 기본공제 귀속(남편/배우자)을 모두 조합하고(사전설계용은 부부 본인 의료비 지출자도 포함), 부부 합산 결정세액과 지방소득세가 가장 적은 조합을 고릅니다. 같은 세액이면 비교안에서 바꾸는 항목이 적은 조합을 먼저 보여 줍니다.</td></tr>
+            <tr><td>조합 계산</td><td>부양가족 각자의 기본공제 귀속(본인/배우자)을 모두 조합하고(사전설계용은 부부 본인 의료비 지출자도 포함), 부부 합산 결정세액과 지방소득세가 가장 적은 조합을 고릅니다. 같은 세액이면 비교안에서 바꾸는 항목이 적은 조합을 먼저 보여 줍니다.</td></tr>
             <tr><td>표준세액공제 비교</td><td>사람마다 특별소득·세액공제 적용과 표준세액공제(13만원) 중 유리한 쪽을 자동 선택합니다(소득세법 §59의4⑨).</td></tr>
             <tr><td>공제 요건 판정</td><td>기본공제는 나이·소득요건, 카드 사용액 합산은 소득요건만(형제자매 제외), 카드한도 가산 자녀 수는 20세 이하 직계비속·위탁아동, 의료비·교육비는 나이·소득 무관, 부양가족 기부금은 소득요건만 봅니다.</td></tr>
             <tr><td>주택 관련 공제</td><td>12.31. 현재 세대 주택 보유와 세대주 선택으로 주택임차차입금·장기주택저당차입금·청약저축·월세 공제 가능 여부를 판정합니다. 월세는 세대주와 요건을 갖춘 배우자의 합계 1천만원 한도입니다. 2024년 이후 지급한 장기주택저당차입금 이자는 차입 시기와 관계없이 현행 한도를 적용합니다(소득세법 부칙 제19933호 §16②, 2012년 전 차입분의 종전 규정 선택은 미반영).</td></tr>
@@ -2165,6 +2165,6 @@
   });
 })();
 </script>
-<script src="assets/couple-yearend.js?v=1"></script>
+<script src="assets/couple-yearend.js?v=2"></script>
 </body>
 </html>

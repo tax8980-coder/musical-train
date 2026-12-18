@@ -112,7 +112,7 @@ const ROOT={};
     o.eduLost = Math.max(0, N(d.edu) - o.edu);
     o.don = use * (incOK ? 1 : 0) * N(d.don);
     o.drel = use * (incOK ? 1 : 0) * N(d.drel);
-    o.lock = use === 0 ? 0 : (d.lock === "남편" ? 1 : d.lock === "배우자" ? 0 : -1);
+    o.lock = use === 0 ? 0 : (d.lock === "본인" ? 1 : d.lock === "배우자" ? 0 : -1);
     o.cmp = use * (d.cmp === "배우자" ? 0 : 1);
     o.payer = d.payer === "배우자" ? 0 : 1;
     o.meAmt = o.medg + o.meds + o.medi + o.medp + o.edu;
@@ -121,7 +121,7 @@ const ROOT={};
 
   // 세대 주택 요건(12.31. 현재) — 부부 각자의 주택 관련 공제 가능액
   function housing(hh, sp) {
-    const own = hh.owner || "무주택", head = hh.head || "남편";
+    const own = hh.owner || "무주택", head = hh.head || "본인";
     const keys = ["H", "W"], res = { H: {}, W: {} }, notes = [];
     for (const s of keys) {
       const x = sp[s], r = res[s];
@@ -129,18 +129,18 @@ const ROOT={};
       r.hmort = own !== "2주택 이상" ? N(x.hmort) : 0;
       r.rent = own === "무주택" && N(x.gross) <= P.rentmax ? N(x.rent) : 0;
       r.hsave = own === "무주택" && N(x.gross) <= P.hs7k ? N(x.hsave) : 0;
-      if (own !== "무주택" && (N(x.hrent) || N(x.rent) || N(x.hsave))) notes.push(`${s === "H" ? "남편" : "배우자"}: 12.31. 현재 세대가 주택을 보유(${own})하여 주택임차차입금·월세·청약저축 공제를 제외했습니다(소득세법 §52④, 조특법 §87②·§95의2①).`);
-      if (own === "2주택 이상" && N(x.hmort)) notes.push(`${s === "H" ? "남편" : "배우자"}: 2주택 이상 세대는 장기주택저당차입금 이자 공제를 받을 수 없어 제외했습니다(소득세법 §52⑤2).`);
+      if (own !== "무주택" && (N(x.hrent) || N(x.rent) || N(x.hsave))) notes.push(`${s === "H" ? "본인" : "배우자"}: 12.31. 현재 세대가 주택을 보유(${own})하여 주택임차차입금·월세·청약저축 공제를 제외했습니다(소득세법 §52④, 조특법 §87②·§95의2①).`);
+      if (own === "2주택 이상" && N(x.hmort)) notes.push(`${s === "H" ? "본인" : "배우자"}: 2주택 이상 세대는 장기주택저당차입금 이자 공제를 받을 수 없어 제외했습니다(소득세법 §52⑤2).`);
     }
-    let hd = head === "남편" ? "H" : head === "배우자" ? "W" : null;
+    let hd = head === "본인" ? "H" : head === "배우자" ? "W" : null;
     if (!hd) { // 부부 모두 세대원: 청약저축 불가, 월세는 큰 쪽을 주된 공제자로 가정
-      for (const s of keys) if (res[s].hsave) { notes.push(`${s === "H" ? "남편" : "배우자"}: 부부 모두 세대주가 아니어서 주택청약종합저축 공제를 제외했습니다(조특법 §87②).`); res[s].hsave = 0; }
+      for (const s of keys) if (res[s].hsave) { notes.push(`${s === "H" ? "본인" : "배우자"}: 부부 모두 세대주가 아니어서 주택청약종합저축 공제를 제외했습니다(조특법 §87②).`); res[s].hsave = 0; }
       hd = res.H.rent >= res.W.rent ? "H" : "W";
       notes.push("부부 모두 세대원으로 입력되어 세대주가 주택 관련 공제를 받지 않는 것으로 보고, 월세가 큰 쪽을 먼저 공제하는 것으로 가정했습니다(조특법 §95의2①).");
     }
     const mb = hd === "H" ? "W" : "H", headTakes = res[hd].hrent + res[hd].hmort + res[hd].hsave > 0;
     if (headTakes || res[hd].rent > 0) {
-      if (res[mb].hrent || res[mb].hmort) notes.push(`${mb === "H" ? "남편" : "배우자"}(세대원): 세대주가 주택자금·월세·청약저축 공제를 받으므로 주택임차차입금·장기주택저당차입금 공제를 제외했습니다(소득세법 §52④⑤).`);
+      if (res[mb].hrent || res[mb].hmort) notes.push(`${mb === "H" ? "본인" : "배우자"}(세대원): 세대주가 주택자금·월세·청약저축 공제를 받으므로 주택임차차입금·장기주택저당차입금 공제를 제외했습니다(소득세법 §52④⑤).`);
       res[mb].hrent = 0; res[mb].hmort = 0;
     }
     // 월세(조특법 §95의2)
@@ -148,10 +148,10 @@ const ROOT={};
     if (hdRent > 0) {
       if (mbRentRaw > 0) {
         if (sp[mb].rentReq === "Y") res[mb].rent = Math.max(0, mbRentRaw - Math.max(0, hdRent + mbRentRaw - P.rentlim));
-        else { res[mb].rent = 0; notes.push(`${mb === "H" ? "남편" : "배우자"}: 배우자 월세 추가공제 요건(세대주와 주소지 시·군·구가 다름 등)을 '아니오'로 입력하여 월세 공제를 제외했습니다(조특법 §95의2②, 조특령 §95⑤).`); }
+        else { res[mb].rent = 0; notes.push(`${mb === "H" ? "본인" : "배우자"}: 배우자 월세 추가공제 요건(세대주와 주소지 시·군·구가 다름 등)을 '아니오'로 입력하여 월세 공제를 제외했습니다(조특법 §95의2②, 조특령 §95⑤).`); }
       }
     } else if (headTakes && mbRentRaw > 0) {
-      res[mb].rent = 0; notes.push(`${mb === "H" ? "남편" : "배우자"}(세대원): 세대주가 주택자금·청약저축 공제를 받으므로 월세 공제를 제외했습니다(조특법 §95의2①).`);
+      res[mb].rent = 0; notes.push(`${mb === "H" ? "본인" : "배우자"}(세대원): 세대주가 주택자금·청약저축 공제를 받으므로 월세 공제를 제외했습니다(조특법 §95의2①).`);
     }
     res[hd].rent = Math.min(res[hd].rent, P.rentlim);
     res[mb].rent = Math.min(res[mb].rent, P.rentlim);
@@ -212,13 +212,13 @@ const ROOT={};
     x.o_spec = (x.age >= P.m65 || s.dis === "Y" || s.sev === "Y") ? 1 : 0;
     x.hasMed = N(s.med) + N(s.medi) > 0;
     x.medpay = (s.medpay || who) === who ? 1 : 0;          // 신고용: 실제 지출자(1=본인)
-    x.mlock = !x.hasMed ? 1 : (s.medlock === "남편" || s.medlock === "배우자") ? (s.medlock === who ? 1 : 0) : -1;
+    x.mlock = !x.hasMed ? 1 : (s.medlock === "본인" || s.medlock === "배우자") ? (s.medlock === who ? 1 : 0) : -1;
     x.mcmp = (s.medcmp || who) === who ? 1 : 0;
     x.paid = N(s.paid);
     return x;
   }
 
-  // 한 사람의 세액. isH: 남편 여부, msf: 본인 의료비 본인 지출(1/0), mot: 상대 의료비 상대 지출(1/0)
+  // 한 사람의 세액. isH: 본인 여부, msf: 본인 의료비 본인 지출(1/0), mot: 상대 의료비 상대 지출(1/0)
   function person(fx, ox, deps, bits, isH, msf, mot, mode) {
     const own = j => isH ? bits[j] : 1 - bits[j];
     const pay = j => isH ? deps[j].payer : 1 - deps[j].payer;
@@ -293,7 +293,7 @@ const ROOT={};
   function solve(input) {
     const mode = input.mode === "설계" ? "설계" : "신고";
     const hz = housing(input.household || {}, { H: input.husband, W: input.wife });
-    const H = spInfo(input.husband, input.wife, "남편", hz.res.H), W = spInfo(input.wife, input.husband, "배우자", hz.res.W);
+    const H = spInfo(input.husband, input.wife, "본인", hz.res.H), W = spInfo(input.wife, input.husband, "배우자", hz.res.W);
     // 부양 배우자의 카드·보험료·교육비·기부금을 상대 배우자에게 이전(조특법 §126의2①, 조특령 §121의2③1, 소득세법 §59의4①③④)
     const spMoved = {};
     const moveSp = (X, Y, who) => {
@@ -303,7 +303,7 @@ const ROOT={};
       m.edu = Math.min(X.o_edu, P.eu); m.eduLost = X.o_edu - m.edu; Y.o_edu += m.edu; X.o_edu = 0;
       X.depSpouse = 1; spMoved[who] = m;
     };
-    moveSp(W, H, "배우자"); moveSp(H, W, "남편");
+    moveSp(W, H, "배우자"); moveSp(H, W, "본인");
     const deps = (input.deps || []).filter(d => d && d.name).map(depInfo);
     // 외벌이: ② '배우자' 행은 ④에서 총급여가 있는 사람에게 고정(공제·지출자 모두)
     const earner = N(input.husband && input.husband.gross) > 0 ? 1 : 0;
@@ -343,19 +343,19 @@ const ROOT={};
   // 입력 검증: errors(계산 중단), warns(안내)
   function validate(input) {
     const E = [], Wn = [];
-    const sp = [["남편", input.husband || {}], ["배우자", input.wife || {}]];
+    const sp = [["본인", input.husband || {}], ["배우자", input.wife || {}]];
     if (!N(sp[0][1].gross) && !N(sp[1][1].gross)) E.push("부부 중 적어도 한 사람의 총급여를 입력하세요.");
     const spRows = (input.deps || []).filter(d => d && d.name && d.rel === "배우자");
     const g0 = N(sp[0][1].gross) > 0, g1 = N(sp[1][1].gross) > 0;
     const oneEarner = (g0 !== g1);
-    const emptyNm = !oneEarner ? "" : (g0 ? "배우자" : "남편");
+    const emptyNm = !oneEarner ? "" : (g0 ? "배우자" : "본인");
     if (spRows.length > 1) E.push("② 부양가족에 '배우자'는 한 명만 입력할 수 있습니다.");
     if (spRows.length) {
       const o = g0 ? sp[1][1] : sp[0][1];
       if (!oneEarner) E.push("② 부양가족의 '배우자'는 외벌이(④에서 한 사람만 총급여 입력)일 때만 씁니다. 부부 모두 ④에 입력했다면 ② '배우자' 행을 지우세요. 총급여 500만원 이하 배우자는 ④ 입력만으로 부양 배우자로 처리됩니다.");
       else if (N(o.birth) > 0 || ["ccredit", "cdebit", "cmarket", "ctrans", "cculture", "ins", "insd", "med", "medi", "edu", "dsp", "dgen", "drel"].some(k => N(o[k]) > 0))
         E.push(`② 부양가족에 '배우자'를 넣었으므로 ④의 ${emptyNm} 칸(출생연도·지출액)은 비워 두세요. 같은 사람이 두 번 공제됩니다.`);
-      else Wn.push(`② 부양가족의 '배우자'(${spRows[0].name})는 ④에서 총급여가 있는 ${g0 ? "남편" : "배우자"}가 공제받고 지출한 것으로 고정해 계산합니다. 카드·보험료·의료비·교육비(대학 등 900만원 한도)·기부금이 공제되며, 소득요건(연 소득금액 100만원 이하, 근로소득만 있으면 총급여 500만원 이하)을 갖춰야 합니다(소득세법 §50①2, §59의4, 조특법 §126의2①).`);
+      else Wn.push(`② 부양가족의 '배우자'(${spRows[0].name})는 ④에서 총급여가 있는 ${g0 ? "본인" : "배우자"}가 공제받고 지출한 것으로 고정해 계산합니다. 카드·보험료·의료비·교육비(대학 등 900만원 한도)·기부금이 공제되며, 소득요건(연 소득금액 100만원 이하, 근로소득만 있으면 총급여 500만원 이하)을 갖춰야 합니다(소득세법 §50①2, §59의4, 조특법 §126의2①).`);
     }
     for (const [nm, s] of sp) {
       if (!N(s.birth) && !(spRows.length === 1 && oneEarner && nm === emptyNm)) E.push(`${nm}의 출생연도를 선택하세요.`);
@@ -366,7 +366,7 @@ const ROOT={};
       if (N(s.smeGross) > N(s.gross)) E.push(`${nm}: 감면대상 총급여가 총급여보다 큽니다.`);
       if (N(s.vcdirect) + N(s.vcfund) > 0) Wn.push(`${nm}: 벤처투자 소득공제는 출자·투자확인서를 회사에 내야 하고, 3년 안에 지분을 이전·회수하면 추징됩니다. 벤처기업투자신탁은 연 2천만원까지만 공제 대상입니다(조특법 §16②, 조특령 §14②⑥).`);
     }
-    for (const [nm, s, o] of [["남편", sp[0][1], sp[1][1]], ["배우자", sp[1][1], sp[0][1]]]) {
+    for (const [nm, s, o] of [["본인", sp[0][1], sp[1][1]], ["배우자", sp[1][1], sp[0][1]]]) {
       if (N(s.gross) <= P.spouseGross && N(s.birth) > 0 && N(o.gross) > P.spouseGross) {
         Wn.push(`${nm}의 총급여가 ${N(s.gross) ? "500만원 이하" : "0원"}이므로 상대 배우자의 '부양 배우자'로 봅니다. 배우자 기본공제(150만원, 경로·장애 추가)를 상대가 받고, ${nm} 칸의 카드 사용액·보험료·교육비·기부금도 상대에게 옮겨 계산합니다. 다른 소득이 없다고 가정합니다(소득세법 §50①2, §59의4①③④, 조특법 §126의2①).`);
         if (N(s.edu) > 0) Wn.push(`${nm}의 교육비는 배우자 교육비로 보아 대학 등 1명당 900만원 한도로 계산합니다. 대학원 교육비는 배우자 공제 대상이 아니므로 빼고 입력하세요(소득세법 §59의4③1).`);
@@ -432,9 +432,9 @@ const SP=[
  ["insd","장애인전용보장성보험료","소득세법 §59의4①1 (15%)",{t:"amt"}],
  ["med","본인 의료비(실손보험 수령액 차감 후)","소득세법 §59의4②2가",{t:"amt"}],
  ["medi","본인 난임시술비","소득세법 §59의4②4 (30%)",{t:"amt"}],
- ["medpay","└ 본인 의료비 실제 지출자","신고용 계산에 사용",{t:"sel",o:["남편","배우자"]}],
- ["medlock","└ [설계용] 본인 의료비 지출자 지정","자동 = 최적 지출자 탐색",{t:"sel",o:["자동","남편","배우자"]}],
- ["medcmp","└ [설계용 비교안] 본인 의료비 지출자","현재 방식과 비교용",{t:"sel",o:["남편","배우자"]}],
+ ["medpay","└ 본인 의료비 실제 지출자","신고용 계산에 사용",{t:"sel",o:["본인","배우자"]}],
+ ["medlock","└ [설계용] 본인 의료비 지출자 지정","자동 = 최적 지출자 탐색",{t:"sel",o:["자동","본인","배우자"]}],
+ ["medcmp","└ [설계용 비교안] 본인 의료비 지출자","현재 방식과 비교용",{t:"sel",o:["본인","배우자"]}],
  ["edu","본인 교육비(대학원·직업훈련 포함)","소득세법 §59의4③2",{t:"amt"}],
  ["dsp","특례기부금","소득세법 §34②1",{t:"amt"}],
  ["dgen","일반기부금(종교단체 외)","소득세법 §34③1",{t:"amt"}],
@@ -460,11 +460,11 @@ const DEP=[
  ["ccredit","신용카드",{t:"amt"}],["cdebit","체크·현금영수증",{t:"amt"}],["cmarket","전통시장",{t:"amt"}],["ctrans","대중교통",{t:"amt"}],["cculture","문화체육",{t:"amt"}],
  ["ins","보장성보험료",{t:"amt"}],["insd","장애인전용보험료",{t:"amt"}],["med","의료비(실손 차감 후)",{t:"amt"}],["medi","난임시술비",{t:"amt"}],["medp","미숙아·선천성이상아",{t:"amt"}],
  ["edu","교육비",{t:"amt"}],["etype","교육비 구분",{t:"sel",o:["취학전·초중고","대학","장애인특수"]}],["don","일반기부금",{t:"amt"}],["drel","종교단체 기부금",{t:"amt"}],
- ["payer","실제 지출자(의료·교육·보험)",{t:"sel",o:["남편","배우자"]}],
- ["lock","귀속 지정",{t:"sel",o:["자동","남편","배우자"]}],["cmp","[비교안] 귀속",{t:"sel",o:["남편","배우자"]}]
+ ["payer","실제 지출자(의료·교육·보험)",{t:"sel",o:["본인","배우자"]}],
+ ["lock","귀속 지정",{t:"sel",o:["자동","본인","배우자"]}],["cmp","[비교안] 귀속",{t:"sel",o:["본인","배우자"]}]
 ];
-const SP_DEF={sex:["남","여"],dis:["N","N"],sev:["N","N"],hmfix:["N","N"],hmnongrace:["N","N"],marry:["N","N"],medpay:["남편","배우자"],medlock:["자동","자동"],medcmp:["남편","배우자"],cultpay:["신용카드","신용카드"],rentReq:["N","N"],sme:["없음","없음"]};
-const DEP_DEF={dis:"N",sev:"N",bord:"해당없음",etype:"취학전·초중고",payer:"남편",lock:"자동",cmp:"남편"};
+const SP_DEF={sex:["남","여"],dis:["N","N"],sev:["N","N"],hmfix:["N","N"],hmnongrace:["N","N"],marry:["N","N"],medpay:["본인","배우자"],medlock:["자동","자동"],medcmp:["본인","배우자"],cultpay:["신용카드","신용카드"],rentReq:["N","N"],sme:["없음","없음"]};
+const DEP_DEF={dis:"N",sev:"N",bord:"해당없음",etype:"취학전·초중고",payer:"본인",lock:"자동",cmp:"본인"};
 
 function field(def,val,id){
   if(def.t==="sel") return `<select id="dy-${id}">${def.blank?`<option value="">선택</option>`:""}${def.o.map(o=>`<option${String(o)===String(val)?" selected":""}>${o}</option>`).join("")}</select>`;
@@ -477,7 +477,7 @@ function buildSp(data){
     const hv=data.husband[k]??(SP_DEF[k]?SP_DEF[k][0]:""), wv=data.wife[k]??(SP_DEF[k]?SP_DEF[k][1]:"");
     return `<tr><td>${l}${b?`<div class="note" style="font-size:11px">${b}</div>`:""}</td><td>${field(d,hv,"H_"+k)}</td><td>${field(d,wv,"W_"+k)}</td></tr>`;
   }).join("");
-  const hh=data.household||{}; $("#owner").value=hh.owner||"무주택"; $("#head").value=hh.head||"남편"; $("#mode").value=data.mode||"신고";
+  const hh=data.household||{}; $("#owner").value=hh.owner||"무주택"; $("#head").value=hh.head||"본인"; $("#mode").value=data.mode||"신고";
 }
 let depCount=0;
 function depHead(){ $("#depTable thead").innerHTML="<tr><th></th>"+DEP.map(d=>`<th>${d[1]}</th>`).join("")+"</tr>"; }
@@ -501,14 +501,14 @@ document.addEventListener("input",e=>{ if(e.target.classList.contains("amt")&&e.
 function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
 
 // 예시: 가상의 부부(엑셀 배포판 2.0 계산사례와 같은 자료)
-const SAMPLE={mode:"신고",household:{owner:"1주택",head:"남편"},
- husband:{name:"남편A",sex:"남",birth:1983,dis:"N",gross:80000000,paid:8000000,npen:3600000,hins:3900000,hmort:6000000,hmterm:"15년 이상",hmfix:"Y",hmnongrace:"Y",ccredit:22000000,cdebit:3000000,cmarket:400000,ctrans:500000,cculture:300000,ins:1000000,med:1500000,dgen:300000,dhome:200000,pens:4000000,medpay:"남편",medlock:"자동",medcmp:"남편"},
+const SAMPLE={mode:"신고",household:{owner:"1주택",head:"본인"},
+ husband:{name:"본인A",sex:"남",birth:1983,dis:"N",gross:80000000,paid:8000000,npen:3600000,hins:3900000,hmort:6000000,hmterm:"15년 이상",hmfix:"Y",hmnongrace:"Y",ccredit:22000000,cdebit:3000000,cmarket:400000,ctrans:500000,cculture:300000,ins:1000000,med:1500000,dgen:300000,dhome:200000,pens:4000000,medpay:"본인",medlock:"자동",medcmp:"본인"},
  wife:{name:"배우자B",sex:"여",birth:1985,dis:"N",gross:55000000,paid:3500000,npen:2600000,hins:2700000,hmfix:"N",hmnongrace:"N",ccredit:10000000,cdebit:6000000,cmarket:600000,ctrans:400000,cculture:300000,ins:700000,med:2500000,edu:4000000,drel:600000,dhome:100000,pens:2000000,irp:1000000,medpay:"배우자",medlock:"자동",medcmp:"배우자"},
  deps:[
-  {name:"자녀1",rel:"자녀",birth:2012,dis:"N",inc:"Y",cdebit:1500000,ins:500000,med:800000,edu:3000000,etype:"취학전·초중고",payer:"배우자",lock:"자동",cmp:"남편"},
-  {name:"자녀2",rel:"자녀",birth:2019,dis:"N",inc:"Y",ins:400000,med:1200000,edu:2000000,etype:"취학전·초중고",payer:"남편",lock:"자동",cmp:"남편"},
-  {name:"모(남편측)",rel:"부모",birth:1952,dis:"N",inc:"Y",med:4000000,etype:"취학전·초중고",payer:"남편",lock:"자동",cmp:"남편"},
-  {name:"자녀0(대학생)",rel:"자녀",birth:2003,dis:"N",inc:"Y",cdebit:5000000,edu:6000000,etype:"대학",payer:"남편",lock:"자동",cmp:"남편"}]
+  {name:"자녀1",rel:"자녀",birth:2012,dis:"N",inc:"Y",cdebit:1500000,ins:500000,med:800000,edu:3000000,etype:"취학전·초중고",payer:"배우자",lock:"자동",cmp:"본인"},
+  {name:"자녀2",rel:"자녀",birth:2019,dis:"N",inc:"Y",ins:400000,med:1200000,edu:2000000,etype:"취학전·초중고",payer:"본인",lock:"자동",cmp:"본인"},
+  {name:"모(본인측)",rel:"부모",birth:1952,dis:"N",inc:"Y",med:4000000,etype:"취학전·초중고",payer:"본인",lock:"자동",cmp:"본인"},
+  {name:"자녀0(대학생)",rel:"자녀",birth:2003,dis:"N",inc:"Y",cdebit:5000000,edu:6000000,etype:"대학",payer:"본인",lock:"자동",cmp:"본인"}]
 };
 
 // ───────── 결과 표시
@@ -522,7 +522,7 @@ function showVal(v){
 function calc(){
   const inp=readAll(), v=YE.validate(inp); showVal(v);
   if(v.errors.length){$("#resultSec").classList.add("hide");$("#valBox").scrollIntoView({behavior:"smooth"});return;}
-  inp.husband.name=inp.husband.name||"남편"; inp.wife.name=inp.wife.name||"배우자";
+  inp.husband.name=inp.husband.name||"본인"; inp.wife.name=inp.wife.name||"배우자";
   const r=YE.solve(inp), HN=inp.husband.name, WN=inp.wife.name, B=r.best, C=r.cmp, mode=r.mode;
   const save=C.all-B.all;
   $("#modeTag").textContent=mode==="신고"?"연말정산 신고용":"사전 절세설계용";
@@ -626,8 +626,8 @@ function calc(){
    ["종합한도 잔여액(2,500만원 기준)",c=>fmt(Math.max(0,YE.P.totlim-c.lim))],["결정세액",c=>fmt(c.det)]];
   $("#roomTable").innerHTML=`<tr><th>항목</th><th>${esc(HN)}</th><th>${esc(WN)}</th></tr>`+R.map(([l,f])=>`<tr><td>${l}</td><td class="num">${f(B.h,r.H)}</td><td class="num">${f(B.w,r.W)}</td></tr>`).join("");
   // 상위 10
-  let tp=`<tr><th>순위</th><th>부부 총부담</th><th>최적 대비 추가부담</th><th>비교안 대비 변경 수</th><th>부양가족 귀속(입력 순서, 남=남편/배=배우자)</th><th>의료비 지출자(${esc(HN)}분/${esc(WN)}분)</th></tr>`;
-  r.top.forEach((x,i)=>{tp+=`<tr${i===0?' class="best"':""}><td style="text-align:center">${i+1}</td><td class="num">${fmt(x.all)}</td><td class="num">${fmt(x.all-B.all)}</td><td style="text-align:center">${x.chg}</td><td style="text-align:center">${x.bits.map(b=>b?"남":"배").join(" ")||"-"}</td><td style="text-align:center">${x.mH?"남":"배"} / ${x.mW?"배":"남"}</td></tr>`;});
+  let tp=`<tr><th>순위</th><th>부부 총부담</th><th>최적 대비 추가부담</th><th>비교안 대비 변경 수</th><th>부양가족 귀속(입력 순서, 본=본인/배=배우자)</th><th>의료비 지출자(${esc(HN)}분/${esc(WN)}분)</th></tr>`;
+  r.top.forEach((x,i)=>{tp+=`<tr${i===0?' class="best"':""}><td style="text-align:center">${i+1}</td><td class="num">${fmt(x.all)}</td><td class="num">${fmt(x.all-B.all)}</td><td style="text-align:center">${x.chg}</td><td style="text-align:center">${x.bits.map(b=>b?"본":"배").join(" ")||"-"}</td><td style="text-align:center">${x.mH?"본":"배"} / ${x.mW?"배":"본"}</td></tr>`;});
   $("#topTable").innerHTML=tp;
   $("#noteBox").innerHTML=r.housingNotes.length?`<div class="msgbox wn"><b>주택 관련 공제 판정</b><ul>${r.housingNotes.map(n=>`<li>${esc(n)}</li>`).join("")}</ul></div>`:"";
   $("#resultSec").classList.remove("hide"); $("#resultSec").scrollIntoView({behavior:"smooth"});
@@ -639,7 +639,7 @@ $("#btnAddDep").onclick=()=>addDep();
 $("#btnSample").onclick=()=>{buildSp(SAMPLE);buildDeps(SAMPLE.deps);$("#valBox").innerHTML="";};
 $("#btnReset").onclick=()=>{if(confirm("입력값을 모두 지울까요?")){buildSp();buildDeps();$("#valBox").innerHTML="";$("#resultSec").classList.add("hide");}};
 $("#btnSave").onclick=()=>{const b=new Blob([JSON.stringify(readAll(),null,1)],{type:"application/json"});const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="연말정산_입력값_2026.json";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);};
-$("#loadFile").onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const d=JSON.parse(await f.text());buildSp(d);buildDeps(d.deps||[]);}catch(err){alert("입력값 파일을 읽지 못했습니다.");}e.target.value="";};
+$("#loadFile").onchange=async e=>{const f=e.target.files[0];if(!f)return;try{/* 2026-12-18 이전에 저장한 입력값 파일은 값이 옛 라벨이라 본인으로 맞춰 준다 */const d=JSON.parse((await f.text()).replace(/"\uB0A8\uD3B8/g,'"\uBCF8\uC778'));buildSp(d);buildDeps(d.deps||[]);}catch(err){alert("입력값 파일을 읽지 못했습니다.");}e.target.value="";};
 // ───────── 인쇄: 결과만(A4 세로) / 입력+결과(A4 가로, 결과는 새 쪽)
 function doPrint(all){
   if(!all&&$("#resultSec").classList.contains("hide")){alert("먼저 [최적 배분 계산하기]를 눌러 결과를 만든 뒤 인쇄하세요.");return;}
@@ -729,7 +729,7 @@ function autoTarget(p,owner,K){
   return owner;
 }
 function targetOptions(owner,sel){
-  const lab={H:"남편",W:"배우자"}; let o="";
+  const lab={H:"본인",W:"배우자"}; let o="";
   for(const s of [owner,owner==="H"?"W":"H"]) o+=`<option value="${s}"${sel===s?" selected":""}>${lab[s]} 본인${s===owner?"(PDF 주인)":""}</option>`;
   for(const tr of $("#depTable tbody").children){const i=tr.dataset.i,n=$("#D"+i+"_name").value.trim();if(n)o+=`<option value="D${i}"${sel==="D"+i?" selected":""}>부양가족: ${esc(n)}</option>`;}
   if(sel&&sel.startsWith("NEW:")) o+=`<option value="${esc(sel)}" selected>부양가족 새로 추가: ${esc(sel.slice(4).split("|")[0])}</option>`;
@@ -761,7 +761,7 @@ function ensureDep(name,b6,owner){
   if(i===null){ if($("#depTable tbody").children.length>=8) return null; addDep({}); i=$("#depTable tbody").lastElementChild.dataset.i; }
   $("#D"+i+"_name").value=name;
   if(b6){const yy=Number(b6.slice(0,2)); const y=yy<=26?2000+yy:1900+yy; $("#D"+i+"_birth").value=String(y);}
-  $("#D"+i+"_payer").value=owner==="H"?"남편":"배우자";
+  $("#D"+i+"_payer").value=owner==="H"?"본인":"배우자";
   return i;
 }
 $("#pdfApply").onclick=()=>{
