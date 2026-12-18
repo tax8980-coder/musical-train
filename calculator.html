@@ -4,12 +4,12 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <title>세금계산기 | 세무법인 지율 - 손창용 세무사</title>
-<meta name="description" content="주택취득세·증여세·상속세·부가가치세·종합소득세·퇴직금·월급 실수령액을 현행 세법 기준으로 계산해 봅니다. 다주택 중과와 생애최초 감면, 혼인·출산 증여재산공제, 10년 합산과세와 납부세액공제, 일괄공제·배우자공제, 퇴직소득세까지 단계별 계산 내역을 보여 드립니다." />
+<meta name="description" content="주택취득세·증여세·상속세·부가가치세·종합소득세·퇴직금·월급 실수령액·맞벌이 연말정산을 현행 세법 기준으로 계산해 봅니다. 다주택 중과와 생애최초 감면, 혼인·출산 증여재산공제, 10년 합산과세와 납부세액공제, 일괄공제·배우자공제, 퇴직소득세까지 단계별 계산 내역을 보여 드립니다." />
 <link rel="canonical" href="https://taxin4u.com/calculator.html" />
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="세무법인 지율" />
 <meta property="og:title" content="세금계산기 | 세무법인 지율" />
-<meta property="og:description" content="주택취득세·증여세·상속세·부가가치세·종합소득세·퇴직금·월급 실수령액을 현행 세법 기준으로 계산해 봅니다. 다주택 중과와 생애최초 감면, 혼인·출산 증여재산공제, 10년 합산과세와 납부세액공제, 일괄공제·배우자공제, 퇴직소득세까지 단계별 계산 내역을 보여 드립니다." />
+<meta property="og:description" content="주택취득세·증여세·상속세·부가가치세·종합소득세·퇴직금·월급 실수령액·맞벌이 연말정산을 현행 세법 기준으로 계산해 봅니다. 다주택 중과와 생애최초 감면, 혼인·출산 증여재산공제, 10년 합산과세와 납부세액공제, 일괄공제·배우자공제, 퇴직소득세까지 단계별 계산 내역을 보여 드립니다." />
 <meta property="og:url" content="https://taxin4u.com/calculator.html" />
 <meta property="og:image" content="https://taxin4u.com/assets/images/og.png?v=4" />
 <meta property="og:image:width" content="1200" />
@@ -27,6 +27,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nanum+Brush+Script&display=swap" />
 <link rel="stylesheet" href="assets/styles.css?v=63" />
+<link rel="stylesheet" href="assets/couple-yearend.css?v=1" />
 <style>
   .sub-hero + .section { padding-top: 40px; }
   @media (max-width: 767px) { .sub-hero + .section { padding-top: 26px; } }
@@ -172,7 +173,7 @@
  "@type": "WebApplication",
  "name": "세금계산기",
  "url": "https://taxin4u.com/calculator.html",
- "description": "증여세·상속세·퇴직금·임원 퇴직금·월급 실수령액·부가가치세·종합소득세를 현행 세법 기준으로 계산하고 근거 조문을 함께 보여 주는 무료 계산기입니다.",
+ "description": "증여세·상속세·퇴직금·임원 퇴직금·월급 실수령액·맞벌이 연말정산·부가가치세·종합소득세를 현행 세법 기준으로 계산하고 근거 조문을 함께 보여 주는 무료 계산기입니다.",
  "applicationCategory": "FinanceApplication",
  "operatingSystem": "All",
  "browserRequirements": "자바스크립트를 켠 최신 브라우저",
@@ -196,7 +197,8 @@
   "상속세",
   "퇴직소득세",
   "임원 퇴직금 한도",
-  "월급 실수령액"
+  "월급 실수령액",
+  "맞벌이 부부 연말정산 최적 배분"
  ]
 }
 </script>
@@ -260,6 +262,7 @@
         <button class="calc-tab" type="button" data-tab="retire" role="tab">퇴직금</button>
         <button class="calc-tab" type="button" data-tab="exec" role="tab">임원 퇴직금</button>
         <button class="calc-tab" type="button" data-tab="pay" role="tab">월급 실수령액</button>
+        <button class="calc-tab" type="button" data-tab="couple" role="tab">맞벌이 연말정산<span class="nb">신규</span></button>
       </div>
 
       <!-- ───────── 증여세 ───────── -->
@@ -890,6 +893,157 @@
 
         <div class="calc-panel" id="p_result">
           <p class="r-empty">월 급여액을 입력하고 <b>계산하기</b>를 누르면<br>4대보험료·근로소득세와 실수령액이 여기에 표시됩니다.</p>
+        </div>
+      </div>
+
+      <!-- ───────── 맞벌이 연말정산 (2026-12-18, 원본: 맞벌이_연말정산_계산기_2026귀속.html v2.1) ─────────
+           스타일 assets/couple-yearend.css, 계산 assets/couple-yearend.js. 이름은 모두 .dy / dy- 아래로 격리. -->
+      <div class="calc-wrap" data-pane="couple" hidden>
+        <div class="dy">
+        <div class="dy-head">
+          <h2>맞벌이 부부 연말정산 최적 배분 계산기 <span class="dy-yr">2026년 귀속 · 2027년 1~2월 연말정산용</span></h2>
+          <p>부양가족 공제를 부부 중 누가 받아야 부부 합산 세금이 가장 적은지, 가능한 모든 조합을 계산해 찾아 드립니다.</p>
+          <p class="byline">제작 손창용 세무사 · 참고 교재 「핵심 연말정산 실무」(손창용 저)</p>
+        </div>
+        <div class="printbar noprint"><button id="dy-btnPrintResult">🖨 결과 인쇄</button><button id="dy-btnPrintAll">🖨 입력내용+결과 인쇄</button></div>
+        <div class="printonly note" id="dy-printStamp"></div>
+        <div class="dy-sec credit" id="dy-creditBox">
+          <div>※ 본 계산기의 공제 판정과 세액 계산은 <b>「핵심 연말정산 실무」(손창용 저)</b>를 바탕으로 구성되어 있습니다.</div>
+          <div>※ 본 계산기는 <b>손창용 세무사</b>가 작성한 것으로 무료로 제공되며, 산출된 세액은 참고자료로서 정확성을 담보하지 않으므로 실무 적용 시 검토가 필요합니다.</div>
+          <div class="links noprint" id="dy-siteLinks"></div>
+          <div class="printonly" id="dy-siteLinksPrint"></div>
+        </div>
+
+        <div class="dy-sec warn">
+          <b>안내</b> · 이 계산기는 이용자의 브라우저 안에서만 계산합니다. 입력값과 업로드한 PDF는 서버로 전송되거나 저장되지 않습니다.
+          계산 결과는 참고용이며, 실제 세액은 회사 연말정산 결과와 다를 수 있습니다. 공제 요건 충족 여부는 반드시 세무 전문가와 확인하세요.
+        </div>
+
+        <div class="dy-sec" id="dy-pdfSec">
+          <h2>① 간소화 PDF 불러오기 <span class="tag">선택 · 시험 기능</span></h2>
+          <p class="note">홈택스 연말정산간소화에서 내려받은 PDF를 읽어 금액을 입력란에 채워 드립니다. 파일은 이 브라우저 밖으로 나가지 않으며 저장되지도 않습니다.</p>
+          <details open><summary>사용 방법 (부부 PDF를 한 사람씩 차례로 반영)</summary>
+          <table style="margin-top:6px">
+            <tr><th style="width:12%">순서</th><th>할 일</th><th style="width:34%">알아 둘 점</th></tr>
+            <tr><td style="text-align:center">1</td><td>④ 부부 정보의 <b>성명</b>을 먼저 적어 두면 좋습니다(PDF의 이름과 맞춰 본인·배우자를 구분합니다).</td><td>부양가족은 미리 적지 않아도 됩니다. PDF에 나온 이름으로 ② 부양가족 입력란에 자동으로 추가됩니다.</td></tr>
+            <tr><td style="text-align:center">2</td><td>'누구의 PDF인가요?'에서 <b>남편</b>을 고르고 남편 PDF를 선택합니다. 비밀번호를 걸었다면 먼저 비밀번호를 넣습니다.</td><td>부부 PDF를 한 번에 올릴 수는 없습니다.</td></tr>
+            <tr><td style="text-align:center">3</td><td>확인표에서 항목마다 <b>입력 항목·대상자·금액</b>을 확인합니다. 대상자는 PDF의 이름으로 본인·배우자·부양가족이 자동 지정됩니다. 반영하지 않을 줄은 체크를 끕니다.</td><td>본인 자료는 ④ 부부 정보에, 부양가족 자료는 ② 부양가족 입력란에 들어갑니다. 확인표를 거쳐야 반영됩니다.</td></tr>
+            <tr><td style="text-align:center">4</td><td>[입력란에 반영]을 누릅니다.</td><td>기존 금액에 <b>더하는</b> 방식입니다. 같은 PDF를 두 번 반영하면 금액이 두 배가 되니 주의하세요.</td></tr>
+            <tr><td style="text-align:center">5</td><td>'누구의 PDF인가요?'를 <b>배우자</b>로 바꾸고 배우자 PDF로 2~4를 반복합니다.</td><td>앞서 반영한 남편 자료는 그대로 남습니다.</td></tr>
+            <tr><td style="text-align:center">6</td><td>새로 추가된 부양가족의 <b>관계·소득요건</b>을 선택하고, 반영된 금액과 실제 지출자(처음에는 PDF 주인으로 지정)를 ②·④ 입력란에서 확인합니다.</td><td>PDF 양식이 해마다 바뀔 수 있어 인식이 틀릴 수 있습니다(시험 기능, 실제 홈택스 PDF로 아직 검증 전).</td></tr>
+          </table>
+          </details>
+
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px;max-width:760px">
+            <label>누구의 PDF인가요?<select id="dy-pdfOwner"><option value="H">남편</option><option value="W">배우자</option></select></label>
+            <label>PDF 비밀번호(설정한 경우)<input id="dy-pdfPw" type="password" autocomplete="off" style="background:#fff"></label>
+            <label>PDF 파일<input id="dy-pdfFile" type="file" accept="application/pdf" style="background:#fff"></label>
+          </div>
+          <div id="dy-pdfStatus" class="note" style="margin-top:8px"></div>
+          <div id="dy-pdfReview" class="hide">
+            <h3>읽어 온 항목 확인표</h3>
+            <div class="scroll"><table id="dy-pdfTable"><thead><tr><th>반영</th><th>PDF 구분(읽은 제목)</th><th>읽은 합계 줄</th><th>입력 항목</th><th>대상자</th><th>금액</th></tr></thead><tbody></tbody></table></div>
+            <div class="btns"><button id="dy-pdfApply">입력란에 반영(더하기)</button><button id="dy-pdfClear">확인표 지우기</button></div>
+            <p class="note">PDF의 표 모양은 해마다 바뀔 수 있어 자동 인식이 틀릴 수 있습니다. 금액과 대상자를 꼭 확인하고, 인식되지 않은 항목은 아래 입력란에 직접 넣어 주세요.</p>
+          </div>
+        </div>
+
+        <div class="dy-sec" id="dy-depSec">
+          <h2>② 부양가족 입력 <span class="note">(최대 8명, 부부 본인은 적지 않음)</span></h2>
+          <p class="note">💡 <b>배우자 공제 입력 방법</b> ① 맞벌이(저소득 배우자 포함): ④ 부부 정보에 두 사람 모두 입력하세요. 한 사람의 총급여가 500만원 이하(소득이 없으면 0)이고 상대가 500만원을 넘으면, 그 사람을 상대의 <b>부양 배우자</b>로 보고 배우자 기본공제와 함께 그 사람의 카드 사용액·보험료·교육비(대학 등 900만원 한도)·기부금을 상대에게 자동으로 옮겨 계산합니다. 의료비는 실제 지출자 칸을 따릅니다. ② 외벌이: ④에는 소득 있는 한 사람만 입력하고, 여기 관계에서 '배우자'를 골라 배우자 지출액을 입력해도 됩니다(둘 중 한 곳에만 입력, 소득세법 §50①2, §59의4, 조특법 §126의2①).</p>
+          <table>
+            <tr><th style="width:24%">칸</th><th>입력 방법</th></tr>
+            <tr><td>관계</td><td>배우자의 부모도 '부모'로 입력합니다(소득세법 §50①3가). 위탁아동·수급자는 해당 요건을 갖춘 경우에만 선택합니다. '배우자'는 외벌이일 때만 선택합니다(④에는 소득 있는 한 사람만 입력하고 상대 칸은 비워 둠).</td></tr>
+            <tr><td>소득요건 충족</td><td>연간 소득금액 100만원 이하이거나, 근로소득만 있고 총급여 500만원 이하이면 'Y'입니다(§50①3).</td></tr>
+            <tr><td>의료비·교육비</td><td>의료비는 실손보험 수령액을 뺀 금액입니다. 교육비에는 취학 전 아동 학원비와 초등 1~2학년(9세 미만) 예체능 학원비도 포함됩니다(§59의4③1라·마).</td></tr>
+            <tr><td>실제 지출자</td><td>의료비·교육비·보험료를 실제로 낸 사람입니다. 신고용 계산에서 사용합니다.</td></tr>
+          </table>
+          <div class="scroll" style="margin-top:8px"><table class="dep-table" id="dy-depTable"><thead></thead><tbody></tbody></table></div>
+          <div class="btns noprint"><button id="dy-btnAddDep">부양가족 추가</button></div>
+
+        </div>
+
+        <div class="dy-sec" id="dy-inputSec">
+          <h2>③ 계산 방식과 세대 정보</h2>
+          <div class="mode-grid">
+            <label>계산 방식
+              <select id="dy-mode"><option value="신고">연말정산 신고용 (이미 지출한 금액 기준)</option><option value="설계">사전 절세설계용 (앞으로의 지출 방법 설계)</option></select></label>
+            <label>12월 31일 현재 세대의 주택 보유
+              <select id="dy-owner"><option>무주택</option><option>1주택</option><option>2주택 이상</option></select></label>
+            <label>세대주
+              <select id="dy-head"><option>남편</option><option>배우자</option><option>부부 모두 세대원</option></select></label>
+          </div>
+          <table style="margin-top:10px">
+            <tr><th style="width:22%">계산 방식</th><th>의료비·교육비·보험료 지출자</th><th style="width:30%">결과의 의미</th></tr>
+            <tr><td><b>신고용</b>(기본)</td><td>입력한 <b>실제 지출자</b>로 고정합니다. 기본공제를 받는 사람과 실제 지출자가 다르면 그 의료비·교육비·보험료는 공제되지 않는 것으로 계산합니다.</td><td>이번 연말정산에서 실제로 적용할 수 있는 절세액</td></tr>
+            <tr><td><b>사전 절세설계용</b></td><td>기본공제를 받는 사람이 지출한다고 보고, 부부 본인 의료비의 지출자도 함께 최적화합니다.</td><td>앞으로 지출 방법을 바꾸면 기대할 수 있는 절세액</td></tr>
+          </table>
+
+          <h2 style="margin-top:20px">④ 부부 정보 입력</h2>
+          <p class="note">외벌이 가정도 계산할 수 있습니다. 소득이 없는 배우자는 총급여를 0으로 두고 출생연도와 그 배우자 명의 지출액을 입력하면 부양 배우자로 처리됩니다.</p>
+          <div class="btns noprint">
+            <button id="dy-btnSample">예시값 넣기</button><button id="dy-btnReset">모두 지우기</button>
+            <button id="dy-btnSave">입력값 파일로 저장</button><label class="note" style="align-self:center">입력값 불러오기 <input id="dy-loadFile" type="file" accept=".json" style="width:auto;background:#fff"></label>
+          </div>
+          <p class="note">금액은 원 단위로 입력합니다. 금액 외 항목은 목록에서 선택합니다. 항목 이름 아래 작은 글씨는 근거 조문입니다.</p>
+          <div class="scroll"><table class="sp-table" id="dy-spTable"><thead><tr><th>항목</th><th>남편</th><th>배우자</th></tr></thead><tbody></tbody></table></div>
+
+          <div id="dy-valBox"></div>
+          <div class="btns" style="justify-content:center"><button class="primary" id="dy-btnCalc">최적 배분 계산하기</button></div>
+        </div>
+
+        <div id="dy-resultSec" class="dy-sec hide">
+          <h2>⑤ 계산 결과 <span id="dy-modeTag" class="tag"></span></h2>
+          <div class="cards" id="dy-cards"></div>
+          <div id="dy-cmpWarn"></div>
+          <h3>우리 부부의 연말정산 절세전략</h3>
+          <div class="strategy"><ul id="dy-strategy"></ul></div>
+          <h3>공제 귀속표와 공제 판정</h3>
+          <p class="note"><span class="ok">● 공제 가능</span> · <span class="chk">● 확인 필요</span> · <span class="no">● 공제 불가</span> · <span class="plan">● 사전 절세설계(지출 방법을 바꿔야 가능)</span></p>
+          <div class="scroll"><table id="dy-assignTable"></table></div>
+          <h3>절세효과 발생 원인 (비교안 → 최적안)</h3>
+          <div class="scroll"><table id="dy-causeTable"></table></div>
+          <h3>단계별 계산</h3>
+          <div class="scroll"><table id="dy-detailTable"></table></div>
+          <h3>한계세율과 공제 여력 (최적안)</h3>
+          <div class="scroll"><table id="dy-roomTable"></table></div>
+          <h3>유리한 순서 상위 10개 조합</h3>
+          <div class="scroll"><table id="dy-topTable"></table></div>
+          <div id="dy-noteBox"></div>
+          <div class="btns noprint"><button id="dy-btnPrintResult2">🖨 결과 인쇄 / PDF 저장</button><button id="dy-btnPrintAll2">🖨 입력내용+결과 인쇄</button></div>
+        <div class="dy-cta noprint">
+          <a class="a1" href="contact.html">이 결과로 상담 신청하기</a>
+          <a class="a2" href="/yearend-check.html">연말정산 자가진단 보기</a>
+        </div>
+        </div>
+
+        <div class="dy-sec">
+          <h2>계산 방식과 가정</h2>
+          <table>
+            <tr><th style="width:28%">구분</th><th>내용</th></tr>
+            <tr><td>조합 계산</td><td>부양가족 각자의 기본공제 귀속(남편/배우자)을 모두 조합하고(사전설계용은 부부 본인 의료비 지출자도 포함), 부부 합산 결정세액과 지방소득세가 가장 적은 조합을 고릅니다. 같은 세액이면 비교안에서 바꾸는 항목이 적은 조합을 먼저 보여 줍니다.</td></tr>
+            <tr><td>표준세액공제 비교</td><td>사람마다 특별소득·세액공제 적용과 표준세액공제(13만원) 중 유리한 쪽을 자동 선택합니다(소득세법 §59의4⑨).</td></tr>
+            <tr><td>공제 요건 판정</td><td>기본공제는 나이·소득요건, 카드 사용액 합산은 소득요건만(형제자매 제외), 카드한도 가산 자녀 수는 20세 이하 직계비속·위탁아동, 의료비·교육비는 나이·소득 무관, 부양가족 기부금은 소득요건만 봅니다.</td></tr>
+            <tr><td>주택 관련 공제</td><td>12.31. 현재 세대 주택 보유와 세대주 선택으로 주택임차차입금·장기주택저당차입금·청약저축·월세 공제 가능 여부를 판정합니다. 월세는 세대주와 요건을 갖춘 배우자의 합계 1천만원 한도입니다. 2024년 이후 지급한 장기주택저당차입금 이자는 차입 시기와 관계없이 현행 한도를 적용합니다(소득세법 부칙 제19933호 §16②, 2012년 전 차입분의 종전 규정 선택은 미반영).</td></tr>
+            <tr><td>소득공제 종합한도</td><td>주택자금(건강보험료 등 제외)·청약저축·신용카드·'종합한도 대상 기타 소득공제'의 합계가 2,500만원을 넘으면 초과액을 과세표준에 더합니다(조특법 §132의2).</td></tr>
+            <tr><td>중소기업 취업자 감면</td><td>근로소득만 있다고 보고 산출세액×(감면대상 총급여/총급여)×감면율을 연 200만원 한도로 감면하며, 근로소득세액공제는 감면비율만큼 줄입니다(조특령 §27⑧⑨).</td></tr>
+            <tr><td>고향사랑 특별재난지역</td><td>입력한 특별재난지역 기부액이 20만원 초과 구간에 먼저 해당한다고 보고 그 부분에 30%를 적용합니다(가정).</td></tr>
+            <tr><td>반영하지 않은 항목</td><td>기부금 이월공제와 세액공제 순서에 따른 이월, 주택 기준시가·국민주택규모 등 세부 요건, 생계를 같이 하는지 여부(입력자 판단), 근로소득 외 종합소득.</td></tr>
+          </table>
+          <h3>적용 법령과 근거</h3>
+          <div class="scroll"><table id="dy-basisTable"></table></div>
+          <h3>확인 사이트</h3>
+          <table>
+            <tr><th style="width:28%">사이트</th><th>용도</th></tr>
+            <tr><td><a href="https://www.law.go.kr" target="_blank" rel="noopener">국가법령정보센터</a></td><td>소득세법·조세특례제한법 및 시행령 원문</td></tr>
+            <tr><td><a href="https://www.nts.go.kr" target="_blank" rel="noopener">국세청</a></td><td>연말정산 종합안내, 근로자를 위한 연말정산 신고안내</td></tr>
+            <tr><td><a href="https://www.hometax.go.kr" target="_blank" rel="noopener">홈택스</a></td><td>연말정산간소화 자료 조회·PDF 내려받기, 연말정산 미리보기</td></tr>
+            <tr><td><a href="https://taxlaw.nts.go.kr" target="_blank" rel="noopener">국세법령정보시스템</a></td><td>예규·심판례 확인</td></tr>
+          </table>
+        </div>
+        <div class="dy-foot">
+          기준: 2026.12.18. 국가법령정보센터 현행 조문(소득세법, 조세특례제한법 2026.3.17. 공포분·§132의2 2026.5.12. 개정 포함, 같은 법 시행령 2026.12.2. 공포분)으로 확인. 본 계산기는 참고용이며 법적 효력이 없습니다. 제작 손창용 세무사(「핵심 연말정산 실무」 저자) · 무료 배포 · 버전 2.1<span id="dy-footLinks"></span>
+        </div>
         </div>
       </div>
 
@@ -2011,5 +2165,6 @@
   });
 })();
 </script>
+<script src="assets/couple-yearend.js?v=1"></script>
 </body>
 </html>

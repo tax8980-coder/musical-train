@@ -1,0 +1,106 @@
+/* 맞벌이 부부 연말정산 최적 배분 계산기 — 세금계산기 #couple 탭 전용.
+   원본(단일 HTML)의 규칙을 전부 .dy 아래로 옮겼다. .note·.warn·.card·.tag·.hide·.ok·.chk 같은
+   짧은 이름이 사이트·다른 탭과 부딪히지 않게 하려는 것. section/header/footer 는 .dy-sec/.dy-head/.dy-foot. */
+.calc-wrap[data-pane="couple"] { grid-template-columns: minmax(0, 1fr); }
+
+.dy { --c:#1f4e78; --c2:#dde5f0; --g:#e2efda; --line:#c9d3df; --muted:#5b6573; --red:#c00000;
+  min-width: 0; font-size: 15px; line-height: 1.6; color: #1d2329; }
+.dy *, .dy *::before, .dy *::after { box-sizing: border-box; }
+.dy .dy-head { background: var(--c); color: #fff; padding: 20px 20px 18px; border-radius: 12px; margin-bottom: 14px; }
+.dy .dy-head h2 { margin: 0; font-size: 1.25rem; line-height: 1.4; color: #fff; }
+.dy .dy-head .dy-yr { display: inline-block; font-size: .82rem; font-weight: 600; opacity: .9; }
+.dy .dy-head p { margin: 6px 0 0; font-size: .87rem; opacity: .92; }
+.dy .dy-head p.byline { font-size: .8rem; opacity: .85; margin-top: 4px; }
+
+.dy .dy-sec { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 16px; margin-bottom: 16px; min-width: 0; }
+.dy h2 { font-size: 1.1rem; margin: 0 0 10px; color: var(--c); line-height: 1.45; }
+.dy h3 { font-size: 1rem; margin: 16px 0 6px; color: #1d2329; }
+.dy p { margin: 0 0 6px; }
+.dy .note { font-size: 13px; color: var(--muted); }
+.dy .warn { background: #fff4e5; border: 1px solid #f0c27b; border-radius: 8px; padding: 10px 12px; font-size: 13px; }
+.dy table { border-collapse: collapse; width: 100%; font-size: 14px; }
+.dy th, .dy td { border: 1px solid var(--line); padding: 6px 8px; vertical-align: middle; }
+.dy th { background: var(--c2); font-weight: 600; text-align: center; white-space: nowrap; }
+.dy .scroll { overflow-x: auto; max-width: 100%; min-width: 0; -webkit-overflow-scrolling: touch; }
+.dy .scroll > table { min-width: 680px; }
+.dy td.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.dy td.basis { font-size: 12px; color: var(--muted); }
+.dy tr.best td { background: var(--g); font-weight: 700; }
+.dy input, .dy select { font: inherit; font-size: 14px; padding: 5px 6px; border: 1px solid #aab6c4; border-radius: 5px;
+  width: 100%; min-width: 0; background: #fffde8; color: #1d2329; line-height: 1.4; }
+.dy input.amt { text-align: right; }
+.dy label { display: block; font-size: 14px; }
+.dy .btns { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; }
+.dy button { font: inherit; font-size: 14px; padding: 8px 14px; border-radius: 6px; border: 1px solid var(--c); background: #fff; color: var(--c); cursor: pointer; line-height: 1.4; }
+.dy button:hover { background: #eef4fb; }
+.dy button.primary { background: var(--c); color: #fff; font-weight: 700; font-size: 16px; padding: 11px 24px; }
+.dy button.primary:hover { background: #163a5a; }
+.dy button.small { padding: 3px 8px; font-size: 13px; }
+.dy .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 10px; margin: 10px 0; }
+.dy .card { border: 1px solid var(--line); border-radius: 8px; padding: 12px; background: #fafcff; }
+.dy .card .k { font-size: 13px; color: var(--muted); }
+.dy .card .v { font-size: 21px; font-weight: 700; }
+.dy .card.hl { background: var(--g); border-color: #9cc58a; }
+.dy .sp-table td:first-child { width: 38%; }
+.dy .dep-table input, .dy .dep-table select { min-width: 92px; }
+.dy .dep-table td { padding: 4px; }
+.dy details summary { cursor: pointer; font-weight: 600; color: var(--c); }
+.dy .hide { display: none; }
+.dy .tag { display: inline-block; font-size: 12px; border-radius: 4px; padding: 1px 6px; background: #eef2f7; color: #334; font-weight: 500; }
+.dy .dy-foot { font-size: 12px; color: var(--muted); margin: 0 0 4px; line-height: 1.6; }
+.dy .dy-foot a, .dy a { color: #1f4e78; text-decoration: underline; }
+.dy .printbar { display: flex; gap: 8px; justify-content: flex-end; flex-wrap: wrap; margin: 0 0 10px; }
+.dy .printonly { display: none; }
+.dy .credit { background: #eef4fb; border: 1px solid #b7cde6; font-size: 13px; line-height: 1.6; }
+.dy .credit .links { margin-top: 8px; display: flex; gap: 8px; flex-wrap: wrap; }
+.dy .credit .links a { display: inline-block; background: #1f4e78; color: #fff; text-decoration: none; padding: 6px 14px; border-radius: 6px; font-weight: 600; }
+.dy .credit .links a:hover { background: #163a5a; }
+.dy .credit .links:empty { display: none; }
+.dy .ok { color: #1a7f37; } .dy .chk { color: #9a6700; } .dy .no { color: #c00000; } .dy .plan { color: #0550ae; }
+.dy .msgbox { border-radius: 8px; padding: 10px 14px; margin: 10px 0; font-size: 14px; }
+.dy .msgbox.err { background: #fde8e8; border: 1px solid #e5a3a3; }
+.dy .msgbox.wn { background: #fff8e1; border: 1px solid #f0d27b; }
+.dy .msgbox ul, .dy .strategy ul { margin: 4px 0 0 18px; padding: 0; list-style: disc; }
+.dy .strategy { background: #f2f8ee; border: 1px solid #b9d8a8; border-radius: 8px; padding: 12px 16px; }
+.dy .strategy li { margin: 3px 0; }
+.dy .mode-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; }
+.dy .mode-grid label { font-size: 14px; }
+.dy .dy-cta { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
+.dy .dy-cta a { display: inline-block; padding: 10px 16px; border-radius: 8px; font-weight: 700; text-decoration: none; font-size: 14px; }
+.dy .dy-cta .a1 { background: #1E3A5F; color: #fff; }
+.dy .dy-cta .a2 { background: #EAF1FA; color: #1E3A5F; border: 1px solid #D3E0F0; }
+
+@media (max-width: 599px) {
+  .dy .dy-sec { padding: 13px 12px; }
+  .dy .dy-head { padding: 16px 14px; }
+  .dy .card .v { font-size: 19px; }
+  .dy .printbar { justify-content: flex-start; }
+  /* 부부 정보 표는 3열(항목·남편·배우자)이라 가로 스크롤 없이 화면 폭에 맞춘다 */
+  .dy .scroll > table.sp-table { min-width: 0; }
+  .dy .sp-table td { padding: 5px; font-size: 13px; }
+  .dy .sp-table td:first-child { width: 44%; }
+  .dy .sp-table input, .dy .sp-table select { font-size: 13px; padding: 5px 4px; }
+}
+
+/* 인쇄 — 계산기 인쇄 버튼을 눌렀을 때만(body.dy-printing). 사이트 공통 인쇄 규칙(머리·바닥 숨김) 위에 얹는다. */
+@media print {
+  body.dy-printing .sub-hero, body.dy-printing .calc-xlink, body.dy-printing .calc-tabs,
+  body.dy-printing .print-watermark { display: none !important; }
+  body.dy-printing .section { padding: 0 !important; }
+  .dy { font-size: 10.5px; }
+  .dy .dy-head { background: none; color: #000; padding: 0 0 6px; border-radius: 0; border-bottom: 2px solid #1f4e78; }
+  .dy .dy-head h2 { color: #000; font-size: 16px; } .dy .dy-head p { font-size: 11px; }
+  .dy .noprint, .dy .printbar, .dy #dy-pdfSec, .dy .btns, .dy #dy-valBox:empty, .dy .dy-cta { display: none !important; }
+  .dy .printonly { display: block; }
+  .dy .dy-sec { border: none; padding: 4px 0; margin: 0 0 8px; }
+  .dy .scroll { overflow: visible; } .dy .scroll > table { min-width: 0; }
+  .dy table { font-size: 10px; } .dy th, .dy td { padding: 3px 4px; }
+  .dy tr, .dy .card, .dy .msgbox { break-inside: avoid; } .dy h2, .dy h3 { break-after: avoid; }
+  .dy input, .dy select { border: none; background: none; padding: 0; -webkit-appearance: none; appearance: none; color: #000; }
+  .dy .dep-table td { padding: 2px; } .dy .dep-table input, .dy .dep-table select { min-width: 0; font-size: 9px; }
+  .dy .cards { grid-template-columns: repeat(3, 1fr); }
+  body.dy-p-result .dy #dy-depSec, body.dy-p-result .dy #dy-inputSec, body.dy-p-result .dy .dy-sec.warn { display: none !important; }
+  body.dy-p-all .dy #dy-resultSec { break-before: page; }
+  .dy .dy-foot { font-size: 9px; }
+  .dy .credit { background: none; border: 1px solid #999; font-size: 10px; padding: 6px 8px; }
+}
