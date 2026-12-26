@@ -126838,36 +126838,54 @@
       "day": "2026-12-26",
       "category": "ai",
       "name": "ChatGPT-User",
-      "hits": 6
+      "hits": 12
     },
     {
       "day": "2026-12-26",
       "category": "ai",
       "name": "PerplexityBot",
-      "hits": 9
+      "hits": 12
     },
     {
       "day": "2026-12-26",
       "category": "ai",
       "name": "__total__",
-      "hits": 15
+      "hits": 24
     },
     {
       "day": "2026-12-26",
       "category": "aipage",
       "name": "ChatGPT-User|/",
-      "hits": 3
+      "hits": 4
     },
     {
       "day": "2026-12-26",
       "category": "aipage",
       "name": "ChatGPT-User|/calculator.html",
+      "hits": 2
+    },
+    {
+      "day": "2026-12-26",
+      "category": "aipage",
+      "name": "ChatGPT-User|/column/2026nyeon-janyeoseaekgongje-yeonryeonggijun",
+      "hits": 1
+    },
+    {
+      "day": "2026-12-26",
+      "category": "aipage",
+      "name": "ChatGPT-User|/column/2027nyeonbuteo-sangyonggeunrosodeuk",
       "hits": 1
     },
     {
       "day": "2026-12-26",
       "category": "aipage",
       "name": "ChatGPT-User|/column/company-car-purchase-method-2026",
+      "hits": 2
+    },
+    {
+      "day": "2026-12-26",
+      "category": "aipage",
+      "name": "ChatGPT-User|/column/ganigwasejedoui-munteokhyogwae-gwanhan-yeongu",
       "hits": 1
     },
     {
@@ -126891,7 +126909,19 @@
     {
       "day": "2026-12-26",
       "category": "aipage",
+      "name": "PerplexityBot|/column/2026nyeon-janyeoseaekgongje-yeonryeonggijun",
+      "hits": 1
+    },
+    {
+      "day": "2026-12-26",
+      "category": "aipage",
       "name": "PerplexityBot|/column/budongsan-maegak-chwideuk-junggaesusuryo",
+      "hits": 1
+    },
+    {
+      "day": "2026-12-26",
+      "category": "aipage",
+      "name": "PerplexityBot|/column/bumoga-janyeoege-ssage-palmyeon-chwideukseneun",
       "hits": 1
     },
     {
@@ -126927,6 +126957,12 @@
     {
       "day": "2026-12-26",
       "category": "aipage",
+      "name": "PerplexityBot|/tax-credit",
+      "hits": 1
+    },
+    {
+      "day": "2026-12-26",
+      "category": "aipage",
       "name": "PerplexityBot|/yearend-check.html",
       "hits": 1
     },
@@ -126940,13 +126976,13 @@
       "day": "2026-12-26",
       "category": "bot",
       "name": "generic",
-      "hits": 273
+      "hits": 493
     },
     {
       "day": "2026-12-26",
       "category": "dwell",
       "name": "cnt|/",
-      "hits": 4
+      "hits": 5
     },
     {
       "day": "2026-12-26",
@@ -126964,13 +127000,13 @@
       "day": "2026-12-26",
       "category": "dwell",
       "name": "cnt|__all__",
-      "hits": 8
+      "hits": 9
     },
     {
       "day": "2026-12-26",
       "category": "dwell",
       "name": "sum|/",
-      "hits": 7
+      "hits": 8
     },
     {
       "day": "2026-12-26",
@@ -126988,7 +127024,7 @@
       "day": "2026-12-26",
       "category": "dwell",
       "name": "sum|__all__",
-      "hits": 39
+      "hits": 40
     },
     {
       "day": "2026-12-26",
@@ -127096,7 +127132,7 @@
       "day": "2026-12-26",
       "category": "page",
       "name": "/",
-      "hits": 50
+      "hits": 71
     },
     {
       "day": "2026-12-26",
@@ -127138,7 +127174,7 @@
       "day": "2026-12-26",
       "category": "page",
       "name": "/column/2026-sejegaepyeonan-jungsimeuro-goga-1jutaek",
-      "hits": 6
+      "hits": 8
     },
     {
       "day": "2026-12-26",
@@ -127150,7 +127186,7 @@
       "day": "2026-12-26",
       "category": "page",
       "name": "/column/2026nyeon-sebeopgaejeong-2027nyeonbuteo",
-      "hits": 4
+      "hits": 8
     },
     {
       "day": "2026-12-26",
@@ -127180,7 +127216,7 @@
       "day": "2026-12-26",
       "category": "page",
       "name": "/column/2027nyeonbuteo-sangyonggeunrosodeuk",
-      "hits": 11
+      "hits": 13
     },
     {
       "day": "2026-12-26",
@@ -127234,7 +127270,7 @@
       "day": "2026-12-26",
       "category": "page",
       "name": "/column/bumoga-ihonhaetdamyeon-jeungyeojaesangongje",
-      "hits": 5
+      "hits": 10
     },
     {
       "day": "2026-12-26",
@@ -127312,7 +127348,7 @@
       "day": "2026-12-26",
       "category": "page",
       "name": "/column/ganigwasejedoui-munteokhyogwae-gwanhan-yeongu",
-      "hits": 7
+      "hits": 8
     },
     {
       "day": "2026-12-26",
@@ -127366,13 +127402,13 @@
       "day": "2026-12-26",
       "category": "page",
       "name": "/column/jibun-eopi-beopin-gan-tujahago-suikman-nanwo",
-      "hits": 3
+      "hits": 5
     },
     {
       "day": "2026-12-26",
       "category": "page",
       "name": "/column/josim-gyeoljeongeuro-bon-2024so5819",
-      "hits": 6
+      "hits": 8
     },
     {
       "day": "2026-12-26",
@@ -127402,7 +127438,7 @@
       "day": "2026-12-26",
       "category": "page",
       "name": "/column/presale-right-acquisition-date-2024du54560",
-      "hits": 3
+      "hits": 7
     },
     {
       "day": "2026-12-26",
@@ -127492,7 +127528,7 @@
       "day": "2026-12-26",
       "category": "page",
       "name": "/contact.html",
-      "hits": 4
+      "hits": 5
     },
     {
       "day": "2026-12-26",
@@ -127522,7 +127558,7 @@
       "day": "2026-12-26",
       "category": "page",
       "name": "/jongbuse.html",
-      "hits": 1
+      "hits": 2
     },
     {
       "day": "2026-12-26",
@@ -127540,7 +127576,7 @@
       "day": "2026-12-26",
       "category": "page",
       "name": "/start.html",
-      "hits": 39
+      "hits": 42
     },
     {
       "day": "2026-12-26",
@@ -127570,7 +127606,7 @@
       "day": "2026-12-26",
       "category": "pv",
       "name": "total",
-      "hits": 414
+      "hits": 462
     },
     {
       "day": "2026-12-26",
@@ -127588,7 +127624,7 @@
       "day": "2026-12-26",
       "category": "refsite",
       "name": "직접 · 직접 유입/앱/북마크",
-      "hits": 223
+      "hits": 265
     },
     {
       "day": "2026-12-26",
@@ -127600,7 +127636,7 @@
       "day": "2026-12-26",
       "category": "reftype",
       "name": "직접",
-      "hits": 223
+      "hits": 265
     },
     {
       "day": "2026-12-26",
@@ -127612,7 +127648,7 @@
       "day": "2026-12-26",
       "category": "search",
       "name": "Bingbot",
-      "hits": 12
+      "hits": 17
     },
     {
       "day": "2026-12-26",
@@ -127624,7 +127660,7 @@
       "day": "2026-12-26",
       "category": "search",
       "name": "Googlebot",
-      "hits": 9
+      "hits": 10
     },
     {
       "day": "2026-12-26",
@@ -127636,13 +127672,19 @@
       "day": "2026-12-26",
       "category": "search",
       "name": "__total__",
-      "hits": 61
+      "hits": 69
+    },
+    {
+      "day": "2026-12-26",
+      "category": "search",
+      "name": "facebook",
+      "hits": 2
     },
     {
       "day": "2026-12-26",
       "category": "visitor",
       "name": "unique",
-      "hits": 125
+      "hits": 159
     }
   ]
 }
